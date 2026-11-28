@@ -572,3 +572,7 @@ legend {
         padding-top: 35px
     }
 }
+
+.project[hidden] {
+    display: none !important;
+}
