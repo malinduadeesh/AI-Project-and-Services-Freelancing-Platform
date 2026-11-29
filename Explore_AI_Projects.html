@@ -3,149 +3,113 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SkillForge AI – Browse Projects</title>
+<title>AI Projects &amp; Services Freelancing Platform</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-
   body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
-    background: #f5f7fb;
-    color: #1a2238;
-    min-height: 100vh;
+    background: #f5f7fb; color: #1a2238; min-height: 100vh;
   }
 
-  /* ---------- Header ---------- */
+  /* Header */
   header {
-    background: #ffffff;
-    border-bottom: 1px solid #e6e9f0;
-    height: 70px;
-    padding: 0 32px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+    background: #fff; border-bottom: 1px solid #e6e9f0; height: 70px;
+    padding: 0 32px; display: flex; align-items: center; justify-content: space-between;
   }
   .logo {
-    font-size: 24px;
-    font-weight: 800;
-    letter-spacing: -0.5px;
-    text-decoration: none;
-    color: #2a3cc0;
-  }
-  .logo span {
-    background: linear-gradient(90deg, #2a9d8f, #10b981);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+    font-size: 18px; font-weight: 800; letter-spacing: 0.2px;
+    text-decoration: none; cursor: pointer;
+    background: linear-gradient(90deg, #2a3cc0, #2a9d8f);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
   }
   nav { display: flex; align-items: center; gap: 38px; }
   nav a {
-    color: #4b5563;
-    text-decoration: none;
-    font-size: 16px;
-    font-weight: 600;
+    color: #4b5563; text-decoration: none; font-size: 16px; font-weight: 600; cursor: pointer;
   }
-  nav a:hover { color: #2a3cc0; }
+  nav a:hover, nav a.active { color: #2a3cc0; }
 
-  /* ---------- Main ---------- */
+  /* Layout */
   main { padding: 36px 35px 0; max-width: 1440px; margin: 0 auto; }
+  .view { display: none; }
+  .view.active { display: block; }
+  h1 { font-size: 30px; font-weight: 700; letter-spacing: -0.5px; }
+  .subtitle { margin-top: 6px; font-size: 16px; color: #6b7488; }
+  .grid { margin-top: 24px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 19px; }
 
-  h1 {
-    font-size: 30px;
-    font-weight: 700;
-    letter-spacing: -0.5px;
-    color: #1a2238;
-  }
-  .subtitle {
-    margin-top: 6px;
-    font-size: 16px;
-    color: #6b7488;
-  }
-
-  .grid {
-    margin-top: 24px;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 19px;
-  }
-
-  /* ---------- Cards ---------- */
+  /* Cards */
   .card {
-    background: #ffffff;
-    border: 1px solid #e6e9f0;
-    border-radius: 16px;
-    padding: 22px 22px 24px;
-    display: flex;
-    flex-direction: column;
+    background: #fff; border: 1px solid #e6e9f0; border-radius: 16px;
+    padding: 22px 22px 24px; display: flex; flex-direction: column; cursor: pointer;
+    transition: box-shadow .15s, transform .15s;
   }
-  .card-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .badge {
-    font-size: 12px;
-    font-weight: 700;
-    padding: 6px 10px;
-    border-radius: 999px;
-    line-height: 1;
-  }
+  .card:hover { box-shadow: 0 8px 24px rgba(42, 60, 192, .10); transform: translateY(-2px); }
+  .card-top { display: flex; align-items: center; justify-content: space-between; }
+  .badge { font-size: 12px; font-weight: 700; padding: 6px 10px; border-radius: 999px; line-height: 1; }
   .badge.open { background: #fff1d6; color: #9a5b00; }
   .badge.progress { background: #e8ebff; color: #2a3cc0; }
   .company { font-size: 12.5px; color: #7b8499; }
+  .card h2 { margin-top: 14px; font-size: 19px; font-weight: 700; letter-spacing: -0.2px; }
+  .card p { margin-top: 10px; font-size: 14.5px; line-height: 23px; color: #6b7488; }
+  .tags { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { background: #eceefd; color: #3b4aa8; font-size: 12px; font-weight: 500; padding: 6px 9px; border-radius: 6px; }
+  .price { margin-top: 30px; font-size: 21px; font-weight: 700; }
 
-  .card h2 {
-    margin-top: 14px;
-    font-size: 19px;
-    font-weight: 700;
-    letter-spacing: -0.2px;
-    color: #1a2238;
+  /* Forms */
+  .form-card {
+    max-width: 420px; margin: 24px 0 0; background: #fff; border: 1px solid #e6e9f0;
+    border-radius: 16px; padding: 26px;
   }
-  .card p {
-    margin-top: 10px;
-    font-size: 14.5px;
-    line-height: 23px;
-    color: #6b7488;
+  .form-card label { display: block; font-size: 13px; font-weight: 600; margin: 14px 0 6px; color: #4b5563; }
+  .form-card label:first-child { margin-top: 0; }
+  .form-card input, .form-card select {
+    width: 100%; padding: 11px 12px; border: 1px solid #d9deea; border-radius: 8px;
+    font: inherit; font-size: 14.5px; background: #fff;
   }
-  .tags {
-    margin-top: 14px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
+  .form-card input:focus, .form-card select:focus { outline: 2px solid #2a3cc0; outline-offset: 1px; border-color: transparent; }
+  .btn {
+    display: inline-block; margin-top: 20px; width: 100%; padding: 12px; border: 0; border-radius: 8px;
+    background: #2a3cc0; color: #fff; font: inherit; font-weight: 600; font-size: 15px; cursor: pointer;
   }
-  .tag {
-    background: #eceefd;
-    color: #3b4aa8;
-    font-size: 12px;
-    font-weight: 500;
-    padding: 6px 9px;
-    border-radius: 6px;
+  .btn:hover { background: #2333a6; }
+  .btn:disabled { background: #b8bfe0; cursor: not-allowed; }
+  .switch { margin-top: 14px; font-size: 13.5px; color: #6b7488; }
+  .switch a { color: #2a3cc0; font-weight: 600; cursor: pointer; }
+
+  /* Modal */
+  .overlay {
+    position: fixed; inset: 0; background: rgba(20, 26, 48, .45);
+    display: none; align-items: center; justify-content: center; padding: 20px; z-index: 50;
   }
-  .price {
-    margin-top: 30px;
-    font-size: 21px;
-    font-weight: 700;
-    color: #1a2238;
+  .overlay.show { display: flex; }
+  .modal {
+    background: #fff; border-radius: 16px; padding: 26px; width: 100%; max-width: 480px; position: relative;
+  }
+  .modal h2 { margin-top: 14px; font-size: 22px; }
+  .modal p { margin-top: 10px; font-size: 15px; line-height: 24px; color: #6b7488; }
+  .close {
+    position: absolute; top: 14px; right: 16px; border: 0; background: none;
+    font-size: 26px; color: #7b8499; cursor: pointer; line-height: 1;
   }
 
-  /* ---------- Footer ---------- */
-  footer {
-    margin-top: 58px;
-    padding-bottom: 60px;
-    text-align: center;
-    font-size: 12px;
-    color: #8a93a6;
+  /* Toast */
+  .toast {
+    position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: #1a2238; color: #fff; padding: 12px 20px; border-radius: 10px; font-size: 14px;
+    opacity: 0; pointer-events: none; transition: all .25s; z-index: 100;
   }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-  @media (max-width: 1000px) {
-    .grid { grid-template-columns: repeat(2, 1fr); }
-  }
+  footer { margin-top: 58px; padding-bottom: 60px; text-align: center; font-size: 12px; color: #8a93a6; }
+
+  @media (max-width: 1000px) { .grid { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 640px) {
     .grid { grid-template-columns: 1fr; }
-    header { padding: 0 18px; }
-    nav { gap: 18px; }
+    header { height: auto; padding: 12px 18px; flex-wrap: wrap; gap: 8px; }
+    .logo { font-size: 14px; }
+    nav { gap: 16px; }
     nav a { font-size: 14px; }
     main { padding: 28px 18px 0; }
   }
@@ -154,82 +118,196 @@
 <body>
 
 <header>
-  <a class="logo" href="#">SkillForge<span>AI</span></a>
+  <a class="logo" data-view="browse">AI PROJECTS &amp; SERVICES FREELANCING PLATFORM</a>
   <nav>
-    <a href="#">Browse Projects</a>
-    <a href="#">Log In</a>
-    <a href="#">Get Started</a>
+    <a data-view="browse" class="active">Browse Projects</a>
+    <a id="loginLink" data-view="login">Log In</a>
+    <a id="startLink" data-view="signup">Get Started</a>
   </nav>
 </header>
 
 <main>
-  <h1>Explore AI Projects</h1>
-  <div class="subtitle">Browse available opportunities and project requirements</div>
+  <!-- Browse -->
+  <section class="view active" id="view-browse">
+    <h1>Explore AI Projects</h1>
+    <div class="subtitle">Browse available opportunities and project requirements</div>
+    <div class="grid" id="grid"></div>
+  </section>
 
-  <section class="grid">
-    <article class="card">
-      <div class="card-top">
-        <span class="badge open">Open</span>
-        <span class="company">BrightWave Solutions</span>
-      </div>
-      <h2>AI Chatbot for Customer Support</h2>
-      <p>Build a helpful AI assistant for customer support and common questions.</p>
-      <div class="tags">
-        <span class="tag">NLP</span>
-        <span class="tag">Python</span>
-        <span class="tag">Chatbots</span>
-      </div>
-      <div class="price">$850</div>
-    </article>
+  <!-- Log In -->
+  <section class="view" id="view-login">
+    <h1>Welcome back</h1>
+    <div class="subtitle">Log in to apply for projects</div>
+    <div class="form-card">
+      <form id="loginForm">
+        <label for="lemail">Email</label>
+        <input id="lemail" type="email" placeholder="you@example.com" required>
+        <label for="lpass">Password</label>
+        <input id="lpass" type="password" placeholder="Your password" required>
+        <button class="btn" type="submit">Log In</button>
+      </form>
+      <div class="switch">New here? <a data-view="signup">Create an account</a></div>
+    </div>
+  </section>
 
-    <article class="card">
-      <div class="card-top">
-        <span class="badge open">Open</span>
-        <span class="company">Nova Retail</span>
-      </div>
-      <h2>Sales Forecasting Dashboard</h2>
-      <p>Create a forecasting model and a simple dashboard for monthly sales.</p>
-      <div class="tags">
-        <span class="tag">Machine Learning</span>
-        <span class="tag">Python</span>
-        <span class="tag">Analytics</span>
-      </div>
-      <div class="price">$1,200</div>
-    </article>
-
-    <article class="card">
-      <div class="card-top">
-        <span class="badge progress">In Progress</span>
-        <span class="company">Pixel Labs</span>
-      </div>
-      <h2>Product Image Classification</h2>
-      <p>Categorize product images using a trained image classifier.</p>
-      <div class="tags">
-        <span class="tag">Computer Vision</span>
-        <span class="tag">Deep Learning</span>
-      </div>
-      <div class="price">$650</div>
-    </article>
-
-    <article class="card">
-      <div class="card-top">
-        <span class="badge open">Open</span>
-        <span class="company">Acme Docs</span>
-      </div>
-      <h2>Document Summarization Tool</h2>
-      <p>Create a tool to summarize uploaded business documents.</p>
-      <div class="tags">
-        <span class="tag">Generative AI</span>
-        <span class="tag">NLP</span>
-      </div>
-      <div class="price">$950</div>
-    </article>
+  <!-- Sign Up -->
+  <section class="view" id="view-signup">
+    <h1>Get started</h1>
+    <div class="subtitle">Create your account</div>
+    <div class="form-card">
+      <form id="signupForm">
+        <label for="sname">Full name</label>
+        <input id="sname" type="text" placeholder="Your name" required>
+        <label for="semail">Email</label>
+        <input id="semail" type="email" placeholder="you@example.com" required>
+        <label for="spass">Password</label>
+        <input id="spass" type="password" placeholder="At least 6 characters" minlength="6" required>
+        <label for="srole">I want to</label>
+        <select id="srole">
+          <option>Find AI projects</option>
+          <option>Post a project</option>
+        </select>
+        <button class="btn" type="submit">Create account</button>
+      </form>
+      <div class="switch">Already have an account? <a data-view="login">Log in</a></div>
+    </div>
   </section>
 </main>
 
 <footer>
   SkillForge AI • Interactive UI prototype • Sample data only • No backend or real authentication
 </footer>
+
+<!-- Project details popup -->
+<div class="overlay" id="overlay">
+  <div class="modal" id="modal"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const projects = [
+    { id: 1, status: "Open", company: "BrightWave Solutions", title: "AI Chatbot for Customer Support",
+      desc: "Build a helpful AI assistant for customer support and common questions.",
+      tags: ["NLP", "Python", "Chatbots"], price: "$850" },
+    { id: 2, status: "Open", company: "Nova Retail", title: "Sales Forecasting Dashboard",
+      desc: "Create a forecasting model and a simple dashboard for monthly sales.",
+      tags: ["Machine Learning", "Python", "Analytics"], price: "$1,200" },
+    { id: 3, status: "In Progress", company: "Pixel Labs", title: "Product Image Classification",
+      desc: "Categorize product images using a trained image classifier.",
+      tags: ["Computer Vision", "Deep Learning"], price: "$650" },
+    { id: 4, status: "Open", company: "Acme Docs", title: "Document Summarization Tool",
+      desc: "Create a tool to summarize uploaded business documents.",
+      tags: ["Generative AI", "NLP"], price: "$950" }
+  ];
+
+  let user = null;
+  const $ = (s) => document.querySelector(s);
+  const badgeClass = (s) => s === "Open" ? "open" : "progress";
+  const tagsHtml = (t) => t.map(x => `<span class="tag">${x}</span>`).join("");
+
+  /* Render cards */
+  $("#grid").innerHTML = projects.map(p => `
+    <article class="card" data-id="${p.id}">
+      <div class="card-top">
+        <span class="badge ${badgeClass(p.status)}">${p.status}</span>
+        <span class="company">${p.company}</span>
+      </div>
+      <h2>${p.title}</h2>
+      <p>${p.desc}</p>
+      <div class="tags">${tagsHtml(p.tags)}</div>
+      <div class="price">${p.price}</div>
+    </article>`).join("");
+
+  /* Page switching */
+  function show(view) {
+    document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+    $("#view-" + view).classList.add("active");
+    document.querySelectorAll("nav a").forEach(a =>
+      a.classList.toggle("active", a.dataset.view === view));
+    window.scrollTo(0, 0);
+  }
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest("[data-view]");
+    if (link) {
+      if (link.id === "loginLink" && user) { logout(); return; }
+      show(link.dataset.view);
+    }
+  });
+
+  /* Toast */
+  let toastTimer;
+  function toast(msg) {
+    const t = $("#toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+  }
+
+  /* Auth (fake) */
+  function setUser(name) {
+    user = name;
+    $("#loginLink").textContent = "Log Out";
+    $("#startLink").style.display = "none";
+    show("browse");
+  }
+  function logout() {
+    user = null;
+    $("#loginLink").textContent = "Log In";
+    $("#startLink").style.display = "";
+    toast("Logged out");
+    show("browse");
+  }
+  $("#loginForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const email = $("#lemail").value;
+    setUser(email);
+    toast("Logged in as " + email);
+    e.target.reset();
+  });
+  $("#signupForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = $("#sname").value;
+    setUser(name);
+    toast("Welcome, " + name + "! Account created.");
+    e.target.reset();
+  });
+
+  /* Project popup */
+  function openModal(id) {
+    const p = projects.find(x => x.id === id);
+    const open = p.status === "Open";
+    $("#modal").innerHTML = `
+      <button class="close" aria-label="Close">&times;</button>
+      <div class="card-top">
+        <span class="badge ${badgeClass(p.status)}">${p.status}</span>
+        <span class="company">${p.company}</span>
+      </div>
+      <h2>${p.title}</h2>
+      <p>${p.desc}</p>
+      <div class="tags">${tagsHtml(p.tags)}</div>
+      <div class="price">${p.price}</div>
+      <button class="btn" id="applyBtn" ${open ? "" : "disabled"}>
+        ${open ? "Apply for this project" : "Not accepting applications"}
+      </button>`;
+    $("#overlay").classList.add("show");
+    $("#modal .close").onclick = closeModal;
+    $("#applyBtn").onclick = () => {
+      if (!user) { closeModal(); toast("Please log in to apply"); show("login"); return; }
+      closeModal();
+      toast("Application sent for “" + p.title + "”");
+    };
+  }
+  function closeModal() { $("#overlay").classList.remove("show"); }
+
+  $("#grid").addEventListener("click", (e) => {
+    const card = e.target.closest(".card");
+    if (card) openModal(Number(card.dataset.id));
+  });
+  $("#overlay").addEventListener("click", (e) => { if (e.target.id === "overlay") closeModal(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
+</script>
 
 </body>
 </html>
