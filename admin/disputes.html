@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f6fb">
+    <title>Dispute Management · SkillForgeAI</title>
+    <style>
+:root {
+    color-scheme: light;
+    --ink: #1b2740;
+    --muted: #71809c;
+    --soft-muted: #94a0b8;
+    --line: #e2e8f2;
+    --canvas: #f4f6fb;
+    --white: #fff;
+    --primary: #4d4be8;
+    --primary-soft: #efefff;
+    --green: #078c6a;
+    --green-soft: #e1f7ef;
+    --amber: #a96800;
+    --amber-soft: #fff3dc;
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--canvas); color: var(--ink); min-width: 320px; }
+a { color: inherit; }
+.topbar { height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 0 32px; background: var(--white); border-bottom: 1px solid var(--line); }
+.brand { display: inline-flex; align-items: baseline; text-decoration: none; color: #303fc3; font-size: 22px; font-weight: 760; letter-spacing: -.7px; }
+.brand b { color: #0aaf89; }
+.account-tools { display: flex; align-items: center; gap: 26px; color: #53617c; font-weight: 600; }
+.demo-label { max-width: 70px; font-size: 12px; line-height: 1.2; color: var(--muted); font-weight: 450; }
+.role-pill { min-width: 130px; padding: 12px 15px; border: 1px solid #d9e0ec; border-radius: 9px; font-size: 14px; color: #33415e; }
+.sign-out { text-decoration: none; font-size: 14px; }
+.sign-out:hover { color: var(--primary); }
+.app-shell { min-height: calc(100vh - 70px); display: grid; grid-template-columns: 245px minmax(0, 1fr); }
+.sidebar { display: flex; flex-direction: column; padding: 24px 13px; background: var(--white); border-right: 1px solid var(--line); }
+.workspace-label { margin: 2px 13px 18px; color: var(--soft-muted); font-size: 11px; font-weight: 750; letter-spacing: 1.15px; text-transform: uppercase; }
+.sidebar nav { display: grid; gap: 4px; }
+.nav-link { min-height: 46px; display: flex; align-items: center; gap: 13px; padding: 0 14px; border-radius: 10px; color: #596783; text-decoration: none; font-size: 15px; font-weight: 600; transition: background .16s ease, color .16s ease; }
+.nav-link:hover { background: #f6f7ff; color: var(--primary); }
+.nav-link.is-active { background: var(--primary-soft); color: #4241d5; }
+.nav-icon { width: 16px; text-align: center; font-size: 16px; line-height: 1; }
+.main-content { display: flex; flex-direction: column; min-width: 0; padding: 35px 36px 18px; }
+.page-heading { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin: auto 0 22px; }
+.page-heading h1 { margin: 0 0 5px; color: #1a2740; font-size: 29px; line-height: 1.2; letter-spacing: -.55px; }
+.eyebrow { margin: 0 0 7px; color: var(--soft-muted); font-size: 11px; letter-spacing: 1px; font-weight: 750; text-transform: uppercase; }
+.page-subtitle { margin: 0; color: #7887a2; font-size: 16px; }
+.sample-chip { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 8px; padding: 8px 11px; border: 1px solid #e1e6f0; border-radius: 99px; background: #fff; color: #70809c; font-size: 12px; font-weight: 600; }
+.sample-chip span { width: 7px; height: 7px; border-radius: 50%; background: #e4a12b; }
+.panel { background: var(--white); border: 1px solid var(--line); border-radius: 15px; box-shadow: 0 5px 15px rgba(30, 48, 85, .035); }
+.table-panel { padding: 22px; }
+.table-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th { padding: 14px 13px; background: #f8f9fc; border-bottom: 1px solid var(--line); color: #8090ac; font-size: 11px; text-transform: uppercase; letter-spacing: .45px; font-weight: 750; }
+td { padding: 15px 13px; border-bottom: 1px solid #e8edf4; color: #26344f; font-size: 14px; }
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:hover { background: #fcfcff; }
+.project-cell { min-width: 220px; }
+.amount-cell { font-variant-numeric: tabular-nums; font-weight: 600; }
+.status { display: inline-flex; align-items: center; min-height: 27px; padding: 4px 11px; border-radius: 99px; font-size: 12px; line-height: 1; font-weight: 700; white-space: nowrap; }
+.status-paid, .status-resolved { color: var(--green); background: var(--green-soft); }
+.status-pending, .status-open { color: var(--amber); background: var(--amber-soft); }
+.review-grid { display: grid; grid-template-columns: repeat(2, minmax(250px, 363px)); gap: 18px; align-items: stretch; }
+.review-card { min-height: 178px; padding: 22px; background: var(--white); border: 1px solid var(--line); border-radius: 15px; box-shadow: 0 5px 15px rgba(30, 48, 85, .035); }
+.review-card-top { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
+.review-card h2 { margin: 0; font-size: 19px; letter-spacing: -.2px; }
+.review-project { margin: 5px 0 0; color: var(--muted); font-size: 12px; }
+.rating-number { flex: 0 0 auto; color: #7d5b12; font-size: 13px; font-weight: 700; }
+.rating-number span { color: #e39b08; }
+.stars { display: flex; gap: 2px; margin: 14px 0 10px; color: #d6dce8; font-size: 18px; letter-spacing: 1px; }
+.stars .filled { color: #e39b08; }
+.review-comment { margin: 0; color: #293650; font-size: 15px; line-height: 1.5; }
+.button-primary, .button-secondary { min-height: 38px; display: inline-flex; justify-content: center; align-items: center; padding: 0 15px; border-radius: 9px; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; transition: background .15s ease, transform .15s ease; }
+.button-primary { border: 1px solid var(--primary); background: var(--primary); color: #fff; }
+.button-primary:hover { background: #3938ca; transform: translateY(-1px); }
+.button-secondary { border: 1px solid #dce2ec; background: #fff; color: #485671; }
+.button-secondary:hover { background: #f7f8fb; }
+.resolved-label { color: var(--green); font-size: 12px; font-weight: 700; }
+.page-footer { margin-top: auto; padding-top: 30px; color: #8290a9; text-align: center; font-size: 12px; }
+.page-footer span { margin: 0 3px; }
+.resolution-dialog { width: min(480px, calc(100vw - 32px)); padding: 0; border: 1px solid var(--line); border-radius: 16px; color: var(--ink); box-shadow: 0 25px 80px rgba(19, 31, 59, .22); }
+.resolution-dialog::backdrop { background: rgba(20, 31, 54, .43); backdrop-filter: blur(2px); }
+.resolution-dialog form { padding: 24px; }
+.dialog-heading { display: flex; align-items: start; justify-content: space-between; gap: 16px; }
+.dialog-heading h2 { margin: 0; font-size: 22px; }
+.icon-button { width: 34px; height: 34px; border: 0; border-radius: 9px; background: #f2f4f8; color: #53617a; font-size: 23px; line-height: 1; cursor: pointer; }
+.dialog-copy { margin: 15px 0 20px; color: var(--muted); font-size: 14px; line-height: 1.5; }
+.field-label { display: block; margin-bottom: 8px; color: #37445d; font-size: 13px; font-weight: 700; }
+textarea { width: 100%; resize: vertical; min-height: 104px; padding: 12px; border: 1px solid #dce3ee; border-radius: 9px; color: var(--ink); font: inherit; font-size: 14px; }
+textarea:focus { outline: 3px solid #ececff; border-color: #7775ed; }
+.field-hint { margin: 5px 0 0; color: var(--muted); font-size: 11px; }
+.dialog-actions { display: flex; justify-content: end; gap: 9px; margin-top: 20px; }
+.demo-warning { margin: 14px 0 0; color: #9b670c; font-size: 11px; text-align: right; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+@media (min-width: 1000px) and (min-height: 750px) {
+    .page-heading { margin-top: auto; }
+}
+
+@media (max-width: 850px) {
+    .app-shell { grid-template-columns: 205px minmax(0, 1fr); }
+    .main-content { padding: 28px 22px 16px; }
+    .sidebar { padding-inline: 9px; }
+    .nav-link { gap: 9px; padding-inline: 10px; font-size: 13px; }
+    .account-tools { gap: 12px; }
+}
+
+@media (max-width: 640px) {
+    .topbar { height: 62px; padding-inline: 16px; }
+    .brand { font-size: 19px; }
+    .demo-label, .sign-out { display: none; }
+    .role-pill { min-width: 0; padding: 8px 10px; font-size: 12px; }
+    .app-shell { min-height: calc(100vh - 62px); display: flex; flex-direction: column; }
+    .sidebar { padding: 10px 12px; border-right: 0; border-bottom: 1px solid var(--line); }
+    .workspace-label { margin: 0 4px 8px; font-size: 10px; }
+    .sidebar nav { display: flex; gap: 5px; overflow-x: auto; padding-bottom: 2px; }
+    .nav-link { min-height: 38px; flex: 0 0 auto; padding: 0 11px; font-size: 12px; }
+    .nav-icon { font-size: 14px; }
+    .main-content { min-height: calc(100vh - 164px); padding: 23px 15px 14px; }
+    .page-heading { align-items: start; margin: 0 0 17px; }
+    .page-heading h1 { font-size: 24px; }
+    .page-subtitle { max-width: 430px; font-size: 14px; line-height: 1.45; }
+    .sample-chip { padding: 7px 9px; font-size: 10px; }
+    .table-panel { padding: 12px; }
+    table, tbody, tr, td { display: block; width: 100%; }
+    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
+    tbody { display: grid; gap: 9px; }
+    tbody tr { padding: 8px 11px; border: 1px solid var(--line); border-radius: 10px; }
+    td { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 9px 0; border-bottom: 1px solid #edf0f5; text-align: right; font-size: 13px; }
+    td::before { content: attr(data-label); color: var(--muted); text-align: left; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .35px; }
+    tbody tr:last-child td { border-bottom: 1px solid #edf0f5; }
+    tbody tr td:last-child { border-bottom: 0; }
+    .project-cell { min-width: 0; }
+    .review-grid { grid-template-columns: 1fr; gap: 12px; }
+    .review-card { min-height: 0; padding: 18px; }
+    .page-footer { padding-top: 24px; font-size: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+
+</style>
+
+</head>
+<body class="role-administrator">
+    <header class="topbar">
+        <a class="brand" href="#" aria-label="SkillForgeAI"><span>SkillForge</span><b>AI</b></a>
+        <div class="account-tools"><span class="demo-label">Demo account</span><span class="role-pill">Administrator</span><a class="sign-out" href="#">Exit demo</a></div>
+    </header>
+    <div class="app-shell">
+        <aside class="sidebar" aria-label="Administrator navigation">
+            <p class="workspace-label">Administrator workspace</p>
+            <nav>
+                <a class="nav-link" href="#"><span class="nav-icon" aria-hidden="true">▦</span><span>Dashboard</span></a>
+                <a class="nav-link" href="#"><span class="nav-icon" aria-hidden="true">♙</span><span>Users</span></a>
+                <a class="nav-link" href="#"><span class="nav-icon" aria-hidden="true">✦</span><span>AI Skills</span></a>
+                <a class="nav-link" href="#"><span class="nav-icon" aria-hidden="true">◆</span><span>AI Services</span></a>
+                <a class="nav-link" href="#"><span class="nav-icon" aria-hidden="true">▣</span><span>Projects</span></a>
+                <a class="nav-link is-active" href="disputes.html" aria-current="page"><span class="nav-icon" aria-hidden="true">⚑</span><span>Disputes</span></a>
+            </nav>
+        </aside>
+        <main class="main-content">
+            <div class="page-heading">
+                <div><p class="eyebrow">Administrator workspace</p><h1>Dispute Management</h1><p class="page-subtitle">Review and resolve marketplace issues</p></div>
+                <span class="sample-chip"><span aria-hidden="true"></span> Sample data</span>
+            </div>
+            <section class="panel table-panel" aria-label="Administrator dispute cases">
+                <div class="table-scroll">
+                    <table>
+                        <thead><tr><th scope="col">Case</th><th scope="col">Project</th><th scope="col">Issue</th><th scope="col">Status</th><th scope="col">Action</th></tr></thead>
+                        <tbody>
+                            <tr class="dispute-row" data-case-id="101">
+                                <td data-label="Case" class="case-cell">#101</td>
+                                <td data-label="Project" class="project-cell">Product Image Classification</td>
+                                <td data-label="Issue">Timeline clarification</td>
+                                <td data-label="Status"><span class="status status-open">Open</span></td>
+                                <td data-label="Action"><button class="button-primary resolve-button" type="button" data-case="101">Mark Resolved</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <dialog class="resolution-dialog" id="resolution-dialog" aria-labelledby="resolution-title">
+                <form method="dialog" id="resolution-form">
+                    <div class="dialog-heading">
+                        <div><p class="eyebrow">Case <span id="dialog-case-number">#101</span></p><h2 id="resolution-title">Resolve dispute</h2></div>
+                        <button class="icon-button" type="submit" value="cancel" formnovalidate aria-label="Close dialog">×</button>
+                    </div>
+                    <p class="dialog-copy">Add the resolution note that will be saved with the case.</p>
+                    <label class="field-label" for="resolution-note">Resolution note</label>
+                    <textarea id="resolution-note" name="resolution" rows="4" maxlength="1000" required placeholder="Summarize the agreed outcome..."></textarea>
+                    <p class="field-hint">Up to 1,000 characters.</p>
+                    <div class="dialog-actions">
+                        <button class="button-secondary" type="submit" value="cancel" formnovalidate>Cancel</button>
+                        <button class="button-primary" type="button" id="confirm-resolution">Confirm resolution</button>
+                    </div>
+                    <p class="demo-warning">Prototype only: this change is not saved to the database.</p>
+                </form>
+            </dialog>
+            <footer class="page-footer">SkillForge AI <span>•</span> UI prototype <span>•</span> Sample data only <span>•</span> No live account or payment processing</footer>
+        </main>
+    </div>
+<script>
+(() => {
+    const dialog = document.querySelector('#resolution-dialog');
+    const note = document.querySelector('#resolution-note');
+    const caseNumber = document.querySelector('#dialog-case-number');
+    const confirmButton = document.querySelector('#confirm-resolution');
+    let selectedRow = null;
+
+    document.querySelectorAll('.resolve-button').forEach((button) => {
+        button.addEventListener('click', () => {
+            selectedRow = button.closest('.dispute-row');
+            caseNumber.textContent = `#${button.dataset.case}`;
+            note.value = '';
+            dialog.showModal();
+            note.focus();
+        });
+    });
+
+    confirmButton?.addEventListener('click', () => {
+        const resolution = note.value.trim();
+        if (!resolution) {
+            note.setCustomValidity('Add a short resolution note before confirming.');
+            note.reportValidity();
+            note.addEventListener('input', () => note.setCustomValidity(''), { once: true });
+            return;
+        }
+
+        // This is a visual prototype only. Member 5 will connect this action to storage.
+        if (selectedRow) {
+            const status = selectedRow.querySelector('.status');
+            status.textContent = 'Resolved';
+            status.className = 'status status-resolved';
+            const actionCell = selectedRow.querySelector('.resolve-button')?.parentElement;
+            if (actionCell) actionCell.innerHTML = '<span class="resolved-label">Resolved</span>';
+        }
+        dialog.close();
+    });
+})();
+
+</script>
+</body>
+</html>
