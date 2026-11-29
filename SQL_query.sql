@@ -110,3 +110,25 @@ CREATE TABLE Project_Assignment (
     PRIMARY KEY (Project_ID, Freelancer_ID)
 );
 GO
+
+-- Member 3 - Proposal Sample Data
+
+USE FreelancingPlatformDB;
+GO
+
+INSERT INTO Proposal
+(Project_ID, Freelancer_ID, Proposal_Date, Proposal_Description, Proposal_File)
+VALUES
+(1, 101, '2026-11-20', 'I can develop an AI chatbot for your business.', 'chatbot_proposal.pdf'),
+(2, 102, '2026-11-21', 'I can create a machine learning model for data analysis.', 'ml_proposal.pdf'),
+(3, 103, '2026-11-22', 'I can develop an AI image recognition system.', 'image_ai_proposal.pdf'),
+(4, 101, '2026-11-23', 'I can build an AI-powered recommendation system.', 'recommendation.pdf');
+GO
+
+INSERT INTO Project_Assignment
+(Project_ID, Freelancer_ID, Assigned_Date, Price, Assignment_Status)
+VALUES
+(1, 101, '2026-11-24', 25000.00, 'In Progress'),
+(2, 102, '2026-11-25', 35000.00, 'Pending'),
+(3, 103, '2026-11-26', 40000.00, 'Completed');
+GO
