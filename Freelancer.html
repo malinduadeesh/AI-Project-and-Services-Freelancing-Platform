@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Freelancer | AI Projects And Services Freelancing Platform</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="logo">
+            Ai Projects And Services Freelancing Platform
+        </div>
+
+        <div class="top-right">
+            <a href="Login.html">Sign Out</a>
+        </div>
+    </header>
+        <div class="container">
+
+       <aside class="sidebar">
+    <p class="sidebar-title">FREELANCER WORKSPACE</p>
+
+    <button class="active"
+        onclick="addContent('FreelancerDashboard.html', this)">
+        Dashboard
+    </button>
+
+    <button
+        onclick="addContent('FreelancerFindProjects.html', this)">
+        Find Projects
+    </button>
+
+    <button
+        onclick="addContent('FreelancerProposals.html', this)">
+        My Proposals
+    </button>
+
+    <button
+        onclick="addContent('FreelancerAssignments.html', this)">
+        My Assignments
+    </button>
+
+    <button
+        onclick="addContent('FreelancerPayments.html', this)">
+        Payments
+    </button>
+
+    <button
+        onclick="addContent('FreelancerReviews.html', this)">
+        Reviews
+    </button>
+
+    <button
+        onclick="addContent('FreelancerProfile.html', this)">
+        Profile
+    </button>
+</aside>
+
+        <main class="main">
+
+            <iframe
+                id="content-frame"
+                class="content-frame"
+                name="mainContent"
+                src="FreelancerDashboard.html"
+                title="Freelancer Content">
+            </iframe>
+
+        </main>
+
+    </div>
+
+</body>
+</html>
