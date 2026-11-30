@@ -14,7 +14,6 @@
     background: #f5f7fb; color: #1a2238; min-height: 100vh;
   }
 
-  /* Header */
   header {
     background: #fff; border-bottom: 1px solid #e6e9f0; height: 70px;
     padding: 0 32px; display: flex; align-items: center; justify-content: space-between;
@@ -31,7 +30,6 @@
   }
   nav a:hover, nav a.active { color: #2a3cc0; }
 
-  /* Layout */
   main { padding: 36px 35px 0; max-width: 1440px; margin: 0 auto; }
   .view { display: none; }
   .view.active { display: block; }
@@ -39,7 +37,6 @@
   .subtitle { margin-top: 6px; font-size: 16px; color: #6b7488; }
   .grid { margin-top: 24px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 19px; }
 
-  /* Cards */
   .card {
     background: #fff; border: 1px solid #e6e9f0; border-radius: 16px;
     padding: 22px 22px 24px; display: flex; flex-direction: column; cursor: pointer;
@@ -57,7 +54,7 @@
   .tag { background: #eceefd; color: #3b4aa8; font-size: 12px; font-weight: 500; padding: 6px 9px; border-radius: 6px; }
   .price { margin-top: 30px; font-size: 21px; font-weight: 700; }
 
-  /* Forms */
+
   .form-card {
     max-width: 420px; margin: 24px 0 0; background: #fff; border: 1px solid #e6e9f0;
     border-radius: 16px; padding: 26px;
@@ -78,7 +75,6 @@
   .switch { margin-top: 14px; font-size: 13.5px; color: #6b7488; }
   .switch a { color: #2a3cc0; font-weight: 600; cursor: pointer; }
 
-  /* Modal */
   .overlay {
     position: fixed; inset: 0; background: rgba(20, 26, 48, .45);
     display: none; align-items: center; justify-content: center; padding: 20px; z-index: 50;
@@ -94,7 +90,7 @@
     font-size: 26px; color: #7b8499; cursor: pointer; line-height: 1;
   }
 
-  /* Toast */
+
   .toast {
     position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(20px);
     background: #1a2238; color: #fff; padding: 12px 20px; border-radius: 10px; font-size: 14px;
@@ -127,14 +123,14 @@
 </header>
 
 <main>
-  <!-- Browse -->
+  
   <section class="view active" id="view-browse">
     <h1>Explore AI Projects</h1>
     <div class="subtitle">Browse available opportunities and project requirements</div>
     <div class="grid" id="grid"></div>
   </section>
 
-  <!-- Log In -->
+
   <section class="view" id="view-login">
     <h1>Welcome back</h1>
     <div class="subtitle">Log in to apply for projects</div>
@@ -150,7 +146,7 @@
     </div>
   </section>
 
-  <!-- Sign Up -->
+ 
   <section class="view" id="view-signup">
     <h1>Get started</h1>
     <div class="subtitle">Create your account</div>
@@ -178,7 +174,7 @@
   SkillForge AI • Interactive UI prototype • Sample data only • No backend or real authentication
 </footer>
 
-<!-- Project details popup -->
+
 <div class="overlay" id="overlay">
   <div class="modal" id="modal"></div>
 </div>
@@ -206,7 +202,7 @@
   const badgeClass = (s) => s === "Open" ? "open" : "progress";
   const tagsHtml = (t) => t.map(x => `<span class="tag">${x}</span>`).join("");
 
-  /* Render cards */
+
   $("#grid").innerHTML = projects.map(p => `
     <article class="card" data-id="${p.id}">
       <div class="card-top">
@@ -219,7 +215,7 @@
       <div class="price">${p.price}</div>
     </article>`).join("");
 
-  /* Page switching */
+ 
   function show(view) {
     document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
     $("#view-" + view).classList.add("active");
@@ -235,7 +231,7 @@
     }
   });
 
-  /* Toast */
+
   let toastTimer;
   function toast(msg) {
     const t = $("#toast");
@@ -245,7 +241,7 @@
     toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
   }
 
-  /* Auth (fake) */
+  
   function setUser(name) {
     user = name;
     $("#loginLink").textContent = "Log Out";
@@ -274,7 +270,7 @@
     e.target.reset();
   });
 
-  /* Project popup */
+
   function openModal(id) {
     const p = projects.find(x => x.id === id);
     const open = p.status === "Open";
