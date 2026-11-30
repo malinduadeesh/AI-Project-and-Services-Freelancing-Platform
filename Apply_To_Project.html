@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SkillForge AI – Submit a Proposal</title>
+<title>AI Projects &amp; Services Freelancing Platform – Submit a Proposal</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -16,16 +16,14 @@
 
   header {
     background: #fff; border-bottom: 1px solid #e6e9f0; height: 70px;
-    padding: 0 32px; display: flex; align-items: center; justify-content: space-between;
+    padding: 0 32px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
   }
   .logo {
-    font-size: 24px; font-weight: 800; letter-spacing: -0.5px; color: #2a3cc0; cursor: pointer;
-  }
-  .logo span {
-    background: linear-gradient(90deg, #2a9d8f, #10b981);
+    font-size: 18px; font-weight: 800; letter-spacing: 0.2px; cursor: pointer;
+    background: linear-gradient(90deg, #2a3cc0, #2a9d8f);
     -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
   }
-  .header-right { display: flex; align-items: center; gap: 28px; }
+  .header-right { display: flex; align-items: center; gap: 28px; flex-shrink: 0; }
   #userLabel { font-size: 13.5px; color: #7b8499; }
   .link-btn {
     background: none; border: 0; font: inherit; font-size: 16px; font-weight: 600;
@@ -83,7 +81,7 @@
     outline: 2px solid #4f46e5; outline-offset: 1px; border-color: transparent;
   }
   .proposal-card .invalid { border-color: #dc2626; }
-  .error { color: #dc2626; font-size: 13px; margin-top: 6px; min-height: 0; }
+  .error { color: #dc2626; font-size: 13px; margin-top: 6px; }
   .btn-primary {
     margin-top: 16px; padding: 0 18px; height: 44px; border: 0; border-radius: 10px;
     background: #4f46e5; color: #fff; font: inherit; font-weight: 700; font-size: 15px; cursor: pointer;
@@ -128,8 +126,8 @@
   }
 
   footer {
-    height: 65px; display: flex; align-items: center; justify-content: center;
-    font-size: 12px; color: #8a93a6; text-align: center; padding: 0 16px;
+    min-height: 65px; display: flex; align-items: center; justify-content: center;
+    font-size: 12px; color: #8a93a6; text-align: center; padding: 12px 16px;
   }
   .toast {
     position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(20px);
@@ -138,6 +136,9 @@
   }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+  @media (max-width: 1000px) {
+    .logo { font-size: 15px; }
+  }
   @media (max-width: 800px) {
     .shell { flex-direction: column; height: auto; }
     #sidebar { width: 100%; border-right: 0; border-bottom: 1px solid #e6e9f0; padding: 8px 0; display: flex; overflow-x: auto; }
@@ -147,13 +148,15 @@
     .grid, .stats { grid-template-columns: 1fr; }
     #userLabel { display: none; }
     main { padding: 28px 18px; }
+    header { height: auto; padding: 12px 18px; flex-wrap: wrap; }
+    .logo { font-size: 13px; }
   }
 </style>
 </head>
 <body>
 
 <header>
-  <div class="logo" id="logo">SkillForge<span>AI</span></div>
+  <div class="logo" id="logo">AI PROJECTS &amp; SERVICES FREELANCING PLATFORM</div>
   <div class="header-right">
     <span id="userLabel">Alex Morgan · Freelancer</span>
     <button class="link-btn" id="signOut">Sign Out</button>
@@ -181,7 +184,7 @@
         <h2 id="propTitle">AI Chatbot for Customer Support</h2>
         <form id="proposalForm" novalidate>
           <label for="budget">Your proposed budget (USD)</label>
-          <input id="budget" type="number" min="1" inputmode="decimal">
+          <input id="budget" type="text" inputmode="decimal" autocomplete="off">
           <div class="error" id="budgetErr"></div>
           <label for="cover">Cover Letter</label>
           <textarea id="cover" placeholder="Describe your approach and relevant experience..."></textarea>
@@ -252,6 +255,7 @@
       </div>
     </section>
 
+
     <section class="view" id="view-profile">
       <h1>Profile</h1>
       <div class="subtitle">Update your details</div>
@@ -270,7 +274,7 @@
   </main>
 </div>
 
-<footer>SkillForge AI • Interactive UI prototype • Sample data only • No backend or real authentication</footer>
+<footer>AI Projects &amp; Services Freelancing Platform • Interactive UI prototype • Sample data only • No backend or real authentication</footer>
 
 <div class="toast" id="toast"></div>
 
@@ -293,7 +297,7 @@
   let userName = "Alex Morgan";
   let currentProject = projects[0];
   let proposals = [];
-  try { proposals = JSON.parse(localStorage.getItem("sf_proposals") || "[]"); } catch (e) {}
+  try { proposals = JSON.parse(localStorage.getItem("app_proposals") || "[]"); } catch (e) {}
 
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s).replace(/[&<>"']/g, c =>
@@ -318,7 +322,6 @@
     if (!document.body.classList.contains("signed-out")) show("dashboard");
   });
 
-
   let toastTimer;
   function toast(msg) {
     const t = $("#toast");
@@ -327,7 +330,7 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
   }
-  
+
   $("#signOut").addEventListener("click", () => {
     document.body.classList.add("signed-out");
     show("signedout");
@@ -368,6 +371,14 @@
     show("proposal");
   });
 
+  $("#budget").addEventListener("input", (e) => {
+    let v = e.target.value.replace(/[^0-9.]/g, "");
+    const i = v.indexOf(".");
+    if (i !== -1) v = v.slice(0, i + 1) + v.slice(i + 1).replace(/\./g, "");
+    e.target.value = v;
+  });
+
+
   function clearErrors() {
     ["budget", "cover"].forEach(id => {
       $("#" + id).classList.remove("invalid");
@@ -394,7 +405,7 @@
       budget: budget,
       cover: cover
     });
-    try { localStorage.setItem("sf_proposals", JSON.stringify(proposals)); } catch (err) {}
+    try { localStorage.setItem("app_proposals", JSON.stringify(proposals)); } catch (err) {}
     e.target.reset();
     toast("Proposal submitted!");
     show("proposals");
