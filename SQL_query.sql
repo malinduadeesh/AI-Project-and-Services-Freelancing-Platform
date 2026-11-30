@@ -137,6 +137,18 @@ BEGIN
     RETURN v_average_rating;
 END;
 
+-- Member 5: Function to Calculate Total AI Services
+CREATE FUNCTION dbo.fn_GetTotalAIServices()
+RETURNS INT
+AS
+BEGIN
+    DECLARE @TotalServices INT;
+
+    SELECT @TotalServices = COUNT(*)
+    FROM dbo.AI_Service;
+
+    RETURN @TotalServices;
+END;
 
     -- Triggers
 --Trigger on Payment Insertions
