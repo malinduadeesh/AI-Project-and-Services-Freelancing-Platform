@@ -24,9 +24,20 @@ CREATE TABLE Freelancer (
     Freelancer_ID INT PRIMARY KEY,
     Freelancer_Description NVARCHAR(MAX),
     Git NVARCHAR(255),
+    Earnings DECIMAL(10,2),
 
     CONSTRAINT FK_Freelancer_User
         FOREIGN KEY (Freelancer_ID)
+        REFERENCES [User](User_ID)
+);
+
+--Client Table
+CREATE TABLE Client (
+    Client_ID INT PRIMARY KEY,
+    Client_Description NVARCHAR(MAX),
+
+    CONSTRAINT FK_Client_User
+        FOREIGN KEY (Client_ID)
         REFERENCES [User](User_ID)
 );
 
@@ -94,6 +105,21 @@ CREATE TABLE Complaint (
         REFERENCES [User](User_ID)
 );
 
+--Project Table
+CREATE TABLE Project (
+    Project_ID INT IDENTITY() PRIMARY KEY,
+    Client_ID INT NOT NULL,
+    Project_Title NVARCHAR(200) NOT NULL,
+    Project_Description NVARCHAR(MAX),
+    Project_Date DATETIME NOT NULL DEFAULT GETDATE(),
+    Project_Status NVARCHAR(20) NOT NULL DEFAULT 'Pending',
+    Project_File VARBINARY(MAX)
+
+    CONSTRAINT FK_Project_Client
+        FOREIGN KEY (Client_ID)
+        REFERENCES Client(Client_ID)
+);
+
 --Proposal Table
 CREATE TABLE Proposal (
     Proposal_ID INT IDENTITY(1,1) PRIMARY KEY,
@@ -105,7 +131,7 @@ CREATE TABLE Proposal (
 
     CONSTRAINT FK_Freelancer_User
         FOREIGN KEY (Freelancer_ID)
-        REFERENCES [User](User_ID)
+        REFERENCES Freelancer(Freelancer_ID)
 );
 
 --Project_Assignment Table
@@ -117,6 +143,14 @@ CREATE TABLE Project_Assignment (
     Assignment_Status VARCHAR(50),
     -- Primary Key
     PRIMARY KEY (Project_ID, Freelancer_ID)
+
+    CONSTRAINT FK_Project_Assignment
+        FOREIGN KEY (Project_ID)
+        REFERENCES Project(Project_ID)
+
+    CONSTRAINT FK_Freelancer_Assignment
+        FOREIGN KEY (Freelancer_ID)
+        REFERENCES [User](User_ID)
 );
 
 
@@ -150,21 +184,141 @@ BEGIN
     RETURN @TotalServices;
 END;
 
+
     -- Triggers
 --Trigger on Payment Insertions
 CREATE OR ALTER TRIGGER trg_payment_after_insert
 AFTER INSERT
-ON Payment
+ON Payment P
 BEGIN
     UPDATE Project_Assignment PA
     SET PA.Assignment_Status = 'Active'
     INNER JOIN inserted I
     ON PA.Project_ID = I.Project_ID;
+
+    UPDATE Freelancer F
+    SET F.Earnings = F.Earnings + P.Amount
+    INNER JOIN inserted I
+    ON F.Freelancer_ID = I.Freelancer_ID;
 END;
 
 
     -- Stored Procedures
+--Stored Procedure to add a freelancer
+CREATE sp_AddFreelancer
+    @Firstname NVARCHAR(50),
+    @Lastname NVARCHAR(50),
+    @Username NVARCHAR(50),
+    @Email NVARCHAR(100),
+    @Contact_Num NVARCHAR(20),
+    @Password NVARCHAR(255),
+    @Git NVARCHAR(255),
+    @Description NVARCHAR(MAX),
+    User_Type NVARCHAR(20)
+AS
+BEGIN
+    INSERT INTO [User] (
+        Firstname,
+        Lastname,
+        Username,
+        Email,
+        Contact_Num,
+        [Password],
+        User_Type
+    )
+    VALUES (
+        @Firstname,
+        @Lastname,
+        @Username,
+        @Email,
+        @Contact_Num,
+        @Password,
+        'Freelancer'
+    );
+    @DECLARE @User_ID INT;
+    SET @User_ID = SCOPE_IDENTITY();
+    INSERT INTO Freelancer (
+        Freelancer_ID,
+        Freelancer_Description,
+        Git
+    )
+    VALUES (
+        @User_ID,
+        @Description,
+        @Git
+    );
+END;
 
+--Stored Procedure to add a client
+CREATE sp_AddFreelancer
+    @Firstname NVARCHAR(50),
+    @Lastname NVARCHAR(50),
+    @Username NVARCHAR(50),
+    @Email NVARCHAR(100),
+    @Contact_Num NVARCHAR(20),
+    @Password NVARCHAR(255),
+    @Git NVARCHAR(255),
+    @Description NVARCHAR(MAX),
+    User_Type NVARCHAR(20)
+AS
+BEGIN
+    INSERT INTO [User] (
+        Firstname,
+        Lastname,
+        Username,
+        Email,
+        Contact_Num,
+        [Password],
+        User_Type
+    )
+    VALUES (
+        @Firstname,
+        @Lastname,
+        @Username,
+        @Email,
+        @Contact_Num,
+        @Password,
+        'Client'
+    );
+    @DECLARE @User_ID INT;
+    SET @User_ID = SCOPE_IDENTITY();
+    INSERT INTO Client (
+        Client_ID,
+        Client_Description
+    )
+    VALUES (
+        @User_ID,
+        @Description
+    );
+END;
 
 
     -- Views
+--View for User details
+CREATE VIEW vw_User
+AS
+SELECT
+    Username,
+    CONCAT(Firstname, ' ', Lastname) AS [Name],
+    Email,
+    Contact_Num,
+    User_Type AS [Role]
+FROM User;
+
+--View to Project Assignments
+CREATE VIEW vw_ProjectAssignments
+AS
+SELECT
+    C.Firstname + ' ' + C.Lastname AS Client_FullName,
+    F.Firstname + ' ' + F.Lastname AS Freelancer_FullName,
+    P.Project_Title,
+    PA.Price,
+    PA.Assigned_Date
+FROM Project_Assignment PA
+    INNER JOIN Project P
+        ON PA.Project_ID = P.Project_ID
+    INNER JOIN [User] C
+        ON P.Client_ID = C.User_ID
+    INNER JOIN [User] F
+        ON PA.Freelancer_ID = F.User_ID;
+ORDER BY PA.Assigned_Date DESC;
