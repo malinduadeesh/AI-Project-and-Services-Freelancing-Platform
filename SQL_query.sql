@@ -322,3 +322,190 @@ FROM Project_Assignment PA
     INNER JOIN [User] F
         ON PA.Freelancer_ID = F.User_ID;
 ORDER BY PA.Assigned_Date DESC;
+
+
+    -- Triggers
+--Trigger on Payment Insertions
+CREATE OR ALTER TRIGGER trg_payment_after_insert
+AFTER INSERT
+ON Payment P
+BEGIN
+    UPDATE Project_Assignment PA
+    SET PA.Assignment_Status = 'Active'
+    INNER JOIN inserted I
+    ON PA.Project_ID = I.Project_ID;
+
+    UPDATE Freelancer F
+    SET F.Earnings = F.Earnings + P.Amount
+    INNER JOIN inserted I
+    ON F.Freelancer_ID = I.Freelancer_ID;
+END;
+
+
+    -- Stored Procedures
+--Stored Procedure to add a freelancer
+CREATE sp_AddFreelancer
+    @Firstname NVARCHAR(50),
+    @Lastname NVARCHAR(50),
+    @Username NVARCHAR(50),
+    @Email NVARCHAR(100),
+    @Contact_Num NVARCHAR(20),
+    @Password NVARCHAR(255),
+    @Git NVARCHAR(255),
+    @Description NVARCHAR(MAX),
+    User_Type NVARCHAR(20)
+AS
+BEGIN
+    INSERT INTO [User] (
+        Firstname,
+        Lastname,
+        Username,
+        Email,
+        Contact_Num,
+        [Password],
+        User_Type
+    )
+    VALUES (
+        @Firstname,
+        @Lastname,
+        @Username,
+        @Email,
+        @Contact_Num,
+        @Password,
+        'Freelancer'
+    );
+    @DECLARE @User_ID INT;
+    SET @User_ID = SCOPE_IDENTITY();
+    INSERT INTO Freelancer (
+        Freelancer_ID,
+        Freelancer_Description,
+        Git
+    )
+    VALUES (
+        @User_ID,
+        @Description,
+        @Git
+    );
+END;
+
+--Stored Procedure to add a client
+CREATE sp_AddFreelancer
+    @Firstname NVARCHAR(50),
+    @Lastname NVARCHAR(50),
+    @Username NVARCHAR(50),
+    @Email NVARCHAR(100),
+    @Contact_Num NVARCHAR(20),
+    @Password NVARCHAR(255),
+    @Git NVARCHAR(255),
+    @Description NVARCHAR(MAX),
+    User_Type NVARCHAR(20)
+AS
+BEGIN
+    INSERT INTO [User] (
+        Firstname,
+        Lastname,
+        Username,
+        Email,
+        Contact_Num,
+        [Password],
+        User_Type
+    )
+    VALUES (
+        @Firstname,
+        @Lastname,
+        @Username,
+        @Email,
+        @Contact_Num,
+        @Password,
+        'Client'
+    );
+    @DECLARE @User_ID INT;
+    SET @User_ID = SCOPE_IDENTITY();
+    INSERT INTO Client (
+        Client_ID,
+        Client_Description
+    )
+    VALUES (
+        @User_ID,
+        @Description
+    );
+END;
+
+--Stored Procedure to Add Projects
+CREATE OR ALTER PROCEDURE sp_AddProject
+    @Client_ID INT,
+    @Project_Title NVARCHAR(150),
+    @Project_Description NVARCHAR(MAX)
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    IF NOT EXISTS (
+        SELECT 1
+        FROM Client C
+        INNER JOIN [User] U
+            ON C.Client_ID = U.User_ID
+        WHERE C.Client_ID = @Client_ID
+          AND U.User_Type = ''Client''
+    )
+    BEGIN
+        THROW 50001, ''Invalid Client ID.'', 1;
+    END;
+
+    IF NULLIF(LTRIM(RTRIM(@Project_Title)), '''') IS NULL
+    BEGIN
+        THROW 50002, ''Project title is required.'', 1;
+    END;
+
+    INSERT INTO Project
+    (
+        Client_ID,
+        Project_Title,
+        Project_Description,
+        Budget,
+        Deadline
+    )
+    VALUES
+    (
+        @Client_ID,
+        @Project_Title,
+        @Project_Description,
+        @Budget,
+        @Deadline
+    );
+
+    SELECT
+        SCOPE_IDENTITY() AS New_Project_ID,
+        ''Project created successfully.'' AS Message;
+END;
+
+
+    -- Views
+--View for User details
+CREATE VIEW vw_User
+AS
+SELECT
+    Username,
+    CONCAT(Firstname, ' ', Lastname) AS [Name],
+    Email,
+    Contact_Num,
+    User_Type AS [Role]
+FROM User;
+
+--View to Project Assignments
+CREATE VIEW vw_ProjectAssignments
+AS
+SELECT
+    C.Firstname + ' ' + C.Lastname AS Client_FullName,
+    F.Firstname + ' ' + F.Lastname AS Freelancer_FullName,
+    P.Project_Title,
+    PA.Price,
+    PA.Assigned_Date
+FROM Project_Assignment PA
+    INNER JOIN Project P
+        ON PA.Project_ID = P.Project_ID
+    INNER JOIN [User] C
+        ON P.Client_ID = C.User_ID
+    INNER JOIN [User] F
+        ON PA.Freelancer_ID = F.User_ID;
+ORDER BY PA.Assigned_Date DESC;
