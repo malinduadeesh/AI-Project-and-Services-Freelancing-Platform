@@ -10,6 +10,7 @@ function addContent(fileName, clickedButton){
     clickedButton.classList.add("active");
 }
 
+
 document.addEventListener("DOMContentLoaded", function () {
     const greetingElement = document.getElementById("dashboard-greeting");
 
