@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="en">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f4f6fb">
-    <title>Dispute Management · SkillForgeAI</title>
-    <style>
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#f4f6fb">
+        <title>Freelancer Payments</title>
+        <style>
 :root {
     color-scheme: light;
     --ink: #1b2740;
@@ -142,105 +142,54 @@ textarea:focus { outline: 3px solid #ececff; border-color: #7775ed; }
 
 </style>
 
-</head>
-<body class="role-administrator">
-    <header class="topbar">
-        <a class="brand" href="#" aria-label="SkillForgeAI"><span>SkillForge</span><b>AI</b></a>
-        <div class="account-tools"><span class="demo-label">Demo account</span><span class="role-pill">Administrator</span><a class="sign-out" href="#">Exit demo</a></div>
-    </header>
-    <div class="app-shell">
-        <aside class="sidebar" aria-label="Administrator navigation">
-            <p class="workspace-label">Administrator workspace</p>
-            <nav>
-                <a class="nav-link" href="#"><span class="nav-icon" aria-hidden="true">▦</span><span>Dashboard</span></a>
-                <a class="nav-link" href="#"><span class="nav-icon" aria-hidden="true">♙</span><span>Users</span></a>
-                <a class="nav-link" href="#"><span class="nav-icon" aria-hidden="true">✦</span><span>AI Skills</span></a>
-                <a class="nav-link" href="#"><span class="nav-icon" aria-hidden="true">◆</span><span>AI Services</span></a>
-                <a class="nav-link" href="#"><span class="nav-icon" aria-hidden="true">▣</span><span>Projects</span></a>
-                <a class="nav-link is-active" href="disputes.html" aria-current="page"><span class="nav-icon" aria-hidden="true">⚑</span><span>Disputes</span></a>
-            </nav>
-        </aside>
-        <main class="main-content">
-            <div class="page-heading">
-                <div><p class="eyebrow">Administrator workspace</p><h1>Dispute Management</h1><p class="page-subtitle">Review and resolve marketplace issues</p></div>
-                <span class="sample-chip"><span aria-hidden="true"></span> Sample data</span>
-            </div>
-            <section class="panel table-panel" aria-label="Administrator dispute cases">
-                <div class="table-scroll">
-                    <table>
-                        <thead><tr><th scope="col">Case</th><th scope="col">Project</th><th scope="col">Issue</th><th scope="col">Status</th><th scope="col">Action</th></tr></thead>
-                        <tbody>
-                            <tr class="dispute-row" data-case-id="101">
-                                <td data-label="Case" class="case-cell">#101</td>
-                                <td data-label="Project" class="project-cell">Product Image Classification</td>
-                                <td data-label="Issue">Timeline clarification</td>
-                                <td data-label="Status"><span class="status status-open">Open</span></td>
-                                <td data-label="Action"><button class="button-primary resolve-button" type="button" data-case="101">Mark Resolved</button></td>
-                            </tr>
-                        </tbody>
-                    </table>
+    </head>
+    <body class="role-freelancer">
+        
+            <main class="main-content">
+                <div class="page-heading">
+                    <div>
+                        <p class="eyebrow">Freelancer workspace</p>
+                        <h1>Payments</h1>
+                        <p class="page-subtitle">View recorded project payments and transaction statuses</p>
+                    </div>
+                    <span class="sample-chip">
+                        <span aria-hidden="true"></span>
+                         Sample data
+                    </span>
                 </div>
-            </section>
-
-            <dialog class="resolution-dialog" id="resolution-dialog" aria-labelledby="resolution-title">
-                <form method="dialog" id="resolution-form">
-                    <div class="dialog-heading">
-                        <div><p class="eyebrow">Case <span id="dialog-case-number">#101</span></p><h2 id="resolution-title">Resolve dispute</h2></div>
-                        <button class="icon-button" type="submit" value="cancel" formnovalidate aria-label="Close dialog">×</button>
+                <section class="panel table-panel" aria-label="Freelancer payment history">
+                    <div class="table-scroll">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Project</th>
+                                    <th scope="col">Amount</th>
+                                    <th scope="col">Date</th>
+                                    <th scope="col">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td data-label="Project" class="project-cell">Sales Forecasting Dashboard</td>
+                                    <td data-label="Amount" class="amount-cell">$1,150.00</td>
+                                    <td data-label="Date">Nov 18, 2026</td>
+                                    <td data-label="Status">
+                                        <span class="status status-paid">Paid</span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td data-label="Project" class="project-cell">Product Image Classification</td>
+                                    <td data-label="Amount" class="amount-cell">$650.00</td>
+                                    <td data-label="Date">Nov 20, 2026</td>
+                                    <td data-label="Status">
+                                        <span class="status status-pending">Pending</span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
                     </div>
-                    <p class="dialog-copy">Add the resolution note that will be saved with the case.</p>
-                    <label class="field-label" for="resolution-note">Resolution note</label>
-                    <textarea id="resolution-note" name="resolution" rows="4" maxlength="1000" required placeholder="Summarize the agreed outcome..."></textarea>
-                    <p class="field-hint">Up to 1,000 characters.</p>
-                    <div class="dialog-actions">
-                        <button class="button-secondary" type="submit" value="cancel" formnovalidate>Cancel</button>
-                        <button class="button-primary" type="button" id="confirm-resolution">Confirm resolution</button>
-                    </div>
-                    <p class="demo-warning">Prototype only: this change is not saved to the database.</p>
-                </form>
-            </dialog>
-            <footer class="page-footer">SkillForge AI <span>•</span> UI prototype <span>•</span> Sample data only <span>•</span> No live account or payment processing</footer>
-        </main>
-    </div>
-<script>
-(() => {
-    const dialog = document.querySelector('#resolution-dialog');
-    const note = document.querySelector('#resolution-note');
-    const caseNumber = document.querySelector('#dialog-case-number');
-    const confirmButton = document.querySelector('#confirm-resolution');
-    let selectedRow = null;
-
-    document.querySelectorAll('.resolve-button').forEach((button) => {
-        button.addEventListener('click', () => {
-            selectedRow = button.closest('.dispute-row');
-            caseNumber.textContent = `#${button.dataset.case}`;
-            note.value = '';
-            dialog.showModal();
-            note.focus();
-        });
-    });
-
-    confirmButton?.addEventListener('click', () => {
-        const resolution = note.value.trim();
-        if (!resolution) {
-            note.setCustomValidity('Add a short resolution note before confirming.');
-            note.reportValidity();
-            note.addEventListener('input', () => note.setCustomValidity(''), { once: true });
-            return;
-        }
-
-        // This is a visual prototype only. Member 5 will connect this action to storage.
-        if (selectedRow) {
-            const status = selectedRow.querySelector('.status');
-            status.textContent = 'Resolved';
-            status.className = 'status status-resolved';
-            const actionCell = selectedRow.querySelector('.resolve-button')?.parentElement;
-            if (actionCell) actionCell.innerHTML = '<span class="resolved-label">Resolved</span>';
-        }
-        dialog.close();
-    });
-})();
-
-</script>
-</body>
+                </section>
+            </main>
+            
+    </body>
 </html>

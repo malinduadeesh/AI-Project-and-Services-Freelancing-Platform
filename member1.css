@@ -220,13 +220,6 @@ legend {
     accent-color: var(--purple)
 }
 
-.foot {
-    text-align: center;
-    color: #8795b2;
-    font-size: 12px;
-    padding: 25px 10px 35px
-}
-
 .shell {
     display: flex;
     min-height: calc(100vh - 70px)
@@ -235,7 +228,7 @@ legend {
 .sidebar {
     width: 245px;
     flex-shrink: 0;
-    background: #fff;
+    background: white;
     border-right: 1px solid #e2e7f0;
     padding: 26px 13px
 }

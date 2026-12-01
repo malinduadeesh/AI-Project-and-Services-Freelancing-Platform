@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f4f6fb">
-    <title>Payments · SkillForgeAI</title>
+    <title>Client Payments</title>
     <style>
 :root {
     color-scheme: light;
@@ -143,43 +143,60 @@ textarea:focus { outline: 3px solid #ececff; border-color: #7775ed; }
 </style>
 
 </head>
-<body class="role-freelancer">
-    <header class="topbar">
-        <a class="brand" href="#" aria-label="SkillForgeAI"><span>SkillForge</span><b>AI</b></a>
-        <div class="account-tools"><span class="demo-label">Demo account</span><span class="role-pill">Freelancer</span><a class="sign-out" href="#">Exit demo</a></div>
-    </header>
-    <div class="app-shell">
-        <aside class="sidebar" aria-label="Freelancer navigation">
-            <p class="workspace-label">Freelancer workspace</p>
-            <nav>
-                <a class="nav-link" href="#"><span class="nav-icon" aria-hidden="true">▦</span><span>Dashboard</span></a>
-                <a class="nav-link" href="#"><span class="nav-icon" aria-hidden="true">⌕</span><span>Find Projects</span></a>
-                <a class="nav-link" href="#"><span class="nav-icon" aria-hidden="true">▤</span><span>My Proposals</span></a>
-                <a class="nav-link" href="#"><span class="nav-icon" aria-hidden="true">◫</span><span>My Assignments</span></a>
-                <a class="nav-link" href="#"><span class="nav-icon" aria-hidden="true">✦</span><span>My Skills &amp; Services</span></a>
-                <a class="nav-link is-active" href="freelancer.html" aria-current="page"><span class="nav-icon" aria-hidden="true">$</span><span>Payments</span></a>
-                <a class="nav-link" href="../reviews/freelancer.html"><span class="nav-icon" aria-hidden="true">☆</span><span>Reviews</span></a>
-                <a class="nav-link" href="#"><span class="nav-icon" aria-hidden="true">♙</span><span>Profile</span></a>
-            </nav>
-        </aside>
-        <main class="main-content">
-            <div class="page-heading">
-                <div><p class="eyebrow">Freelancer workspace</p><h1>Payments</h1><p class="page-subtitle">View recorded project payments and transaction statuses</p></div>
-                <span class="sample-chip"><span aria-hidden="true"></span> Sample data</span>
-            </div>
-            <section class="panel table-panel" aria-label="Freelancer payment history">
-                <div class="table-scroll">
-                    <table>
-                        <thead><tr><th scope="col">Project</th><th scope="col">Amount</th><th scope="col">Date</th><th scope="col">Status</th></tr></thead>
-                        <tbody>
-                            <tr><td data-label="Project" class="project-cell">Sales Forecasting Dashboard</td><td data-label="Amount" class="amount-cell">$1,150.00</td><td data-label="Date">Nov 18, 2026</td><td data-label="Status"><span class="status status-paid">Paid</span></td></tr>
-                            <tr><td data-label="Project" class="project-cell">Product Image Classification</td><td data-label="Amount" class="amount-cell">$650.00</td><td data-label="Date">Nov 20, 2026</td><td data-label="Status"><span class="status status-pending">Pending</span></td></tr>
-                        </tbody>
-                    </table>
+    <body class="role-client">
+
+            <main class="main-content">
+
+                <div class="page-heading">
+                    <div>
+                        <p class="eyebrow">Client workspace</p>
+                        <h1>Payments</h1>
+                        <p class="page-subtitle">
+                            View recorded project payments and transaction statuses
+                        </p>
+                    </div>
+
+                    <span class="sample-chip">
+                        <span aria-hidden="true"></span>
+                        Sample data
+                    </span>
                 </div>
-            </section>
-            <footer class="page-footer">SkillForge AI <span>•</span> UI prototype <span>•</span> Sample data only <span>•</span> No live account or payment processing</footer>
-        </main>
-    </div>
-</body>
+
+                <section class="panel table-panel" aria-label="Client payment history">
+                    <div class="table-scroll">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Project</th>
+                                    <th scope="col">Amount</th>
+                                    <th scope="col">Date</th>
+                                    <th scope="col">Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr>
+                                    <td data-label="Project" class="project-cell">Sales Forecasting Dashboard</td>
+                                    <td data-label="Amount" class="amount-cell">$1,150.00</td>
+                                    <td data-label="Date">Nov 18, 2026</td>
+                                    <td data-label="Status">
+                                        <span class="status status-paid">Paid</span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td data-label="Project" class="project-cell">Product Image Classification</td>
+                                    <td data-label="Amount" class="amount-cell">$650.00</td>
+                                    <td data-label="Date">Nov 20, 2026</td>
+                                    <td data-label="Status">
+                                        <span class="status status-pending">Pending</span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </section>
+            </main>
+            
+    </body>
 </html>

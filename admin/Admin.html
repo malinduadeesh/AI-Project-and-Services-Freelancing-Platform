@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Administrator - AI Projects and Services Freelancing Platform</title>
+        <link rel="stylesheet" href="../structure.css">
+        <script src="../script.js" defer></script>
+    </head>
+    <body>
+
+        <header class="header">
+            <div class="logo">
+                AI Projects and Services Freelancing Platform
+            </div>
+
+            <div class="top-right">
+                <span>Administrator</span>
+                <a href="../HomePage.html">Sign Out</a>
+            </div>
+        </header>
+
+        <div class="container">
+
+            <aside class="sidebar">
+
+                <button class="active"
+                    onclick="addContent('AdminDashboard.html', this)">
+                    Dashboard
+                </button>
+
+                <button onclick="addContent('ManageUsers.html', this)">
+                    Manage users
+                </button>
+
+                <button
+                    onclick="addContent('../AISkills.html', this)">
+                    AI Skills
+                </button>
+
+                <button
+                    onclick="addContent('../AIServices.html', this)">
+                    AI Services
+                </button>
+
+                <button
+                    onclick="addContent('../ProjectsAdmin.html', this)">
+                    Projects
+                </button>
+
+                <button
+                    onclick="addContent('../proposals/ProposalsAdmin.html', this)">
+                    Proposals
+                </button>
+
+                <button
+                    onclick="addContent('../Complaints.html', this)">
+                    Complaints
+                </button>
+
+            </aside>
+
+            <main class="main">
+                <iframe
+                    id="content-frame"
+                    class="content-frame"
+                    name="mainContent"
+                    title="Administrator Content"
+                    src="AdminDashboard.html">
+                </iframe>
+            </main>
+
+        </div>
+
+    </body>
+</html>
