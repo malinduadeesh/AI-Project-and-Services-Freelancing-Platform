@@ -50,3 +50,49 @@ document.addEventListener("DOMContentLoaded", function () {
         ? Name + " · Freelancer"
         : "Freelancer";
 });
+
+
+document.addEventListener("DOMContentLoaded", function () {
+    const searchInput = document.getElementById("project-search");
+
+    if (!searchInput) return;
+
+    const projects = document.querySelectorAll(".project[data-project]");
+
+    searchInput.addEventListener("input", function () {
+        const searchText = searchInput.value.toLowerCase().trim();
+
+        projects.forEach(function (project) {
+            const projectText = project.textContent.toLowerCase();
+
+            project.hidden = !projectText.includes(searchText);
+        });
+    });
+});
+
+
+
+document.addEventListener("DOMContentLoaded", function () {
+    const form = document.getElementById("register-form");
+
+    if (!form) return;
+
+    form.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const password = document.getElementById("password");
+        const confirmPassword = document.getElementById("confirm-password");
+        if (!password || !confirmPassword) {
+            console.error("Password fields not found.");
+            return;
+        }
+
+        if (password.value !== confirmPassword.value) {
+            alert("Passwords do not match!");
+            return;
+        }
+
+        alert("Registration form validated successfully!");
+    });
+});
+
