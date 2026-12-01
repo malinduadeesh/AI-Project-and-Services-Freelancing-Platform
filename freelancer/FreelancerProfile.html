@@ -1,0 +1,291 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Freelancer Profile | Ai Projects And Services Freelancing Platform</title>
+    <link rel="stylesheet" href="../member1.css">
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f6fc;
+            color: #243047;
+        }
+
+        .profile-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 30px;
+        }
+
+        .page-heading {
+            margin-bottom: 25px;
+        }
+
+        .page-heading h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .page-heading p {
+            color: #788399;
+        }
+
+        .profile-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 22px;
+        }
+
+        .profile-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .profile-avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: #e5e7ff;
+            color: #4545b5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        .profile-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .profile-info h2 {
+            margin-bottom: 5px;
+        }
+
+        .profile-info p {
+            color: #788399;
+        }
+
+        .edit-btn {
+            background: #243047;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .detail-label {
+            color: #788399;
+            font-size: 14px;
+            margin-bottom: 7px;
+        }
+
+        .detail-value {
+            font-size: 16px;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        .skill-tag {
+            display: inline-block;
+            background: #eeeeff;
+            color: #5555a5;
+            padding: 9px 13px;
+            border-radius: 7px;
+            margin: 5px;
+            font-size: 14px;
+        }
+
+        .section-title {
+            margin-top: 0;
+            margin-bottom: 22px;
+        }
+
+        @media (max-width: 650px) {
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="profile-container">
+
+        <div class="page-heading">
+            <h1>My Profile</h1>
+            <p>Manage your personal and professional information.</p>
+        </div>
+
+        <section class="profile-card">
+            <div class="profile-header">
+                <div class="profile-info">
+                    <div class="profile-avatar">FL</div>
+                    <div>
+                        <h2>Freelancer Name</h2>
+                        <p>AI Freelancer</p>
+                    </div>
+                </div>
+
+        <button class="edit-btn" id="edit-profile-btn">
+           Edit Profile
+        </button>
+
+            </div>
+        </section>
+
+        <section class="profile-card">
+            <h2 class="section-title">Personal Information</h2>
+
+            <div class="details-grid">
+                <div>
+                    <p class="detail-label">First Name</p>
+                    <p class="detail-value">Freelancer</p>
+                </div>
+
+                <div>
+                    <p class="detail-label">Last Name</p>
+                    <p class="detail-value">Name</p>
+                </div>
+
+                <div>
+                    <p class="detail-label">Username</p>
+                    <p class="detail-value">freelancer123</p>
+                </div>
+
+                <div>
+                    <p class="detail-label">Email Address</p>
+                    <p class="detail-value">freelancer@example.com</p>
+                </div>
+
+                <div>
+                    <p class="detail-label">Contact Number</p>
+                    <p class="detail-value">Not provided</p>
+                </div>
+
+                <div>
+                    <p class="detail-label">GitHub Profile</p>
+                    <p class="detail-value">Not provided</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="profile-card">
+            <h2 class="section-title">Professional Description</h2>
+            <p>
+                AI freelancer interested in developing intelligent
+                solutions and working on AI-related projects.
+            </p>
+        </section>
+
+        <section class="profile-card">
+            <h2 class="section-title">My Skills</h2>
+
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">Machine Learning</span>
+            <span class="skill-tag">Data Analytics</span>
+        </section>
+
+        <section class="profile-card">
+            <h2 class="section-title">My Services</h2>
+
+            <span class="skill-tag">AI Chatbot Development</span>
+            <span class="skill-tag">Predictive Analytics</span>
+        </section>
+
+    </main>
+    <script>
+document.addEventListener("DOMContentLoaded", function () {
+    const editButton = document.getElementById("edit-profile-btn");
+    const details = document.querySelectorAll(
+        ".details-grid .detail-value"
+    );
+
+    if (!editButton || details.length === 0) return;
+
+    let editing = false;
+    const savedProfile = localStorage.getItem("freelancerProfileData");
+
+if (savedProfile) {
+    try {
+        const profileData = JSON.parse(savedProfile);
+
+        if (Array.isArray(profileData) &&
+            profileData.length === details.length) {
+            details.forEach(function (detail, index) {
+                detail.textContent = profileData[index];
+            });
+        }
+    } catch (error) {
+        console.error("Unable to load saved profile:", error);
+    }
+}
+
+    editButton.addEventListener("click", function () {
+        if (!editing) {
+            details.forEach(function (detail) {
+                const currentValue = detail.textContent.trim();
+                const input = document.createElement("input");
+
+                input.type = "text";
+                input.value = currentValue === "Not provided"
+                    ? ""
+                    : currentValue;
+
+                input.style.width = "100%";
+                input.style.padding = "8px";
+                input.style.border = "1px solid #ccc";
+                input.style.borderRadius = "6px";
+
+                detail.textContent = "";
+                detail.appendChild(input);
+            });
+
+            editButton.textContent = "Save Changes";
+            editing = true;
+        } else {
+            details.forEach(function (detail) {
+                const input = detail.querySelector("input");
+
+                if (input) {
+                    detail.textContent =
+                        input.value.trim() || "Not provided";
+                }
+            });
+    const profileData = Array.from(details).map(function (detail) {
+        return detail.textContent.trim();
+    });
+
+    localStorage.setItem(
+       "freelancerProfileData",
+        JSON.stringify(profileData)
+);
+            editButton.textContent = "Edit Profile";
+            editing = false;
+        }
+    });
+});
+</script>
+</body>
+</html>
