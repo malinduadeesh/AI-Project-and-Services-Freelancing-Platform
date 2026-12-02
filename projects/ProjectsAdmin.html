@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css">
+  </head>
+
+  <body>
+    <div>
+      <div class="header">
+        <h1>Projects</h1>
+        <div class="page-subtitle">View project listings and current statuses</div>
+      </div>
+      <div class="header">
+        <div class="header-right">
+          <button class="btn" onclick="openModal()">+ Add Project</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="main-content">
+      <div class="search-head">
+        <div class="page-head">
+          <input class="search-input" type="text" id="search" placeholder="Search projects or clients..." oninput="draw()">
+          <select class="toolbar" id="filter" onchange="draw()">
+            <option>All</option>
+            <option>Open</option>
+            <option>In Progress</option>
+            <option>Closed</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="card table-wrap">
+        <table>
+          <tr>
+            <th>Project</th>
+            <th>Client</th>
+            <th>Budget</th>
+            <th>Required Skills</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+
+      <div class="overlay" id="shade">
+        <div class="modal">
+          <h2>Add Project</h2>
+
+          <label>Project name</label>
+          <input id="fName" type="text" placeholder="e.g. Voice Assistant for Clinics">
+          
+          <label>Client</label>
+          <input id="fClient" type="text" placeholder="Company name">
+          
+          <label>Budget (USD)</label>
+          <input id="fBudget" type="text" placeholder="e.g. 700" oninput="this.value=this.value.replace(/[^0-9]/g,'')" autocomplete="off">
+          
+          <label>Required skills</label>
+          <input id="fSkills" type="text" placeholder="Separate with commas">
+          
+          <label>Status</label>
+          <select id="fStatus">
+            <option>Open</option>
+            <option>In Progress</option>
+            <option>Closed</option>
+          </select>
+          <div class="error" id="err"></div>
+          <div class="actions">
+            <button class="btn btn-outline btn-sm" onclick="closeModal()">Cancel</button>
+            <button class="btn btn-outline btn-danger btn-sm" onclick="addProject()">Add Project</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="toast" id="msg"></div>
+    </div>
+
+    <script>
+    var projects = [
+      {name: "AI Chatbot for Customer Support", client: "BrightWave Solutions", budget: 850, skills: "NLP, Python, Chatbots", status: "Open"},
+      {name: "Sales Forecasting Dashboard", client: "Nova Retail", budget: 1200, skills: "Machine Learning, Python, Analytics", status: "Open"},
+      {name: "Product Image Classification", client: "Pixel Labs", budget: 650, skills: "Computer Vision, Deep Learning", status: "In Progress"},
+      {name: "Document Summarization Tool", client: "Acme Docs", budget: 950, skills: "Generative AI, NLP", status: "Open"}
+    ];
+    var timer;
+
+    function $(id) { return document.getElementById(id); }
+    function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
+    function message(t) {
+      $("msg").innerText = t;
+      $("msg").style.display = "block";
+      clearTimeout(timer);
+      timer = setTimeout(function () { $("msg").style.display = "none"; }, 2500);
+    }
+
+    function draw() {
+      var q = $("search").value.toLowerCase();
+      var f = $("filter").value;
+      var html = "";
+      projects.forEach(function (p, i) {
+        if ((p.name + " " + p.client).toLowerCase().indexOf(q) == -1) return;
+        if (f != "All" && p.status != f) return;
+        html += "<tr><td>" + esc(p.name) + "</td><td>" + esc(p.client) + "</td><td>$" + p.budget.toLocaleString("en-US") + "</td><td>" + esc(p.skills) + "</td>" +
+          '<td><button class="tag ' + p.status.replace(" ", "") + '" onclick="nextStatus(' + i + ')" title="Click to change status">' + p.status + '</button></td>' +
+          '<td><button class="small" onclick="removeProject(' + i + ')">Delete</button></td></tr>';
+      });
+      if (html == "") html = '<tr><td colspan="6" class="empty">No projects found.</td></tr>';
+      $("rows").innerHTML = html;
+    }
+
+    function nextStatus(i) {
+      var order = ["Open", "In Progress", "Closed"];
+      projects[i].status = order[(order.indexOf(projects[i].status) + 1) % 3];
+      draw();
+      message("Status changed to " + projects[i].status);
+    }
+
+    function removeProject(i) {
+      if (!confirm('Delete "' + projects[i].name + '"?')) return;
+      projects.splice(i, 1);
+      draw();
+      message("Project deleted");
+    }
+
+    function openModal() {
+      ["fName", "fClient", "fBudget", "fSkills"].forEach(function (id) {
+        $(id).value = "";
+        $(id).classList.remove("bad");
+      });
+      $("fStatus").value = "Open";
+      $("err").innerText = "";
+      $("shade").classList.add("on");
+      $("fName").focus();
+    }
+
+    function closeModal() { $("shade").classList.remove("on"); }
+
+    function addProject() {
+      var bad = false;
+      ["fName", "fClient", "fBudget", "fSkills"].forEach(function (id) {
+        var empty = $(id).value.trim() == "";
+        $(id).classList.toggle("bad", empty);
+        if (empty) bad = true;
+      });
+      if (bad) { $("err").innerText = "Please fill in every box."; return; }
+      projects.unshift({
+        name: $("fName").value.trim(),
+        client: $("fClient").value.trim(),
+        budget: Number($("fBudget").value),
+        skills: $("fSkills").value.trim(),
+        status: $("fStatus").value
+      });
+      closeModal();
+      draw();
+      message("Project added");
+    }
+
+    document.addEventListener("keydown", function (e) { if (e.key == "Escape") closeModal(); });
+    draw();
+    </script>
+
+  </body>
+</html>

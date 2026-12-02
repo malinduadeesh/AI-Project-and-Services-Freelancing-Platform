@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Manager Dashboard</title>
+        <link rel="stylesheet" href="../style.css">
+        <script src="../script.js" defer></script>
+    </head>
+    <body>
+
+        <header class="header">
+            <div class="logo">
+                AI Projects and Services Freelancincing Platform
+            </div>
+            <div class="header">
+                <span>Platform Manager · Manager</span>
+                <a href="../public/HomePage.html">Sign Out</a>
+            </div>
+        </header>
+
+        <div class="app-shell">
+            <aside class="sidebar">
+                <h4 class="sidebar-title">MANAGER WORKSPACE</h4>
+                <button 
+                    class="nav-item active" onclick="addContent('ManagerDashboard.html', this)">
+                    Dashboard
+                </button>
+                <button class="nav-item"
+                    onclick="addContent('', this)">
+                    Users
+                </button>
+                <button class="nav-item"
+                    onclick="addContent('', this)">
+                    Projects
+                </button>
+                <button class="nav-item"
+                    onclick="addContent('', this)">
+                    Project Assignments
+                </button>
+                <button class="nav-item"
+                    onclick="addContent('', this)">
+                    Payments
+                </button>
+                <button class="nav-item"
+                    onclick="addContent('', this)">
+                    Complaints
+                </button>
+            </aside>
+            
+            <main class="main-content flush">
+                <iframe
+                    id="content-frame"
+                    class="content-frame"
+                    name="mainContent">
+                </iframe>
+            </main>
+        </div>
+
+    </body>
+</html>

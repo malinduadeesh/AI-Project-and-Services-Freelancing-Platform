@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AI Projects &amp; Services Freelancing Platform – Submit a Proposal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  
+  <body>
+    <header class="header">
+      <div class="logo" id="logo">AI PROJECTS &amp; SERVICES FREELANCING PLATFORM</div>
+      <div class="header-right">
+        <span id="userLabel">Alex Morgan · Freelancer</span>
+        <button class="link-btn" id="signOut">Sign Out</button>
+      </div>
+    </header>
+
+    <div class="app-shell">
+      <aside id="sidebar" class="sidebar">
+        <div class="side-title">FREELANCER WORKSPACE</div>
+        <button class="nav-item" data-view="dashboard"><span class="ic">▦</span>Dashboard</button>
+        <button class="nav-item" data-view="projects"><span class="ic">⌕</span>Find Projects</button>
+        <button class="nav-item" data-view="proposals"><span class="ic">▤</span>My Proposals</button>
+        <button class="nav-item" data-view="assignments"><span class="ic">◫</span>My Assignments</button>
+        <button class="nav-item" data-view="payments"><span class="ic">$</span>Payments</button>
+        <button class="nav-item" data-view="reviews"><span class="ic">☆</span>Reviews</button>
+        <button class="nav-item" data-view="profile"><span class="ic">♙</span>Profile</button>
+      </aside>
+
+      <main class="main-content">
+        <section class="view active" id="view-proposal">
+          <div class="page-heading">
+            <h1>Submit a Proposal</h1>
+            <div class="page-subtitle">Explain how you can deliver this project</div>
+          </div>
+          
+          <div class="card form-card">
+            <h2 id="propTitle">AI Chatbot for Customer Support</h2>
+            <form id="proposalForm" novalidate>
+              <label for="budget">Your proposed budget (USD)</label>
+              <input id="budget" type="text" inputmode="decimal" autocomplete="off">
+              <div class="error" id="budgetErr"></div>
+              <label for="cover">Cover Letter</label>
+              <textarea id="cover" placeholder="Describe your approach and relevant experience..."></textarea>
+              <div class="error" id="coverErr"></div>
+              <div class="actions">
+                <button class="btn" type="submit">Submit Proposal</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <section class="view" id="view-dashboard">
+          <div class="page-heading">
+            <h1>Dashboard</h1>
+            <div class="page-subtitle">Your freelancer activity at a glance</div>
+          </div>
+          
+          <div class="grid grid-3">
+            <div class="card stat"><strong class="stat-value" id="stProposals">0</strong><span class="stat-label">Proposals sent</span></div>
+            <div class="card stat"><strong class="stat-value">1</strong><span class="stat-label">Active assignment</span></div>
+            <div class="card stat"><strong class="stat-value">$650</strong><span class="stat-label">Pending payment</span></div>
+        </section>
+
+        <section class="view" id="view-projects">
+          <div class="page-heading">
+            <div>
+              <h1>Find Projects</h1>
+              <p class="page-subtitle">Browse available opportunities and apply</p>
+            </div>
+          </div>
+          <div class="grid grid-2" id="grid"></div>
+        </section>
+
+        <section class="view" id="view-proposals">
+          <div class="page-heading">
+            <div>
+              <h1>My Proposals</h1>
+              <p class="page-subtitle">Proposals you have sent to clients</p>
+            </div>
+          </div>
+          <div id="proposalList"></div>
+        </section>
+
+        <section class="view" id="view-assignments">
+          <div class="page-heading">
+            <div>
+              <h1>My Assignments</h1>
+              <p class="page-subtitle">Projects you are currently working on</p>
+            </div>
+          </div>
+          <div class="stack">
+            <div class="card">
+              <div class="card-top"><h3>Product Image Classification</h3><span class="badge badge-info">In Progress</span></div>
+              <p class="card-text">Categorize product images using a trained image classifier.</p>
+              <p class="card-text">Pixel Labs • $650</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="view-payments">
+          <div class="page-heading">
+            <div>
+              <h1>Payments</h1>
+              <p class="page-subtitle">Your earnings and pending payments</p>
+            </div>
+          </div>
+          <div class="stack">
+            <div class="card">
+              <div class="card-top"><h3>Product Image Classification</h3><span class="badge badge-warning">Pending</span></div>
+              <p class="card-text">Pixel Labs • $650</p>
+            </div>
+            <div class="card">
+              <div class="card-top"><h3>FAQ Bot Prototype</h3><span class="badge badge-success">Paid</span></div>
+              <p class="card-text">Brightside Co • $400</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="view-reviews">
+          <div class="page-heading">
+            <div>
+              <h1>Reviews</h1>
+              <p class="page-subtitle">What clients say about your work</p>
+            </div>
+          </div>
+          <div class="stack">
+            <div class="card">
+              <div class="card-top"><h3>★★★★★ FAQ Bot Prototype</h3></div>
+              <p class="card-text">Delivered fast and communicated clearly. Would hire again.</p>
+              <p class="card-text">Brightside Co</p>
+            </div>
+          </div>
+        </section>
+
+
+        <section class="view" id="view-profile">
+          <div class="page-heading">
+            <div>
+              <h1>Profile</h1>
+              <p class="page-subtitle">Update your details</p>
+            </div>
+          </div>
+          <form class="card form-card" id="profileForm">
+            <label for="pname">Full name</label>
+            <input id="pname" type="text" required>
+            <div class="actions">
+              <button class="btn" type="submit">Save changes</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="view" id="view-signedout">
+          <div class="page-heading">
+            <div>
+              <h1>You're signed out</h1>
+              <p class="page-subtitle">Log in again to continue to your workspace</p>
+            </div>
+          </div>
+          <button class="btn" id="signInBig">Log In</button>
+        </section>
+      </main>
+    </div>
+
+    <footer class="footer">AI Projects &amp; Services Freelancing Platform • Interactive UI prototype • Sample data only • No backend or real authentication</footer>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+      const projects = [
+        { id: 1, status: "Open", company: "BrightWave Solutions", title: "AI Chatbot for Customer Support",
+          desc: "Build a helpful AI assistant for customer support and common questions.",
+          tags: ["NLP", "Python", "Chatbots"], price: "$850" },
+        { id: 2, status: "Open", company: "Nova Retail", title: "Sales Forecasting Dashboard",
+          desc: "Create a forecasting model and a simple dashboard for monthly sales.",
+          tags: ["Machine Learning", "Python", "Analytics"], price: "$1,200" },
+        { id: 3, status: "In Progress", company: "Pixel Labs", title: "Product Image Classification",
+          desc: "Categorize product images using a trained image classifier.",
+          tags: ["Computer Vision", "Deep Learning"], price: "$650" },
+        { id: 4, status: "Open", company: "Acme Docs", title: "Document Summarization Tool",
+          desc: "Create a tool to summarize uploaded business documents.",
+          tags: ["Generative AI", "NLP"], price: "$950" }
+      ];
+
+      let userName = "Alex Morgan";
+      let currentProject = projects[0];
+      let proposals = [];
+      try { proposals = JSON.parse(localStorage.getItem("app_proposals") || "[]"); } catch (e) {}
+
+      const $ = (s) => document.querySelector(s);
+      const esc = (s) => String(s).replace(/[&<>"']/g, c =>
+        ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+      const tagsHtml = (t) => t.map(x => `<span class="tag">${x}</span>`).join("");
+
+      function show(view) {
+        document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+        $("#view-" + view).classList.add("active");
+        document.querySelectorAll("#sidebar button").forEach(b =>
+          b.classList.toggle("active", b.dataset.view === view));
+        if (view === "dashboard") $("#stProposals").textContent = proposals.length;
+        if (view === "proposals") renderProposals();
+        if (view === "profile") $("#pname").value = userName;
+        $("main").scrollTop = 0;
+      }
+      $("#sidebar").addEventListener("click", (e) => {
+        const b = e.target.closest("button[data-view]");
+        if (b) show(b.dataset.view);
+      });
+      $("#logo").addEventListener("click", () => {
+        if (!document.body.classList.contains("signed-out")) show("dashboard");
+      });
+
+      let toastTimer;
+      function toast(msg) {
+        const t = $("#toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+      }
+
+      $("#signOut").addEventListener("click", () => {
+        document.body.classList.add("signed-out");
+        show("signedout");
+        toast("Signed out");
+      });
+      function signIn() {
+        document.body.classList.remove("signed-out");
+        show("dashboard");
+        toast("Welcome back, " + userName);
+      }
+
+      $("#grid").innerHTML = projects.map(p => `
+        <article class="card">
+          <div class="card-top">
+            <span class="badge ${p.status === "Open" ? "open" : "progress"}">${p.status}</span>
+            <span class="company">${p.company}</span>
+          </div>
+          <h2>${p.title}</h2>
+          <p>${p.desc}</p>
+          <div class="tags">${tagsHtml(p.tags)}</div>
+          <div class="card-bottom">
+            <div class="price">${p.price}</div>
+            <button class="btn-primary" data-apply="${p.id}" ${p.status === "Open" ? "" : "disabled"}>
+              ${p.status === "Open" ? "Apply" : "Closed"}
+            </button>
+          </div>
+        </article>`).join("");
+
+      $("#grid").addEventListener("click", (e) => {
+        const b = e.target.closest("[data-apply]");
+        if (!b) return;
+        currentProject = projects.find(p => p.id === Number(b.dataset.apply));
+        $("#propTitle").textContent = currentProject.title;
+        $("#proposalForm").reset();
+        clearErrors();
+        show("proposal");
+      });
+
+      $("#budget").addEventListener("input", (e) => {
+        let v = e.target.value.replace(/[^0-9.]/g, "");
+        const i = v.indexOf(".");
+        if (i !== -1) v = v.slice(0, i + 1) + v.slice(i + 1).replace(/\./g, "");
+        e.target.value = v;
+      });
+
+
+      function clearErrors() {
+        ["budget", "cover"].forEach(id => {
+          $("#" + id).classList.remove("invalid");
+          $("#" + id + "Err").textContent = "";
+        });
+      }
+      function fail(id, msg) {
+        $("#" + id).classList.add("invalid");
+        $("#" + id + "Err").textContent = msg;
+      }
+      $("#proposalForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        clearErrors();
+        const budget = parseFloat($("#budget").value);
+        const cover = $("#cover").value.trim();
+        let ok = true;
+        if (!(budget > 0)) { fail("budget", "Enter a budget greater than 0."); ok = false; }
+        if (cover.length < 10) { fail("cover", "Write at least 10 characters about your approach."); ok = false; }
+        if (!ok) return;
+
+        proposals.unshift({
+          title: currentProject.title,
+          company: currentProject.company,
+          budget: budget,
+          cover: cover
+        });
+        try { localStorage.setItem("app_proposals", JSON.stringify(proposals)); } catch (err) {}
+        e.target.reset();
+        toast("Proposal submitted!");
+        show("proposals");
+      });
+
+      function renderProposals() {
+        const box = $("#proposalList");
+        if (!proposals.length) {
+          box.innerHTML = '<div class="empty">No proposals yet. Open Find Projects and apply to a project.</div>';
+          return;
+        }
+        box.innerHTML = '<div class="list">' + proposals.map(p => `
+          <div class="row">
+            <div class="top"><h3>${esc(p.title)}</h3><span class="badge sent">Sent</span></div>
+            <p>${esc(p.cover)}</p>
+            <div class="meta">${esc(p.company)} • Your budget: $${esc(p.budget)}</div>
+          </div>`).join("") + "</div>";
+      }
+
+      $("#profileForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const n = $("#pname").value.trim();
+        if (!n) return;
+        userName = n;
+        $("#userLabel").textContent = n + " · Freelancer";
+        toast("Profile saved");
+      });
+    </script>
+
+  </body>
+</html>
