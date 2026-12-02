@@ -3,7 +3,7 @@ function addContent(fileName, clickedButton){
     document.getElementById("content-frame").src = fileName;
 
     // Remove active state from all buttons
-    document.querySelectorAll(".sidebar button")
+    document.querySelectorAll(".nav-item")
         .forEach(btn => btn.classList.remove("active"));
 
     // Add active state to clicked button

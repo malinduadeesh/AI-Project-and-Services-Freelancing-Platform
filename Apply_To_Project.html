@@ -11,7 +11,7 @@
   </head>
   
   <body>
-    <header>
+    <header class="header">
       <div class="logo" id="logo">AI PROJECTS &amp; SERVICES FREELANCING PLATFORM</div>
       <div class="header-right">
         <span id="userLabel">Alex Morgan · Freelancer</span>
@@ -48,7 +48,7 @@
               <textarea id="cover" placeholder="Describe your approach and relevant experience..."></textarea>
               <div class="error" id="coverErr"></div>
               <div class="actions">
-                <button class="btn-primary" type="submit">Submit Proposal</button>
+                <button class="btn" type="submit">Submit Proposal</button>
               </div>
             </form>
           </div>
@@ -233,8 +233,6 @@
         show("dashboard");
         toast("Welcome back, " + userName);
       }
-      $("#signIn").addEventListener("click", signIn);
-      $("#signInBig").addEventListener("click", signIn);
 
       $("#grid").innerHTML = projects.map(p => `
         <article class="card">

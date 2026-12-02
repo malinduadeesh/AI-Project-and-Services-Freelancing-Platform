@@ -1,4 +1,4 @@
-root {
+:root {
     --ink: #1b2740;
     --body: #4f5d78;
     --muted: #71809c;
@@ -224,7 +224,7 @@ h3 { font-size: 16px; }
     border: 1px solid var(--primary);
     border-radius: 10px;
     background: var(--primary);
-    color: #000;
+    color: #fff;
     font-size: 14.5px;
     font-weight: 700;
     transition: background 0.15s;
@@ -237,7 +237,7 @@ h3 { font-size: 16px; }
 .btn-outline:hover { background: var(--canvas); }
 
 .btn-danger { background: var(--red-soft); border-color: #f3c0c0; color: var(--red); }
-.btn-danger:hover { background: var(--red); border-color: var(--red); color: #ba1313; }
+.btn-danger:hover { background: var(--red); border-color: var(--red); color: #fff; }
 
 .btn-sm { height: 34px; padding: 0 13px; border-radius: 8px; font-size: 13px; }
 .btn-block { width: 100%; }
@@ -267,6 +267,7 @@ input:focus, select:focus, textarea:focus {
 .error { margin-top: 6px; color: var(--red); font-size: 13px; }
 
 .form-card { max-width: 520px; }
+.form-card > h2 { margin-bottom: 14px; }
 .form-note { margin-top: 14px; color: var(--muted); font-size: 13.5px; }
 .form-note a { color: var(--primary); font-weight: 600; }
 
