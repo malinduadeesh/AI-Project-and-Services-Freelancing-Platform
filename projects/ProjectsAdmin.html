@@ -1,311 +1,257 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI Projects &amp; Services Freelancing Platform</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Inter,Arial,sans-serif;background:#f4f6fb;color:#1a2238}
-header{background:#fff;border-bottom:1px solid #e6e9f0;height:70px;padding:0 32px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5}
-.logo{font-size:18px;font-weight:800;letter-spacing:.3px;cursor:pointer;background:linear-gradient(90deg,#3347d4,#14b38a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.right{display:flex;align-items:center;gap:18px}
-#who{font-size:13.5px;color:#7b8499;padding:7px 14px;background:#f4f6fb;border-radius:20px}
-.nav{background:none;border:none;font:600 15px Inter,Arial,sans-serif;color:#4b5563;cursor:pointer;padding:8px 14px;border-radius:8px}
-.nav:hover{background:#eef0fd;color:#4f46e5}
-.wrap{display:flex;min-height:830px}
-.side{width:250px;background:#fff;border-right:1px solid #e6e9f0;padding:26px 14px}
-.side h4{font-size:11px;line-height:15px;letter-spacing:1.7px;color:#8a93a6;padding-left:14px;margin-bottom:16px}
-.side button{display:flex;align-items:center;gap:12px;width:100%;height:44px;margin-bottom:4px;padding-left:14px;background:none;border:none;border-radius:10px;font:600 15.5px Inter,Arial,sans-serif;color:#4b5563;cursor:pointer;text-align:left}
-.side button span{width:18px;font-size:15px;color:#6b7488;text-align:center}
-.side button:hover{background:#f4f6fb}
-.side button.active{color:#4f46e5;background:#eef0fd}
-.side button.active span{color:#4f46e5}
-.main{flex:1;padding:36px 40px;min-width:0}
-.head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
-h1{font-size:30px;font-weight:700;letter-spacing:-.5px}
-.sub{margin-top:5px;font-size:16px;color:#6b7488}
-.btn{height:42px;padding:0 20px;border:none;border-radius:10px;background:#4f46e5;color:#fff;font:700 14.5px Inter,Arial,sans-serif;cursor:pointer;box-shadow:0 4px 12px rgba(79,70,229,.25)}
-.btn:hover{background:#4338ca}
-.ghost{background:#fff;color:#4b5563;border:1px solid #d9deea;box-shadow:none}
-.ghost:hover{background:#f4f6fb}
-.tools{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
-.tools input,.tools select,.modal input,.modal select{height:42px;border:1px solid #d9deea;border-radius:10px;padding:0 14px;font:14.5px Inter,Arial,sans-serif;background:#fff}
-.tools input{flex:1;min-width:220px;max-width:340px}
-.tools input:focus,.tools select:focus,.modal input:focus,.modal select:focus{outline:2px solid #4f46e5;border-color:transparent}
-.box{margin-top:18px;background:#fff;border:1px solid #e6e9f0;border-radius:16px;padding:22px;overflow-x:auto;box-shadow:0 6px 24px rgba(30,41,90,.05)}
-table{width:100%;border-collapse:collapse;min-width:720px}
-th{background:#f8f9fc;text-align:left;font-size:12px;letter-spacing:.7px;text-transform:uppercase;color:#7b8499;font-weight:600;padding:0 14px;height:46px;border-bottom:1px solid #e6e9f0}
-td{font-size:14.5px;padding:0 14px;height:60px;border-bottom:1px solid #eef0f5}
-tr:last-child td{border-bottom:none}
-tr:hover td{background:#fafbff}
-.empty{text-align:center;color:#7b8499;padding:40px 0}
-.tag{display:inline-block;font:700 12px Inter,Arial,sans-serif;padding:6px 11px;border-radius:20px;border:none}
-button.tag{cursor:pointer}
-.Open,.Pending{background:#fff1d6;color:#9a5b00}
-.InProgress,.Active{background:#e8ebff;color:#2a3cc0}
-.Closed,.Resolved,.Approved{background:#dcf5e7;color:#15803d}
-.Blocked,.Rejected{background:#fde2e2;color:#b42318}
-.small{padding:7px 13px;border:1px solid #d9deea;border-radius:8px;background:#fff;font:600 13px Inter,Arial,sans-serif;color:#374151;cursor:pointer;margin-right:6px}
-.small:hover{background:#f4f6fb}
-.small.red{color:#b42318;border-color:#f3c0c0}
-.stats{margin-top:24px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.stat{background:#fff;border:1px solid #e6e9f0;border-radius:16px;padding:22px;color:#6b7488;font-size:14px;box-shadow:0 6px 24px rgba(30,41,90,.05)}
-.stat b{display:block;font-size:32px;color:#1a2238;margin-bottom:4px}
-.shade{position:fixed;inset:0;background:rgba(20,26,48,.5);display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
-.shade.on{display:flex}
-.modal{background:#fff;border-radius:18px;padding:28px;width:100%;max-width:460px}
-.modal h2{font-size:22px}
-.modal label{display:block;font-size:13.5px;font-weight:700;margin:14px 0 6px}
-.modal input,.modal select{width:100%}
-.bad{border-color:#dc2626!important}
-#err{color:#dc2626;font-size:13px;margin-top:10px;min-height:18px}
-.row{display:flex;gap:10px;justify-content:flex-end;margin-top:12px}
-footer{min-height:65px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#8a93a6;text-align:center;padding:12px}
-#msg{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);background:#1a2238;color:#fff;padding:12px 22px;border-radius:12px;font-size:14px;display:none;z-index:30}
-.out .side,.out #who,.out #signout{display:none}
-#signin{display:none}
-.out #signin{display:block}
-@media(max-width:800px){.wrap{flex-direction:column}.side{width:100%;display:flex;overflow-x:auto;padding:8px}.side h4,#who{display:none}.side button{width:auto;padding:0 14px;white-space:nowrap;margin-bottom:0}.stats{grid-template-columns:1fr 1fr}.logo{font-size:12px}header{padding:0 14px}.main{padding:24px 16px}}
-</style>
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AI Projects &amp; Services Freelancing Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css">
+  </head>
 
-<header>
-  <div class="logo" onclick="show('Dashboard')">AI PROJECTS &amp; SERVICES FREELANCING PLATFORM</div>
-  <div class="right">
-    <span id="who">Platform Admin · Administrator</span>
-    <button class="nav" id="signout" onclick="signOut()">Sign Out</button>
-    <button class="nav" id="signin" onclick="signIn()">Log In</button>
-  </div>
-</header>
+  <body>
+    <header class="header">
+      <div class="logo" onclick="show('Dashboard')">AI PROJECTS &amp; SERVICES FREELANCING PLATFORM</div>
+      <div class="header-right">
+        <span id="who">Platform Admin · Administrator</span>
+        <button class="link-btn" id="signout" onclick="signOut()">Sign Out</button>
+        <button class="link-btn" id="signin" onclick="signIn()">Log In</button>
+      </div>
+    </header>
 
-<div class="wrap">
-  <div class="side" id="side"></div>
-  <div class="main" id="main"></div>
-</div>
-
-
-<div class="shade" id="shade">
-  <div class="modal">
-    <h2>Add Project</h2>
-    <label>Project name</label>
-    <input id="fName" type="text" placeholder="e.g. Voice Assistant for Clinics">
-    <label>Client</label>
-    <input id="fClient" type="text" placeholder="Company name">
-    <label>Budget (USD)</label>
-    <input id="fBudget" type="text" placeholder="e.g. 700" oninput="this.value=this.value.replace(/[^0-9]/g,'')" autocomplete="off">
-    <label>Required skills</label>
-    <input id="fSkills" type="text" placeholder="Separate with commas">
-    <label>Status</label>
-    <select id="fStatus"><option>Open</option><option>In Progress</option><option>Closed</option></select>
-    <div id="err"></div>
-    <div class="row">
-      <button class="btn ghost" onclick="closeModal()">Cancel</button>
-      <button class="btn" onclick="addProject()">Add Project</button>
+    <div class="app-shell">
+      <div class="sidebar" id="side"></div>
+      <div class="main-content" id="main"></div>
     </div>
-  </div>
-</div>
 
-<div id="msg"></div>
 
-<script>
-var menu = [["Dashboard", "▦"], ["Users", "♙"], ["AI Skills", "✦"], ["AI Services", "◆"], ["Projects", "▣"], ["Proposals", "▤"], ["Complaints", "⚑"]];
-var subs = {
-  "Dashboard": "Platform overview at a glance",
-  "Users": "Manage registered users",
-  "AI Skills": "Skills available on the platform",
-  "AI Services": "Services offered by freelancers",
-  "Projects": "View project listings and current statuses",
-  "Proposals": "Proposals sent by freelancers",
-  "Complaints": "Review and resolve complaints"
-};
-var projects = [
-  {name: "AI Chatbot for Customer Support", client: "BrightWave Solutions", budget: 850, skills: "NLP, Python, Chatbots", status: "Open"},
-  {name: "Sales Forecasting Dashboard", client: "Nova Retail", budget: 1200, skills: "Machine Learning, Python, Analytics", status: "Open"},
-  {name: "Product Image Classification", client: "Pixel Labs", budget: 650, skills: "Computer Vision, Deep Learning", status: "In Progress"},
-  {name: "Document Summarization Tool", client: "Acme Docs", budget: 950, skills: "Generative AI, NLP", status: "Open"}
-];
-var users = [
-  {name: "Alex Morgan", role: "Freelancer", status: "Active"},
-  {name: "Priya Nair", role: "Client", status: "Active"},
-  {name: "Sam Lee", role: "Freelancer", status: "Active"},
-  {name: "Jordan Cruz", role: "Client", status: "Blocked"}
-];
-var skills = [["Natural Language Processing", "12 freelancers"], ["Computer Vision", "8 freelancers"], ["Machine Learning", "15 freelancers"], ["Generative AI", "10 freelancers"]];
-var services = [["Chatbot Development", "Alex Morgan", "$400"], ["Image Classifier Training", "Sam Lee", "$550"], ["Sales Forecast Model", "Alex Morgan", "$700"]];
-var proposals = [
-  {project: "AI Chatbot for Customer Support", by: "Alex Morgan", amount: "$800", status: "Pending"},
-  {project: "Sales Forecasting Dashboard", by: "Sam Lee", amount: "$1,150", status: "Approved"},
-  {project: "Document Summarization Tool", by: "Alex Morgan", amount: "$900", status: "Pending"}
-];
-var complaints = [
-  {title: "Late delivery on project", by: "Priya Nair", status: "Pending"},
-  {title: "Payment not received", by: "Sam Lee", status: "Pending"},
-  {title: "Unclear project requirements", by: "Alex Morgan", status: "Resolved"}
-];
-var page = "Projects", search = "", filter = "All", timer;
+    <div class="overlay" id="shade">
+      <div class="modal">
+        <h2>Add Project</h2>
 
-function $(id) { return document.getElementById(id); }
-function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
-function tag(t) { return '<span class="tag ' + t.replace(" ", "") + '">' + t + '</span>'; }
+        <label>Project name</label>
+        <input id="fName" type="text" placeholder="e.g. Voice Assistant for Clinics">
+        
+        <label>Client</label>
+        <input id="fClient" type="text" placeholder="Company name">
+        
+        <label>Budget (USD)</label>
+        <input id="fBudget" type="text" placeholder="e.g. 700" oninput="this.value=this.value.replace(/[^0-9]/g,'')" autocomplete="off">
+        
+        <label>Required skills</label>
+        <input id="fSkills" type="text" placeholder="Separate with commas">
+        
+        <label>Status</label>
+        <select id="fStatus">
+          <option>Open</option>
+          <option>In Progress</option>
+          <option>Closed</option>
+        </select>
+        <div class="error" id="err"></div>
+        <div class="actions">
+          <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
+          <button class="btn" onclick="addProject()">Add Project</button>
+        </div>
+      </div>
+    </div>
 
-function table(heads, rows) {
-  var h = heads.map(function (x) { return "<th>" + x + "</th>"; }).join("");
-  var r = rows.map(function (row) {
-    return "<tr>" + row.map(function (c) { return "<td>" + c + "</td>"; }).join("") + "</tr>";
-  }).join("");
-  if (!rows.length) r = '<tr><td colspan="' + heads.length + '" class="empty">Nothing to show here.</td></tr>';
-  return '<div class="box"><table><tr>' + h + "</tr>" + r + "</table></div>";
-}
+    <div class="toast" id="msg"></div>
 
-function message(t) {
-  $("msg").innerText = t;
-  $("msg").style.display = "block";
-  clearTimeout(timer);
-  timer = setTimeout(function () { $("msg").style.display = "none"; }, 2500);
-}
+    <script>
+    var menu = [["Dashboard", "▦"], ["Users", "♙"], ["AI Skills", "✦"], ["AI Services", "◆"], ["Projects", "▣"], ["Proposals", "▤"], ["Complaints", "⚑"]];
+    var subs = {
+      "Dashboard": "Platform overview at a glance",
+      "Users": "Manage registered users",
+      "AI Skills": "Skills available on the platform",
+      "AI Services": "Services offered by freelancers",
+      "Projects": "View project listings and current statuses",
+      "Proposals": "Proposals sent by freelancers",
+      "Complaints": "Review and resolve complaints"
+    };
+    var projects = [
+      {name: "AI Chatbot for Customer Support", client: "BrightWave Solutions", budget: 850, skills: "NLP, Python, Chatbots", status: "Open"},
+      {name: "Sales Forecasting Dashboard", client: "Nova Retail", budget: 1200, skills: "Machine Learning, Python, Analytics", status: "Open"},
+      {name: "Product Image Classification", client: "Pixel Labs", budget: 650, skills: "Computer Vision, Deep Learning", status: "In Progress"},
+      {name: "Document Summarization Tool", client: "Acme Docs", budget: 950, skills: "Generative AI, NLP", status: "Open"}
+    ];
+    var users = [
+      {name: "Alex Morgan", role: "Freelancer", status: "Active"},
+      {name: "Priya Nair", role: "Client", status: "Active"},
+      {name: "Sam Lee", role: "Freelancer", status: "Active"},
+      {name: "Jordan Cruz", role: "Client", status: "Blocked"}
+    ];
+    var skills = [["Natural Language Processing", "12 freelancers"], ["Computer Vision", "8 freelancers"], ["Machine Learning", "15 freelancers"], ["Generative AI", "10 freelancers"]];
+    var services = [["Chatbot Development", "Alex Morgan", "$400"], ["Image Classifier Training", "Sam Lee", "$550"], ["Sales Forecast Model", "Alex Morgan", "$700"]];
+    var proposals = [
+      {project: "AI Chatbot for Customer Support", by: "Alex Morgan", amount: "$800", status: "Pending"},
+      {project: "Sales Forecasting Dashboard", by: "Sam Lee", amount: "$1,150", status: "Approved"},
+      {project: "Document Summarization Tool", by: "Alex Morgan", amount: "$900", status: "Pending"}
+    ];
+    var complaints = [
+      {title: "Late delivery on project", by: "Priya Nair", status: "Pending"},
+      {title: "Payment not received", by: "Sam Lee", status: "Pending"},
+      {title: "Unclear project requirements", by: "Alex Morgan", status: "Resolved"}
+    ];
+    var page = "Projects", search = "", filter = "All", timer;
 
-function show(name) {
-  page = name;
-  var html = "";
-  menu.forEach(function (m) {
-    html += '<button class="' + (m[0] == name ? "active" : "") + '" onclick="show(\'' + m[0] + '\')"><span>' + m[1] + '</span>' + m[0] + '</button>';
-  });
-  $("side").innerHTML = '<h4>ADMINISTRATOR<br>WORKSPACE</h4>' + html;
+    function $(id) { return document.getElementById(id); }
+    function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+    function tag(t) { return '<span class="tag ' + t.replace(" ", "") + '">' + t + '</span>'; }
 
-  var top = '<div class="head"><div><h1>' + name + '</h1><div class="sub">' + subs[name] + '</div></div>';
-  var body = "";
+    function table(heads, rows) {
+      var h = heads.map(function (x) { return "<th>" + x + "</th>"; }).join("");
+      var r = rows.map(function (row) {
+        return "<tr>" + row.map(function (c) { return "<td>" + c + "</td>"; }).join("") + "</tr>";
+      }).join("");
+      if (!rows.length) r = '<tr><td colspan="' + heads.length + '" class="empty">Nothing to show here.</td></tr>';
+      return '<div class="box"><table><tr>' + h + "</tr>" + r + "</table></div>";
+    }
 
-  if (name == "Dashboard") {
-    var open = complaints.filter(function (c) { return c.status == "Pending"; }).length;
-    body = '<div class="stats"><div class="stat"><b>' + users.length + '</b>Users</div><div class="stat"><b>' + projects.length + '</b>Projects</div><div class="stat"><b>' + proposals.length + '</b>Proposals</div><div class="stat"><b>' + open + '</b>Open complaints</div></div>';
-  }
-  if (name == "Users") {
-    body = table(["Name", "Role", "Status", "Action"], users.map(function (u, i) {
-      return [u.name, u.role, tag(u.status), '<button class="small" onclick="toggleUser(' + i + ')">' + (u.status == "Active" ? "Block" : "Unblock") + '</button>'];
-    }));
-  }
-  if (name == "AI Skills") body = table(["Skill", "Freelancers"], skills);
-  if (name == "AI Services") body = table(["Service", "Freelancer", "Price"], services);
-  if (name == "Projects") {
-    top += '<button class="btn" onclick="openModal()">+ Add Project</button>';
-    body = '<div class="tools"><input type="text" placeholder="Search projects or clients..." value="' + esc(search) + '" oninput="search=this.value;drawProjects()">' +
-      '<select onchange="filter=this.value;drawProjects()">' +
-      ["All", "Open", "In Progress", "Closed"].map(function (s) { return '<option' + (s == filter ? " selected" : "") + '>' + s + '</option>'; }).join("") +
-      '</select></div><div id="area"></div>';
-  }
-  if (name == "Proposals") {
-    body = table(["Project", "Freelancer", "Amount", "Status", "Action"], proposals.map(function (p, i) {
-      var b = p.status == "Pending" ? '<button class="small" onclick="decide(' + i + ',\'Approved\')">Approve</button><button class="small red" onclick="decide(' + i + ',\'Rejected\')">Reject</button>' : "-";
-      return [p.project, p.by, p.amount, tag(p.status), b];
-    }));
-  }
-  if (name == "Complaints") {
-    body = table(["Complaint", "Raised by", "Status", "Action"], complaints.map(function (c, i) {
-      return [c.title, c.by, tag(c.status), c.status == "Pending" ? '<button class="small" onclick="resolve(' + i + ')">Mark resolved</button>' : "-"];
-    }));
-  }
-  $("main").innerHTML = top + "</div>" + body;
-  if (name == "Projects") drawProjects();
-}
+    function message(t) {
+      $("msg").innerText = t;
+      $("msg").style.display = "block";
+      clearTimeout(timer);
+      timer = setTimeout(function () { $("msg").style.display = "none"; }, 2500);
+    }
 
-function drawProjects() {
-  var rows = [];
-  projects.forEach(function (p, i) {
-    if ((p.name + " " + p.client).toLowerCase().indexOf(search.toLowerCase()) == -1) return;
-    if (filter != "All" && p.status != filter) return;
-    rows.push([
-      esc(p.name), esc(p.client), "$" + p.budget.toLocaleString("en-US"), esc(p.skills),
-      '<button class="tag ' + p.status.replace(" ", "") + '" onclick="nextStatus(' + i + ')" title="Click to change status">' + p.status + '</button>',
-      '<button class="small red" onclick="removeProject(' + i + ')">Delete</button>'
-    ]);
-  });
-  $("area").innerHTML = table(["Project", "Client", "Budget", "Required Skills", "Status", "Action"], rows);
-}
+    function show(name) {
+      page = name;
+      var html = "";
+      menu.forEach(function (m) {
+        html += '<button class="' + (m[0] == name ? "active" : "") + '" onclick="show(\'' + m[0] + '\')"><span>' + m[1] + '</span>' + m[0] + '</button>';
+      });
+      $("side").innerHTML = '<h4>ADMINISTRATOR<br>WORKSPACE</h4>' + html;
 
-function nextStatus(i) {
-  var order = ["Open", "In Progress", "Closed"];
-  projects[i].status = order[(order.indexOf(projects[i].status) + 1) % 3];
-  drawProjects();
-  message("Status changed to " + projects[i].status);
-}
+      var top = '<div class="head"><div><h1>' + name + '</h1><div class="sub">' + subs[name] + '</div></div>';
+      var body = "";
 
-function removeProject(i) {
-  if (!confirm('Delete "' + projects[i].name + '"?')) return;
-  projects.splice(i, 1);
-  drawProjects();
-  message("Project deleted");
-}
+      if (name == "Dashboard") {
+        var open = complaints.filter(function (c) { return c.status == "Pending"; }).length;
+        body = '<div class="stats"><div class="stat"><b>' + users.length + '</b>Users</div><div class="stat"><b>' + projects.length + '</b>Projects</div><div class="stat"><b>' + proposals.length + '</b>Proposals</div><div class="stat"><b>' + open + '</b>Open complaints</div></div>';
+      }
+      if (name == "Users") {
+        body = table(["Name", "Role", "Status", "Action"], users.map(function (u, i) {
+          return [u.name, u.role, tag(u.status), '<button class="small" onclick="toggleUser(' + i + ')">' + (u.status == "Active" ? "Block" : "Unblock") + '</button>'];
+        }));
+      }
+      if (name == "AI Skills") body = table(["Skill", "Freelancers"], skills);
+      if (name == "AI Services") body = table(["Service", "Freelancer", "Price"], services);
+      if (name == "Projects") {
+        top += '<button class="btn" onclick="openModal()">+ Add Project</button>';
+        body = '<div class="tools"><input type="text" placeholder="Search projects or clients..." value="' + esc(search) + '" oninput="search=this.value;drawProjects()">' +
+          '<select onchange="filter=this.value;drawProjects()">' +
+          ["All", "Open", "In Progress", "Closed"].map(function (s) { return '<option' + (s == filter ? " selected" : "") + '>' + s + '</option>'; }).join("") +
+          '</select></div><div id="area"></div>';
+      }
+      if (name == "Proposals") {
+        body = table(["Project", "Freelancer", "Amount", "Status", "Action"], proposals.map(function (p, i) {
+          var b = p.status == "Pending" ? '<button class="small" onclick="decide(' + i + ',\'Approved\')">Approve</button><button class="small red" onclick="decide(' + i + ',\'Rejected\')">Reject</button>' : "-";
+          return [p.project, p.by, p.amount, tag(p.status), b];
+        }));
+      }
+      if (name == "Complaints") {
+        body = table(["Complaint", "Raised by", "Status", "Action"], complaints.map(function (c, i) {
+          return [c.title, c.by, tag(c.status), c.status == "Pending" ? '<button class="small" onclick="resolve(' + i + ')">Mark resolved</button>' : "-"];
+        }));
+      }
+      $("main").innerHTML = top + "</div>" + body;
+      if (name == "Projects") drawProjects();
+    }
 
-function openModal() {
-  ["fName", "fClient", "fBudget", "fSkills"].forEach(function (id) {
-    $(id).value = "";
-    $(id).classList.remove("bad");
-  });
-  $("fStatus").value = "Open";
-  $("err").innerText = "";
-  $("shade").classList.add("on");
-  $("fName").focus();
-}
+    function drawProjects() {
+      var rows = [];
+      projects.forEach(function (p, i) {
+        if ((p.name + " " + p.client).toLowerCase().indexOf(search.toLowerCase()) == -1) return;
+        if (filter != "All" && p.status != filter) return;
+        rows.push([
+          esc(p.name), esc(p.client), "$" + p.budget.toLocaleString("en-US"), esc(p.skills),
+          '<button class="tag ' + p.status.replace(" ", "") + '" onclick="nextStatus(' + i + ')" title="Click to change status">' + p.status + '</button>',
+          '<button class="small red" onclick="removeProject(' + i + ')">Delete</button>'
+        ]);
+      });
+      $("area").innerHTML = table(["Project", "Client", "Budget", "Required Skills", "Status", "Action"], rows);
+    }
 
-function closeModal() { $("shade").classList.remove("on"); }
+    function nextStatus(i) {
+      var order = ["Open", "In Progress", "Closed"];
+      projects[i].status = order[(order.indexOf(projects[i].status) + 1) % 3];
+      drawProjects();
+      message("Status changed to " + projects[i].status);
+    }
 
-function addProject() {
-  var bad = false;
-  ["fName", "fClient", "fBudget", "fSkills"].forEach(function (id) {
-    var empty = $(id).value.trim() == "";
-    $(id).classList.toggle("bad", empty);
-    if (empty) bad = true;
-  });
-  if (bad) { $("err").innerText = "Please fill in every box."; return; }
-  projects.unshift({
-    name: $("fName").value.trim(),
-    client: $("fClient").value.trim(),
-    budget: Number($("fBudget").value),
-    skills: $("fSkills").value.trim(),
-    status: $("fStatus").value
-  });
-  closeModal();
-  drawProjects();
-  message("Project added");
-}
+    function removeProject(i) {
+      if (!confirm('Delete "' + projects[i].name + '"?')) return;
+      projects.splice(i, 1);
+      drawProjects();
+      message("Project deleted");
+    }
 
-function toggleUser(i) {
-  users[i].status = users[i].status == "Active" ? "Blocked" : "Active";
-  show("Users");
-  message(users[i].name + " is now " + users[i].status);
-}
+    function openModal() {
+      ["fName", "fClient", "fBudget", "fSkills"].forEach(function (id) {
+        $(id).value = "";
+        $(id).classList.remove("bad");
+      });
+      $("fStatus").value = "Open";
+      $("err").innerText = "";
+      $("shade").classList.add("on");
+      $("fName").focus();
+    }
 
-function decide(i, result) {
-  proposals[i].status = result;
-  show("Proposals");
-  message("Proposal " + result.toLowerCase());
-}
+    function closeModal() { $("shade").classList.remove("on"); }
 
-function resolve(i) {
-  complaints[i].status = "Resolved";
-  show("Complaints");
-  message("Complaint marked as resolved");
-}
+    function addProject() {
+      var bad = false;
+      ["fName", "fClient", "fBudget", "fSkills"].forEach(function (id) {
+        var empty = $(id).value.trim() == "";
+        $(id).classList.toggle("bad", empty);
+        if (empty) bad = true;
+      });
+      if (bad) { $("err").innerText = "Please fill in every box."; return; }
+      projects.unshift({
+        name: $("fName").value.trim(),
+        client: $("fClient").value.trim(),
+        budget: Number($("fBudget").value),
+        skills: $("fSkills").value.trim(),
+        status: $("fStatus").value
+      });
+      closeModal();
+      drawProjects();
+      message("Project added");
+    }
 
-function signOut() {
-  document.body.classList.add("out");
-  $("side").innerHTML = "";
-  $("main").innerHTML = '<h1>You\'re signed out</h1><div class="sub">Log in again to continue</div><br><button class="btn" onclick="signIn()">Log In</button>';
-  message("Signed out");
-}
+    function toggleUser(i) {
+      users[i].status = users[i].status == "Active" ? "Blocked" : "Active";
+      show("Users");
+      message(users[i].name + " is now " + users[i].status);
+    }
 
-function signIn() {
-  document.body.classList.remove("out");
-  show("Dashboard");
-  message("Welcome back, Platform Admin");
-}
+    function decide(i, result) {
+      proposals[i].status = result;
+      show("Proposals");
+      message("Proposal " + result.toLowerCase());
+    }
 
-document.addEventListener("keydown", function (e) { if (e.key == "Escape") closeModal(); });
-show("Projects");
-</script>
+    function resolve(i) {
+      complaints[i].status = "Resolved";
+      show("Complaints");
+      message("Complaint marked as resolved");
+    }
 
-</body>
+    function signOut() {
+      document.body.classList.add("out");
+      $("side").innerHTML = "";
+      $("main").innerHTML = '<h1>You\'re signed out</h1><div class="sub">Log in again to continue</div><br><button class="btn" onclick="signIn()">Log In</button>';
+      message("Signed out");
+    }
+
+    function signIn() {
+      document.body.classList.remove("out");
+      show("Dashboard");
+      message("Welcome back, Platform Admin");
+    }
+
+    document.addEventListener("keydown", function (e) { if (e.key == "Escape") closeModal(); });
+    show("Projects");
+    </script>
+
+  </body>
 </html>

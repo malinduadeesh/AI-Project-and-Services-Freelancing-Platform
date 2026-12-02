@@ -5,8 +5,7 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width,initial-scale=1">
         <title>Find AI Projects | Ai Projects And Services Freelancing Platform</title>
-        <link rel="stylesheet" href="../member1.css">
-        <script src="../script.js" defer></script>
+        <link rel="stylesheet" href="../public/style.css">
     </head>
 
     <body>
@@ -98,6 +97,26 @@
             </main>
 
         </div>
+
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                const searchInput = document.getElementById("project-search");
+
+                if (!searchInput) return;
+
+                const projects = document.querySelectorAll(".project[data-project]");
+
+                searchInput.addEventListener("input", function () {
+                    const searchText = searchInput.value.toLowerCase().trim();
+
+                    projects.forEach(function (project) {
+                        const projectText = project.textContent.toLowerCase();
+
+                        project.hidden = !projectText.includes(searchText);
+                    });
+                });
+            });
+        </script>
         
     </body>
 

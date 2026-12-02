@@ -1,6 +1,7 @@
 .project[hidden] {
     display: none !important;
 }
+
 :root {
     --bg: #f5f7fc;
     --ink: #1b2945;
@@ -170,22 +171,6 @@ select {
     margin: 17px 0 0
 }
 
-.demo {
-    margin-top: 22px;
-    background: #f4f6fb;
-    border-radius: 10px;
-    padding: 17px;
-    color: #53627f;
-    font-size: 13px;
-    line-height: 1.75
-}
-
-.demo code {
-    background: #e8ebf5;
-    padding: 3px 5px;
-    border-radius: 4px
-}
-
 .form-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -226,22 +211,6 @@ legend {
 .shell {
     display: flex;
     min-height: calc(100vh - 70px)
-}
-
-.sidebar {
-    width: 245px;
-    flex-shrink: 0;
-    background: white;
-    border-right: 1px solid #e2e7f0;
-    padding: 26px 13px
-}
-
-.sidebar-title {
-    color: #8995ae;
-    font-size: 11px;
-    letter-spacing: 1.3px;
-    font-weight: 800;
-    margin: 0 14px 18px
 }
 
 .navlink {

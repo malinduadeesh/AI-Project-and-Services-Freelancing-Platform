@@ -6,100 +6,106 @@
         <title>Manage Users</title>
 
         <link rel="stylesheet" href="../style.css">
-        <link rel="stylesheet" href="admin.css">
     </head>
 
-    <body class="admin-page">
+    <body>
+        <main class="main-content">
+            <div class="page-heading">
+                <div>
+                    <h1>User Management</h1>
+                    <p class="page-subtitle">
+                        Manage registered users on the platform.
+                    </p>
+                </div>
+            </div>
+        
 
-        <h1 class="sidebar-title">User Management</h1>
-        <p class="subtitle">
-            Manage registered users on the platform.
-        </p>
+            <div class="card table-wrap">
 
-        <div class="table-card">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Username</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
 
-            <table>
-                <thead>
-                    <tr>
-                        <th>Username</th>
-                        <th>Name</th>
-                        <th>Email</th>
-                        <th>Role</th>
-                        <th>Status</th>
-                        <th>Actions</th>
-                    </tr>
-                </thead>
+                    <tbody>
+                        <tr>
+                            <td>alex.morgan</td>
+                            <td>Alex Morgan</td>
+                            <td>alex@example.com</td>
+                            <td>Freelancer</td>
+                            <td>
+                                <span class="badge badge-success">Active</span>
+                            </td>
+                            <td>
+                                <button class="action-btn">View</button>
+                                <button class="action-btn">Deactivate</button>
+                            </td>
+                        </tr>
 
-                <tbody>
-                    <tr>
-                        <td>alex.morgan</td>
-                        <td>Alex Morgan</td>
-                        <td>alex@example.com</td>
-                        <td>Freelancer</td>
-                        <td><span class="status">Active</span></td>
-                        <td>
-                            <button class="action-btn">View</button>
-                            <button class="action-btn">Deactivate</button>
-                        </td>
-                    </tr>
+                        <tr>
+                            <td>taylor.lee</td>
+                            <td>Taylor Lee</td>
+                            <td>taylor@example.com</td>
+                            <td>Freelancer</td>
+                            <td>
+                                <span class="badge badge-success">Active</span>
+                            </td>
+                            <td>
+                                <button class="btn btn-outline btn-sm">View</button>
+                                <button class="btn btn-danger btn-sm">Deactivate</button>
+                            </td>
+                        </tr>
 
-                    <tr>
-                        <td>taylor.lee</td>
-                        <td>Taylor Lee</td>
-                        <td>taylor@example.com</td>
-                        <td>Freelancer</td>
-                        <td>
-                            <span class="status">Active</span>
-                        </td>
-                        <td>
-                            <button class="action-btn">View</button>
-                            <button class="action-btn">Deactivate</button>
-                        </td>
-                    </tr>
+                        <tr>
+                            <td>nova.retail</td>
+                            <td>Nova Retail</td>
+                            <td>hello@novaretail.example</td>
+                            <td>Client</td>
+                            <td><span class="badge badge-success">Active</span></td>
+                            <td>
+                                <button class="btn btn-outline btn-sm">View</button>
+                                <button class="btn btn-danger btn-sm">Deactivate</button>
+                            </td>
+                        </tr>
 
-                    <tr>
-                        <td>nova.retail</td>
-                        <td>Nova Retail</td>
-                        <td>hello@novaretail.example</td>
-                        <td>Client</td>
-                        <td><span class="status">Active</span></td>
-                        <td>
-                            <button class="action-btn">View</button>
-                            <button class="action-btn">Deactivate</button>
-                        </td>
-                    </tr>
+                        <tr>
+                            <td>brightwave</td>
+                            <td>BrightWave Solutions</td>
+                            <td>team@brightwave.example</td>
+                            <td>Client</td>
+                            <td>
+                                <span class="badge badge-success">Active</span>
+                            </td>
+                            <td>
+                                <button class="btn btn-outline btn-sm">View</button>
+                                <button class="btn btn-danger btn-sm">Deactivate</button>
+                            </td>
+                        </tr>
 
-                    <tr>
-                        <td>brightwave</td>
-                        <td>BrightWave Solutions</td>
-                        <td>team@brightwave.example</td>
-                        <td>Client</td>
-                        <td>
-                            <span class="status">Active</span>
-                        </td>
-                        <td>
-                            <button class="action-btn">View</button>
-                            <button class="action-btn">Deactivate</button>
-                        </td>
-                    </tr>
+                        <tr>
+                            <td>pixel.labs</td>
+                            <td>Pixel Labs</td>
+                            <td>info@pixellabs.example</td>
+                            <td>Client</td>
+                            <td>
+                                <span class="badge badge-success">Active</span>
+                            </td>
+                            <td>
+                                <button class="btn btn-outline btn-sm">View</button>
+                                <button class="btn btn-danger btn-sm">Deactivate</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
 
-                    <tr>
-                        <td>pixel.labs</td>
-                        <td>Pixel Labs</td>
-                        <td>info@pixellabs.example</td>
-                        <td>Client</td>
-                        <td>
-                            <span class="status">Active</span>
-                        </td>
-                        <td>
-                            <button class="action-btn">View</button>
-                            <button class="action-btn">Deactivate</button>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-
-        </div>
-
+        </main>
     </body>
 </html>

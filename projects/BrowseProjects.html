@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AI Projects &amp; Services Freelancing Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css">
+  </head>
+
+  <body>
+    <header class="header">
+      <a class="logo" data-view="browse">AI PROJECTS &amp; SERVICES FREELANCING PLATFORM</a>
+      <nav class="header-right">
+        <a data-view="login">Log In</a>
+        <a data-view="signup">Get Started</a>
+      </nav>
+    </header>
+
+    <main class="main-content">
+
+      <section class="view active" id="view-browse">
+        <div class="page-heading">
+          <h1>Explore AI Projects</h1>
+          <p class="subtitle">Browse available opportunities and project requirements</p>
+        </div>
+        <div class="grid grid-3" id="grid"></div>
+      </section>
+
+
+      <section class="view" href="../public/Login.html">
+        <div class="page-heading">
+          <h1>Welcome back</h1>
+          <p class="page-subtitle">Log in to apply for projects</p>
+        </div>
+
+        <div class="form-note">
+          New here? 
+          <a href="../public/Register.html">Create an account</a>
+        </div>
+      </section>
+    </main>
+
+    <div class="overlay" id="overlay">
+      <div class="modal" id="modal"></div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+      const projects = [
+        { id: 1, status: "Open", company: "BrightWave Solutions", title: "AI Chatbot for Customer Support",
+          desc: "Build a helpful AI assistant for customer support and common questions.",
+          tags: ["NLP", "Python", "Chatbots"], price: "$850" },
+        { id: 2, status: "Open", company: "Nova Retail", title: "Sales Forecasting Dashboard",
+          desc: "Create a forecasting model and a simple dashboard for monthly sales.",
+          tags: ["Machine Learning", "Python", "Analytics"], price: "$1,200" },
+        { id: 3, status: "In Progress", company: "Pixel Labs", title: "Product Image Classification",
+          desc: "Categorize product images using a trained image classifier.",
+          tags: ["Computer Vision", "Deep Learning"], price: "$650" },
+        { id: 4, status: "Open", company: "Acme Docs", title: "Document Summarization Tool",
+          desc: "Create a tool to summarize uploaded business documents.",
+          tags: ["Generative AI", "NLP"], price: "$950" }
+      ];
+
+      let user = null;
+      const $ = (s) => document.querySelector(s);
+      const badgeClass = (s) => s === "Open" ? "open" : "progress";
+      const tagsHtml = (t) => t.map(x => `<span class="tag">${x}</span>`).join("");
+
+
+      $("#grid").innerHTML = projects.map(p => `
+        <article class="card" data-id="${p.id}">
+          <div class="card-top">
+            <span class="badge ${badgeClass(p.status)}">${p.status}</span>
+            <span class="company">${p.company}</span>
+          </div>
+          <h2>${p.title}</h2>
+          <p>${p.desc}</p>
+          <div class="tags">${tagsHtml(p.tags)}</div>
+          <div class="price">${p.price}</div>
+        </article>`).join("");
+
+    
+      function show(view) {
+        document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+        $("#view-" + view).classList.add("active");
+        document.querySelectorAll("nav a").forEach(a =>
+          a.classList.toggle("active", a.dataset.view === view));
+        window.scrollTo(0, 0);
+      }
+      document.addEventListener("click", (e) => {
+        const link = e.target.closest("[data-view]");
+        if (link) {
+          if (link.id === "loginLink" && user) { logout(); return; }
+          show(link.dataset.view);
+        }
+      });
+
+
+      let toastTimer;
+      function toast(msg) {
+        const t = $("#toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+      }
+
+      
+      function setUser(name) {
+        user = name;
+        $("#loginLink").textContent = "Log Out";
+        $("#startLink").style.display = "none";
+        show("browse");
+      }
+      function logout() {
+        user = null;
+        $("#loginLink").textContent = "Log In";
+        $("#startLink").style.display = "";
+        toast("Logged out");
+        show("browse");
+      }
+      $("#loginForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const email = $("#lemail").value;
+        setUser(email);
+        toast("Logged in as " + email);
+        e.target.reset();
+      });
+      $("#signupForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = $("#sname").value;
+        setUser(name);
+        toast("Welcome, " + name + "! Account created.");
+        e.target.reset();
+      });
+
+
+      function openModal(id) {
+        const p = projects.find(x => x.id === id);
+        const open = p.status === "Open";
+        $("#modal").innerHTML = `
+          <button class="close" aria-label="Close">&times;</button>
+          <div class="card-top">
+            <span class="badge ${badgeClass(p.status)}">${p.status}</span>
+            <span class="company">${p.company}</span>
+          </div>
+          <h2>${p.title}</h2>
+          <p>${p.desc}</p>
+          <div class="tags">${tagsHtml(p.tags)}</div>
+          <div class="price">${p.price}</div>
+          <button class="btn" id="applyBtn" ${open ? "" : "disabled"}>
+            ${open ? "Apply for this project" : "Not accepting applications"}
+          </button>`;
+        $("#overlay").classList.add("show");
+        $("#modal .close").onclick = closeModal;
+        $("#applyBtn").onclick = () => {
+          if (!user) { closeModal(); toast("Please log in to apply"); show("login"); return; }
+          closeModal();
+          toast("Application sent for “" + p.title + "”");
+        };
+      }
+      function closeModal() { $("#overlay").classList.remove("show"); }
+
+      $("#grid").addEventListener("click", (e) => {
+        const card = e.target.closest(".card");
+        if (card) openModal(Number(card.dataset.id));
+      });
+      $("#overlay").addEventListener("click", (e) => { if (e.target.id === "overlay") closeModal(); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
+    </script>
+
+  </body>
+</html>

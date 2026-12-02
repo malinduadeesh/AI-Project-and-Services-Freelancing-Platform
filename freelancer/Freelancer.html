@@ -7,7 +7,7 @@
 
         <title>Freelancer | AI Projects and Services Freelancing Platform</title>
 
-        <link rel="stylesheet" href="../structure.css">
+        <link rel="stylesheet" href="../style.css">
         <script src="../script.js" defer></script>
     </head>
 
@@ -17,58 +17,53 @@
                 AI Projects and Services Freelancing Platform
             </div>
 
-            <div class="top-right">
-                <a href="../HomePage.html">Sign Out</a>
+            <div class="header-right">
+                <a href="../public/HomePage.html">Sign Out</a>
             </div>
         </header>
             
-        <div class="container">
+        <div class="app-shell">
 
             <aside class="sidebar">
                 <p class="sidebar-title">FREELANCER WORKSPACE</p>
 
-                <button class="active"
+                <button class="nav-item active"
                     onclick="addContent('FreelancerDashboard.html', this)">
                     Dashboard
                 </button>
 
-                <button
+                <button class="nav-item active"
                    onclick="addContent('../projects/ProjectsFreelancer.html', this)">
                    Find Projects
                 </button>
 
-                <button
-                    onclick="addContent('FreelancerSkillsServices.html', this)">
-                    Skills &amp; Services
-                </button>
-
-                <button
+                <button class="nav-item active"
                     onclick="addContent('FreelancerProposals.html', this)">
                     My Proposals
                 </button>
 
-                <button
+                <button class="nav-item active"
                     onclick="addContent('FreelancerAssignments.html', this)">
                     My Assignments
                 </button>
 
-                <button
+                <button class="nav-item active"
                     onclick="addContent('../payments/FreelancerPayments.html', this)">
                     Payments
                 </button>
 
-                <button
+                <button class="nav-item active"
                     onclick="addContent('../reviews/FreelancerReviews.html', this)">
                     Reviews
                 </button>
 
-                <button
+                <button class="nav-item active"
                     onclick="addContent('FreelancerProfile.html', this)">
                     Profile
                 </button>
             </aside>
 
-            <main class="main">
+            <main class="main-content flush">
                 <iframe
                     id="content-frame"
                     class="content-frame"

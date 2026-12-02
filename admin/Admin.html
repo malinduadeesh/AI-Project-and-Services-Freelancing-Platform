@@ -4,7 +4,7 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Administrator - AI Projects and Services Freelancing Platform</title>
-        <link rel="stylesheet" href="../structure.css">
+        <link rel="stylesheet" href="../style.css">
         <script src="../script.js" defer></script>
     </head>
     <body>
@@ -14,53 +14,54 @@
                 AI Projects and Services Freelancing Platform
             </div>
 
-            <div class="top-right">
+            <div class="header-right">
                 <span>Administrator</span>
-                <a href="../HomePage.html">Sign Out</a>
+                <a href="../public/HomePage.html">Sign Out</a>
             </div>
         </header>
 
-        <div class="container">
+        <div class="app-shell">
 
             <aside class="sidebar">
-
-                <button class="active"
+                <h4 class="sidebar-title">ADMINISTRATOR WORKSPACE</h4>
+                <button class="nav-item active"
                     onclick="addContent('AdminDashboard.html', this)">
                     Dashboard
                 </button>
 
-                <button onclick="addContent('ManageUsers.html', this)">
+                <button class="nav-item"
+                    onclick="addContent('ManageUsers.html', this)">
                     Manage users
                 </button>
 
-                <button
-                    onclick="addContent('../AISkills.html', this)">
+                <button class="nav-item"
+                    onclick="addContent('AISkills.html', this)">
                     AI Skills
                 </button>
 
-                <button
-                    onclick="addContent('../AIServices.html', this)">
+                <button class="nav-item"
+                    onclick="addContent('AIServices.html', this)">
                     AI Services
                 </button>
 
-                <button
-                    onclick="addContent('../ProjectsAdmin.html', this)">
+                <button class="nav-item"
+                    onclick="addContent('../projects/ProjectsAdmin.html', this)">
                     Projects
                 </button>
 
-                <button
+                <button class="nav-item"
                     onclick="addContent('../proposals/ProposalsAdmin.html', this)">
                     Proposals
                 </button>
 
-                <button
-                    onclick="addContent('../Complaints.html', this)">
+                <button class="nav-item"
+                    onclick="addContent('Complaints.html', this)">
                     Complaints
                 </button>
 
             </aside>
 
-            <main class="main">
+            <main class="main-content flush">
                 <iframe
                     id="content-frame"
                     class="content-frame"

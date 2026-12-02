@@ -5,15 +5,17 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width,initial-scale=1">
         <title>Freelancer Registration | Ai Projects And Services Freelancing Platform</title>
-        <link rel="stylesheet" href="../member1.css">
+        <link rel="stylesheet" href="style.css">
         <script src="../script.js" defer></script>
     </head>
 
     <body>
         <header class="topbar">
-    <a class="brand" href="HomePage.html">Ai Projects And Services Freelancing Platform</a>
-            <nav class="toplinks"><a href="FreelancerFindProjects.html">Browse Projects</a><a href="Login.html">Log In</a><a
-                    href="FreelancerRegistration.html">Get Started</a></nav>
+            <a class="brand" href="HomePage.html">Ai Projects And Services Freelancing Platform</a>
+            <nav class="toplinks">
+                <a href="../projects/BrowseProjects.html">Browse Projects</a>
+                <a href="Login.html">Log In</a>
+            </nav>
         </header>
         <main class="auth-main">
 
@@ -141,6 +143,32 @@
             </section>
 
         </main>
+
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                const form = document.getElementById("register-form");
+
+                if (!form) return;
+
+                form.addEventListener("submit", function (event) {
+                    event.preventDefault();
+
+                    const password = document.getElementById("password");
+                    const confirmPassword = document.getElementById("confirm-password");
+                    if (!password || !confirmPassword) {
+                        console.error("Password fields not found.");
+                        return;
+                    }
+
+                    if (password.value !== confirmPassword.value) {
+                        alert("Passwords do not match!");
+                        return;
+                    }
+
+                    alert("Registration form validated successfully!");
+                });
+            });
+        </script>
     </body>
 
 </html>
