@@ -11,7 +11,7 @@ CREATE TABLE [User] (
     Firstname NVARCHAR(50) NOT NULL,
     Lastname NVARCHAR(50) NOT NULL,
     Username NVARCHAR(50) NOT NULL UNIQUE,
-    Email NVARCHAR(100) NOT NULL UNIQUE,
+    Email NVARCHAR(100) UNIQUE,
     Contact_Num NVARCHAR(20),
     [Password] NVARCHAR(255) NOT NULL,
     User_Type NVARCHAR(20) NOT NULL,
@@ -117,7 +117,7 @@ CREATE TABLE Review(
         FOREIGN KEY (Sender_ID)
         REFERENCES [User](User_ID),
 
-        CONSTRAINT FK_Review_User
+    CONSTRAINT FK_Review_Usr
         FOREIGN KEY (Receiver_ID)
         REFERENCES [User](User_ID)
 );
@@ -128,13 +128,47 @@ CREATE TABLE Project (
     Client_ID INT NOT NULL,
     Project_Title NVARCHAR(200) NOT NULL,
     Project_Description NVARCHAR(MAX),
-    Project_Date DATETIME NOT NULL DEFAULT GETDATE(),
+    Project_Date DATE NOT NULL DEFAULT GETDATE(),
     Project_Status NVARCHAR(20) NOT NULL DEFAULT 'Pending',
     Project_File VARBINARY(MAX)
 
     CONSTRAINT FK_Project_Client
         FOREIGN KEY (Client_ID)
         REFERENCES Client(Client_ID)
+);
+
+--Project_Required_Skill Table
+CREATE TABLE Project_Required_Skill (
+    Project_ID INT,
+    Skill_ID INT,
+
+    CONSTRAINT PK_Project_Skill
+        PRIMARY KEY (Project_ID, Skill_ID),
+
+    CONSTRAINT FK_Project_Skill
+        FOREIGN KEY (Project_ID)
+        REFERENCES Project(Project_ID),
+
+    CONSTRAINT FK_Skill_Project
+        FOREIGN KEY (Skill_ID)
+        REFERENCES AI_Skill(Skill_ID)
+);
+
+--Project_Service Table
+CREATE TABLE Project_Service (
+    Project_ID INT,
+    Service_ID INT,
+
+    CONSTRAINT PK_Project_Service
+        PRIMARY KEY (Project_ID, Service_ID),
+
+    CONSTRAINT FK_Project_Service
+        FOREIGN KEY (Project_ID)
+        REFERENCES Project(Project_ID),
+
+    CONSTRAINT FK_Service_Project
+        FOREIGN KEY (Service_ID)
+        REFERENCES AI_Service(Service_ID)
 );
 
 --Proposal Table
@@ -148,7 +182,11 @@ CREATE TABLE Proposal (
 
     CONSTRAINT FK_Proposal_Freelancer
         FOREIGN KEY (Freelancer_ID)
-        REFERENCES Freelancer(Freelancer_ID)
+        REFERENCES Freelancer(Freelancer_ID),
+
+    CONSTRAINT FK_Proposal_Project
+        FOREIGN KEY (Project_ID)
+        REFERENCES Project(Project_ID)
 );
 
 --Project_Assignment Table
@@ -157,7 +195,7 @@ CREATE TABLE Project_Assignment (
     Freelancer_ID INT NOT NULL,
     Assigned_Date DATE NOT NULL DEFAULT GETDATE(),
     Price DECIMAL(10,2),
-    Assignment_Status NVARCHAR(50),
+    Assignment_Status NVARCHAR(50) NOT NULL DEFAULT 'Pending',
     -- Primary Key
     PRIMARY KEY (Project_ID, Freelancer_ID),
 
@@ -167,12 +205,12 @@ CREATE TABLE Project_Assignment (
 
     CONSTRAINT FK_Assignment_Freelancer
         FOREIGN KEY (Freelancer_ID)
-        REFERENCES [User](User_ID)
+        REFERENCES Freelancer(Freelancer_ID)
 );
 
 --Paymnet Table
 CREATE TABLE Payment (
-    Payment_ID INT IDENTITY(1,1),
+    Payment_ID INT PRIMARY KEY IDENTITY(1,1),
     Freelancer_ID INT NOT NULL,
     Project_ID INT NOT NULL,
     Amount DECIMAL(8,2) NOT NULL,
@@ -249,10 +287,19 @@ AS
 BEGIN
     --Withdraw from Freelancer Earnings
     UPDATE F
-    SET F.Earnings = ISNULL(F.Earnings, 0) - I.Amount
+    SET F.Earnings = F.Earnings - D.Price
     FROM Freelancer F
-    INNER JOIN inserted I
-    ON F.Freelancer_ID = I.Freelancer_ID;
+    INNER JOIN deleted D
+    ON F.Freelancer_ID = D.Freelancer_ID;
+    --Change the Status if Project has no Assignments
+    UPDATE P
+    SET P.Project_Status = 'Reassignment Required'
+    FROM Project P
+    WHERE NOT EXISTS (
+        SELECT 1
+        FROM Project_Assignment PA
+        WHERE PA.Project_ID = P.Project_ID
+    );
 END;
 
 
@@ -347,7 +394,8 @@ END;
 CREATE OR ALTER PROCEDURE sp_AddProject
     @Client_ID INT,
     @Project_Title NVARCHAR(150),
-    @Project_Description NVARCHAR(MAX)
+    @Project_Description NVARCHAR(MAX),
+    @Project_File VARBINARY(MAX)
 AS
 BEGIN
     SET NOCOUNT ON;
@@ -364,13 +412,15 @@ BEGIN
     (
         Client_ID,
         Project_Title,
-        Project_Description
+        Project_Description,
+        Project_File
     )
     VALUES
     (
         @Client_ID,
         @Project_Title,
-        @Project_Description
+        @Project_Description,
+        @Project_File
     );
 
     SELECT
@@ -406,5 +456,4 @@ INNER JOIN Project P
 INNER JOIN [User] C
     ON P.Client_ID = C.User_ID
 INNER JOIN [User] F
-    ON PA.Freelancer_ID = F.User_ID
-ORDER BY PA.Assigned_Date DESC;
+    ON PA.Freelancer_ID = F.User_ID;
