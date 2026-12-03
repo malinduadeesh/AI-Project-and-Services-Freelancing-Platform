@@ -509,3 +509,58 @@ FROM Project_Assignment PA
     INNER JOIN [User] F
         ON PA.Freelancer_ID = F.User_ID;
 ORDER BY PA.Assigned_Date DESC;
+
+-- =============================================
+-- MEMBER 3: PROPOSAL STATUS
+-- =============================================
+
+USE FreelancingPlatformDB;
+GO
+
+-- Add Proposal_Status column
+IF COL_LENGTH('dbo.Proposal', 'Proposal_Status') IS NULL
+BEGIN
+    ALTER TABLE dbo.Proposal
+    ADD Proposal_Status VARCHAR(20) NOT NULL
+        CONSTRAINT DF_Proposal_Status DEFAULT 'Pending';
+END;
+GO
+
+
+-- =============================================
+-- MEMBER 3: ASSIGNMENT SQL TRIGGER
+-- =============================================
+
+CREATE OR ALTER TRIGGER trg_CreateAssignmentOnProposalAcceptance
+ON dbo.Proposal
+AFTER UPDATE
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    INSERT INTO dbo.Project_Assignment
+    (
+        Project_ID,
+        Freelancer_ID,
+        Assigned_Date,
+        Assignment_Status
+    )
+    SELECT
+        i.Project_ID,
+        i.Freelancer_ID,
+        CAST(GETDATE() AS DATE),
+        'Assigned'
+    FROM inserted i
+    INNER JOIN deleted d
+        ON i.Proposal_ID = d.Proposal_ID
+    WHERE i.Proposal_Status = 'Accepted'
+      AND d.Proposal_Status <> 'Accepted'
+      AND NOT EXISTS
+      (
+          SELECT 1
+          FROM dbo.Project_Assignment a
+          WHERE a.Project_ID = i.Project_ID
+            AND a.Freelancer_ID = i.Freelancer_ID
+      );
+END;
+GO
