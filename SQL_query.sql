@@ -560,6 +560,30 @@ BEGIN
           SELECT 1
           FROM dbo.Project_Assignment a
           WHERE a.Project_ID = i.Project_ID
+
+        -- =============================================
+-- MEMBER 3: ASSIGNMENT TRACKING VALIDATION
+-- =============================================
+
+IF NOT EXISTS (
+    SELECT 1
+    FROM sys.check_constraints
+    WHERE name = 'CK_ProjectAssignment_Status'
+)
+BEGIN
+    ALTER TABLE dbo.Project_Assignment
+    ADD CONSTRAINT CK_ProjectAssignment_Status
+    CHECK (
+        Assignment_Status IN (
+            'Pending',
+            'Assigned',
+            'In Progress',
+            'Completed',
+            'Cancelled'
+        )
+    );
+END;
+GO
             AND a.Freelancer_ID = i.Freelancer_ID
       );
 END;
