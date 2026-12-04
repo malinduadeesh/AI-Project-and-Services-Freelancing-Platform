@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/style.css">
+  </head>
+
+  <body>
+    <div>
+      <div class="header">
+        <h1>Projects</h1>
+        <div class="page-subtitle">View project listings and current statuses</div>
+      </div>
+    </div>
+
+    <div class="main-content">
+      <div class="search-head">
+        <div class="page-head">
+          <input class="search-input" type="text" id="search" placeholder="Search projects or clients...">
+          <select class="toolbar" id="filter">
+            <option>All</option>
+            <option>Open</option>
+            <option>In Progress</option>
+            <option>Closed</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="card table-wrap">
+        <table>
+          <tr>
+            <th>Project</th>
+            <th>Client</th>
+            <th>Budget</th>
+            <th>Required Skills</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+
+      <div class="toast" id="msg"></div>
+    </div>
+  </body>
+</html>
