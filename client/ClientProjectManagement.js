@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const STORAGE_KEY = 'talentbridge_client_projects_demo_v1';
+  const STORAGE_KEY = 'ai_project_services_client_projects_demo_v1';
   const statuses = ['Open', 'In Progress', 'Completed', 'Cancelled'];
   const $ = (id) => document.getElementById(id);
   let projects = loadProjects();
@@ -206,6 +206,8 @@
   document.addEventListener('click', (event) => {
     const nav = event.target.closest('[data-view]');
     if (nav) return switchView(nav.dataset.view);
+    const placeholder = event.target.closest('[data-placeholder]');
+    if (placeholder) return showToast(`${placeholder.dataset.placeholder} section is managed in the related team module.`);
     const action = event.target.closest('[data-action]');
     if (!action) return;
     const { action: name, id } = action.dataset;

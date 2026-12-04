@@ -3,24 +3,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Client project management workspace for the AI Projects and Services Freelancing Platform.">
-  <title>Client Workspace | AI Projects and Services Freelancing Platform</title>
+  <meta name="description" content="Client Project Management for AI-Project-and-Services-Freelancing-Platform.">
+  <title>Client Project Management | AI-Project-and-Services-Freelancing-Platform</title>
   <link rel="stylesheet" href="ClientProjectManagement.css">
   <script src="ClientProjectManagement.js" defer></script>
 </head>
 <body>
   <div class="app-shell">
     <aside class="sidebar" id="sidebar">
-      <a class="brand" href="ClientProjectManagement.html" aria-label="Client workspace home">
+      <a class="brand" href="ClientProjectManagement.html" aria-label="AI-Project-and-Services-Freelancing-Platform client workspace home">
         <span class="brand-mark">AI</span>
-        <span class="brand-copy">Talent<span>Bridge</span><small>CLIENT WORKSPACE</small></span>
+        <span class="brand-copy">AI-Project-and-Services-Freelancing-Platform<small>CLIENT PROJECT MANAGEMENT</small></span>
       </a>
 
-      <div class="workspace-label">WORKSPACE</div>
+      <div class="workspace-label">PROJECT WORKSPACE</div>
       <nav class="side-nav" aria-label="Client navigation">
         <button class="nav-item active" data-view="dashboard"><span class="nav-icon">▦</span> Dashboard</button>
+        <button class="nav-item" data-view="create"><span class="nav-icon">＋</span> Post Project</button>
         <button class="nav-item" data-view="projects"><span class="nav-icon">▤</span> My Projects <span class="nav-count" id="navProjectCount">0</span></button>
-        <button class="nav-item" data-view="create"><span class="nav-icon">＋</span> Post a Project</button>
+        <button class="nav-item nav-placeholder" data-placeholder="Assignments"><span class="nav-icon">▣</span> Assignments</button>
+        <button class="nav-item nav-placeholder" data-placeholder="Payments"><span class="nav-icon">＄</span> Payments</button>
+        <button class="nav-item nav-placeholder" data-placeholder="Reviews"><span class="nav-icon">☆</span> Reviews</button>
+        <button class="nav-item nav-placeholder" data-placeholder="Profile"><span class="nav-icon">♙</span> Profile</button>
       </nav>
 
       <div class="sidebar-bottom">
@@ -40,10 +44,12 @@
     <main class="main-area">
       <header class="topbar">
         <button class="mobile-menu" id="mobileMenu" aria-label="Toggle navigation">☰</button>
-        <div class="breadcrumb">Workspace <span>/</span> <strong id="breadcrumbCurrent">Dashboard</strong></div>
+        <div class="breadcrumb"><span class="project-breadcrumb-name">AI PROJECTS &amp; SERVICES</span> <span>/</span> <strong id="breadcrumbCurrent">Dashboard</strong></div>
         <div class="topbar-right">
+          <button class="header-link" data-action="create">＋ New Post</button>
           <span class="today-label" id="todayLabel"></span>
           <div class="top-avatar">CL</div>
+          <button class="header-link signout-link" type="button" data-placeholder="Sign out">Sign Out</button>
         </div>
       </header>
 
