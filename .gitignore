@@ -1,0 +1,12 @@
+# .NET generated files
+**/bin/
+**/obj/
+
+# Local configuration and secrets
+**/appsettings.Development.json
+**/appsettings.Local.json
+**/secrets.json
+
+# Visual Studio files
+.vs/
+.vscode/

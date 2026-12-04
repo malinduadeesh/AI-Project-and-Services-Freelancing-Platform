@@ -1,0 +1,11 @@
+@FreelancingPlatformAPI_HostAddress = http://localhost:5277
+
+GET {{FreelancingPlatformAPI_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{FreelancingPlatformAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
