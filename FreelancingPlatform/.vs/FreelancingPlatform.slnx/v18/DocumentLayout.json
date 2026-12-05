@@ -1,0 +1,122 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\User\\Desktop\\IMR_Project\\ai-project-and-services-freelancing-platform\\FreelancingPlatform\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{CAF7185E-A24A-EAD6-E2D3-44436B8F430F}|FreelancingPlatform.csproj|c:\\users\\user\\desktop\\imr_project\\ai-project-and-services-freelancing-platform\\freelancingplatform\\views\\projects\\managerprojects.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{CAF7185E-A24A-EAD6-E2D3-44436B8F430F}|FreelancingPlatform.csproj|solutionrelative:views\\projects\\managerprojects.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CAF7185E-A24A-EAD6-E2D3-44436B8F430F}|FreelancingPlatform.csproj|c:\\users\\user\\desktop\\imr_project\\ai-project-and-services-freelancing-platform\\freelancingplatform\\controllers\\managercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CAF7185E-A24A-EAD6-E2D3-44436B8F430F}|FreelancingPlatform.csproj|solutionrelative:controllers\\managercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CAF7185E-A24A-EAD6-E2D3-44436B8F430F}|FreelancingPlatform.csproj|c:\\users\\user\\desktop\\imr_project\\ai-project-and-services-freelancing-platform\\freelancingplatform\\views\\manager\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{CAF7185E-A24A-EAD6-E2D3-44436B8F430F}|FreelancingPlatform.csproj|solutionrelative:views\\manager\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CAF7185E-A24A-EAD6-E2D3-44436B8F430F}|FreelancingPlatform.csproj|c:\\users\\user\\desktop\\imr_project\\ai-project-and-services-freelancing-platform\\freelancingplatform\\views\\manager\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{CAF7185E-A24A-EAD6-E2D3-44436B8F430F}|FreelancingPlatform.csproj|solutionrelative:views\\manager\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CAF7185E-A24A-EAD6-E2D3-44436B8F430F}|FreelancingPlatform.csproj|c:\\users\\user\\desktop\\imr_project\\ai-project-and-services-freelancing-platform\\freelancingplatform\\views\\manager\\usersmanager.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{CAF7185E-A24A-EAD6-E2D3-44436B8F430F}|FreelancingPlatform.csproj|solutionrelative:views\\manager\\usersmanager.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 5,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{007a3a6b-b5b2-454d-a2bd-cf929f989be2}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{d78612c7-9962-4b83-95d9-268046dad23a}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:1:0:{d212f56b-c48a-434c-a121-1c5d80b59b9f}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\User\\Desktop\\IMR_Project\\ai-project-and-services-freelancing-platform\\FreelancingPlatform\\Views\\Manager\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\Manager\\Index.cshtml",
+              "ToolTip": "C:\\Users\\User\\Desktop\\IMR_Project\\ai-project-and-services-freelancing-platform\\FreelancingPlatform\\Views\\Manager\\Index.cshtml",
+              "RelativeToolTip": "Views\\Manager\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-05T13:12:25.587Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "ManagerProjects.cshtml",
+              "DocumentMoniker": "C:\\Users\\User\\Desktop\\IMR_Project\\ai-project-and-services-freelancing-platform\\FreelancingPlatform\\Views\\Projects\\ManagerProjects.cshtml",
+              "RelativeDocumentMoniker": "Views\\Projects\\ManagerProjects.cshtml",
+              "ToolTip": "C:\\Users\\User\\Desktop\\IMR_Project\\ai-project-and-services-freelancing-platform\\FreelancingPlatform\\Views\\Projects\\ManagerProjects.cshtml",
+              "RelativeToolTip": "Views\\Projects\\ManagerProjects.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAGQAAAAPAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-05T14:27:43.586Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Dashboard.cshtml",
+              "DocumentMoniker": "C:\\Users\\User\\Desktop\\IMR_Project\\ai-project-and-services-freelancing-platform\\FreelancingPlatform\\Views\\Manager\\Dashboard.cshtml",
+              "RelativeDocumentMoniker": "Views\\Manager\\Dashboard.cshtml",
+              "ToolTip": "C:\\Users\\User\\Desktop\\IMR_Project\\ai-project-and-services-freelancing-platform\\FreelancingPlatform\\Views\\Manager\\Dashboard.cshtml",
+              "RelativeToolTip": "Views\\Manager\\Dashboard.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-05T14:21:11.025Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "UsersManager.cshtml",
+              "DocumentMoniker": "C:\\Users\\User\\Desktop\\IMR_Project\\ai-project-and-services-freelancing-platform\\FreelancingPlatform\\Views\\Manager\\UsersManager.cshtml",
+              "RelativeDocumentMoniker": "Views\\Manager\\UsersManager.cshtml",
+              "ToolTip": "C:\\Users\\User\\Desktop\\IMR_Project\\ai-project-and-services-freelancing-platform\\FreelancingPlatform\\Views\\Manager\\UsersManager.cshtml",
+              "RelativeToolTip": "Views\\Manager\\UsersManager.cshtml",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAAAkAAABOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-05T13:32:38.566Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "ManagerController.cs",
+              "DocumentMoniker": "C:\\Users\\User\\Desktop\\IMR_Project\\ai-project-and-services-freelancing-platform\\FreelancingPlatform\\Controllers\\ManagerController.cs",
+              "RelativeDocumentMoniker": "Controllers\\ManagerController.cs",
+              "ToolTip": "C:\\Users\\User\\Desktop\\IMR_Project\\ai-project-and-services-freelancing-platform\\FreelancingPlatform\\Controllers\\ManagerController.cs",
+              "RelativeToolTip": "Controllers\\ManagerController.cs",
+              "ViewState": "AgIAABoAAAAAAAAAAAA9wDkAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-05T13:28:59.895Z",
+              "OwnerCaption": "%2"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

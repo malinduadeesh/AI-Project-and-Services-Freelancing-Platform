@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Administrator - AI Projects and Services Freelancing Platform</title>
+        <link rel="stylesheet" href="~/css/style.css" asp-append-version="true">
+        <script src="~/js/script.js" defer></script>
+    </head>
+    <body>
+
+        <header class="header">
+            <div class="logo">
+                AI Projects and Services Freelancing Platform
+            </div>
+
+            <div class="header-right">
+                <span>Administrator</span>
+                <a asp-controller="Home" asp-action="Index">Sign Out</a>
+            </div>
+        </header>
+
+        <div class="app-shell">
+
+            <aside class="sidebar">
+                <h4 class="sidebar-title">ADMINISTRATOR WORKSPACE</h4>
+                <button class="nav-item active"
+                    onclick="addContent('/Admin/Dashboard', this)">
+                    Dashboard
+                </button>
+
+                <button class="nav-item"
+                    onclick="addContent('/Admin/ManageUsers', this)">
+                    Manage users
+                </button>
+
+                <button class="nav-item"
+                    onclick="addContent('/AISkills/Index, this)">
+                    AI Skills
+                </button>
+
+                <button class="nav-item"
+                    onclick="addContent('/AIServices/Index', this)">
+                    AI Services
+                </button>
+
+                <button class="nav-item"
+                    onclick="addContent('/Projects/AdminProjects', this)">
+                    Projects
+                </button>
+
+                <button class="nav-item"
+                    onclick="addContent('/Proposals/AdminProposals', this)">
+                    Proposals
+                </button>
+
+                <button class="nav-item"
+                    onclick="addContent('/Complaints/AdminComplaints', this)">
+                    Complaints
+                </button>
+                <button class="nav-item"
+                    onclick="addContent('/payments/AdminPayments', this)">
+                    Payment Monitoring
+                </button>
+            </aside>
+
+            <main class="main-content flush">
+                <iframe
+                    id="content-frame"
+                    class="content-frame"
+                    name="mainContent"
+                    title="Administrator Content"
+                    src="/Admin/Dashboard">
+                </iframe>
+            </main>
+
+        </div>
+
+    </body>
+</html>

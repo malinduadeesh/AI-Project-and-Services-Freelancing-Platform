@@ -1,0 +1,63 @@
+@model IEnumerable<FreelancingPlatform.Models.Complaint>
+
+@{
+    ViewData["Title"] = "Complaint Monitoring";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Complaint Monitoring</title>
+        <link rel="stylesheet" href="~/css/style.css">
+    </head>
+
+    <body>
+        <main class="main-content">
+
+            <div class="page-heading">
+                <div>
+                    <h1>Complaint Monitoring</h1>
+                    <p class="page-subtitle">
+                        Monitor and review platform complaints.
+                    </p>
+                </div>
+            </div>
+
+            <div class="card table-wrap">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Complaint ID</th>
+                            <th>Complaint Details</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @if (Model != null && Model.Any())
+                        {
+                            @foreach (var complaint in Model)
+                            {
+                                <tr>
+                                    <td>@complaint.ComplaintId</td>
+                                    <td>Complaint information</td>
+                                    <td>Pending review</td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="3">No complaints found.</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+
+            </div>
+        </main>
+    </body>
+</html>
