@@ -1,0 +1,11 @@
+# .NET generated files
+**/bin/
+**/obj/
+
+# Local development secrets
+**/appsettings.Development.json
+**/appsettings.Local.json
+
+# Environment files
+.env
+.env.*
