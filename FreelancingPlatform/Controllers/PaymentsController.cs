@@ -2,7 +2,7 @@
 
 namespace FreelancingPlatform.Controllers
 {
-    public class PaymnentController : Controller
+    public class PaymentsController : Controller
     {
         public IActionResult AdminPayments()
         {
@@ -13,6 +13,10 @@ namespace FreelancingPlatform.Controllers
             return View();
         }
         public IActionResult FreelancerPayments()
+        {
+            return View();
+        }
+        public IActionResult ManagerPayments()
         {
             return View();
         }

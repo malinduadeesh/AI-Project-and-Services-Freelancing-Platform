@@ -12,5 +12,9 @@ namespace FreelancingPlatform.Controllers
         {
             return View();
         }
+        public IActionResult ManagerProjects()
+        {
+            return View();
+        }
     }
 }
