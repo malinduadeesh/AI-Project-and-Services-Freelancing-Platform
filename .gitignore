@@ -9,3 +9,6 @@
 # Environment files
 .env
 .env.*
+# Visual Studio generated files
+**/.vs/
+*.suo
