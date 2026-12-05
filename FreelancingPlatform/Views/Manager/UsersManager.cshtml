@@ -31,7 +31,44 @@
                 <input type="text"
                        name="search"
                        value="@ViewBag.Search"
-                       placeholder="Search by username, name, email or role..." />
+                       placeholder="Search username, name, email or contact..." />
+
+                <select name="role" onchange="this.form.submit()">
+                    <option value="All"
+                            selected="@(ViewBag.SelectedRole == "All")">
+                        All Roles
+                    </option>
+
+                    <option value="Admin"
+                            selected="@(ViewBag.SelectedRole == "Admin")">
+                        Admin
+                    </option>
+
+                    <option value="Owner"
+                            selected="@(ViewBag.SelectedRole == "Owner")">
+                        Owner
+                    </option>
+
+                    <option value="Manager"
+                            selected="@(ViewBag.SelectedRole == "Manager")">
+                        Manager
+                    </option>
+
+                    <option value="Supervisor"
+                            selected="@(ViewBag.SelectedRole == "Supervisor")">
+                        Supervisor
+                    </option>
+
+                    <option value="Client"
+                            selected="@(ViewBag.SelectedRole == "Client")">
+                        Client
+                    </option>
+
+                    <option value="Freelancer"
+                            selected="@(ViewBag.SelectedRole == "Freelancer")">
+                        Freelancer
+                    </option>
+                </select>
 
                 <button type="submit" class="btn">
                     Search
@@ -42,7 +79,6 @@
                    class="btn btn-outline">
                     Clear
                 </a>
-
             </form>
 
             <div class="card table-wrap">
@@ -50,8 +86,8 @@
                 <div class="card-top">
                     <h2>Registered Users</h2>
             
-                    <p class="muted" style="margin-top: 18px; font-size: 13px;">
-                        @(Model?.Count() ?? 0)
+                    <p class="badge badge-info" style="margin-top: 18px; font-size: 13px;">
+					    @(Model?.Count() ?? 0) Users
                     </p>
 
                 </div>
@@ -93,8 +129,8 @@
                         }
                     </tbody>
                 </table>
-            </div>
 
+            </div>
         </main>
     </body>
 </html>
