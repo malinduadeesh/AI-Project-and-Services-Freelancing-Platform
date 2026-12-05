@@ -96,77 +96,111 @@
             </div>
             
         </main>
-        <script>
-            document.addEventListener("DOMContentLoaded", function () {
-                const editButton = document.getElementById("edit-profile-btn");
-                const details = document.querySelectorAll(
-                    ".details-grid .detail-value"
-                );
+        
+<script>
+document.addEventListener("DOMContentLoaded", function () {
 
-                if (!editButton || details.length === 0) return;
+    const editButton = document.getElementById("edit-profile-btn");
+    const details = document.querySelectorAll(
+        ".grid.grid-2 .detail-value"
+    );
 
-                let editing = false;
-                const savedProfile = localStorage.getItem("freelancerProfileData");
+    if (!editButton || details.length < 6) {
+        console.error("Profile elements not found.");
+        return;
+    }
 
-            if (savedProfile) {
-                try {
-                    const profileData = JSON.parse(savedProfile);
+    let editing = false;
+    let profileLoaded = false;
 
-                    if (Array.isArray(profileData) &&
-                        profileData.length === details.length) {
-                        details.forEach(function (detail, index) {
-                            detail.textContent = profileData[index];
-                        });
-                    }
-                } catch (error) {
-                    console.error("Unable to load saved profile:", error);
-                }
+    async function loadFreelancerProfile() {
+        try {
+            const response = await fetch(
+                "http://localhost:5277/api/freelancers/4"
+            );
+
+            if (!response.ok) {
+                throw new Error("Unable to load freelancer profile");
             }
 
-                editButton.addEventListener("click", function () {
-                    if (!editing) {
-                        details.forEach(function (detail) {
-                            const currentValue = detail.textContent.trim();
-                            const input = document.createElement("input");
+            const profile = await response.json();
 
-                            input.type = "text";
-                            input.value = currentValue === "Not provided"
-                                ? ""
-                                : currentValue;
+            const values = [
+                profile.firstname,
+                profile.lastname,
+                profile.username,
+                profile.email,
+                profile.contactNumber,
+                profile.git
+            ];
 
-                            input.style.width = "100%";
-                            input.style.padding = "8px";
-                            input.style.border = "1px solid #ccc";
-                            input.style.borderRadius = "6px";
-
-                            detail.textContent = "";
-                            detail.appendChild(input);
-                        });
-
-                        editButton.textContent = "Save Changes";
-                        editing = true;
-                    } else {
-                        details.forEach(function (detail) {
-                            const input = detail.querySelector("input");
-
-                            if (input) {
-                                detail.textContent =
-                                    input.value.trim() || "Not provided";
-                            }
-                        });
-                const profileData = Array.from(details).map(function (detail) {
-                    return detail.textContent.trim();
-                });
-
-                localStorage.setItem(
-                "freelancerProfileData",
-                    JSON.stringify(profileData)
-            );
-                        editButton.textContent = "Edit Profile";
-                        editing = false;
-                    }
-                });
+            details.forEach(function (detail, index) {
+                if (index < values.length) {
+                    detail.textContent =
+                        values[index] || "Not provided";
+                }
             });
-        </script>
+
+            profileLoaded = true;
+            console.log("Freelancer profile loaded successfully.");
+
+        } catch (error) {
+            console.error("Profile loading error:", error);
+        }
+    }
+
+    editButton.addEventListener("click", function () {
+
+        if (!profileLoaded) {
+            alert("Please wait until the profile loads.");
+            return;
+        }
+
+        if (!editing) {
+
+            details.forEach(function (detail) {
+                const input = document.createElement("input");
+
+                input.type = "text";
+                input.value =
+                    detail.textContent.trim() === "Not provided"
+                    ? ""
+                    : detail.textContent.trim();
+
+                input.style.width = "100%";
+                input.style.padding = "8px";
+                input.style.border = "1px solid #ccc";
+                input.style.borderRadius = "6px";
+
+                detail.textContent = "";
+                detail.appendChild(input);
+            });
+
+            editButton.textContent = "Save Changes";
+            editing = true;
+
+        } else {
+
+            details.forEach(function (detail) {
+                const input = detail.querySelector("input");
+
+                if (input) {
+                    detail.textContent =
+                        input.value.trim() || "Not provided";
+                }
+            });
+
+            editButton.textContent = "Edit Profile";
+            editing = false;
+
+            
+            alert("Changes are displayed locally but are not saved to Azure SQL.");
+        }
+    });
+
+    loadFreelancerProfile();
+});
+</script>
+
     </body>
 </html>
