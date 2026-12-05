@@ -98,10 +98,45 @@
         </main>
         <script>
             document.addEventListener("DOMContentLoaded", function () {
+                async function loadFreelancerProfile() {
+    try {
+        const response = await fetch(
+            "http://localhost:5277/api/freelancers/4"
+        );
+
+        if (!response.ok) {
+            throw new Error("Unable to load freelancer profile");
+        }
+
+        const profile = await response.json();
+
+        const details = document.querySelectorAll(
+            ".grid.grid-2 .detail-value"
+        );
+
+        const values = [
+            profile.firstname,
+            profile.lastname,
+            profile.username,
+            profile.email,
+            profile.contactNumber,
+            profile.git
+        ];
+
+        details.forEach((detail, index) => {
+            detail.textContent = values[index] || "Not provided";
+        });
+
+    } catch (error) {
+        console.error("Profile loading error:", error);
+    }
+}
+
+loadFreelancerProfile();
                 const editButton = document.getElementById("edit-profile-btn");
                 const details = document.querySelectorAll(
-                    ".details-grid .detail-value"
-                );
+         ".grid.grid-2 .detail-value"
+);
 
                 if (!editButton || details.length === 0) return;
 
