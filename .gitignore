@@ -14,4 +14,13 @@
 *.suo
 # Visual Studio generated files
 .vs/
+**/.vs/# .NET generated files
+**/bin/
+**/obj/
+
+# Visual Studio generated files
 **/.vs/
+
+# Local development secrets
+**/appsettings.Development.json
+**/appsettings.Local.json
