@@ -24,24 +24,33 @@ namespace FreelancingPlatform.Controllers
             _context = context;
         }
 
-        public async Task<IActionResult> UsersManager()
+        public async Task<IActionResult> UsersManager(string? search)
         {
-            var users = await _context.VwUsers
-                .AsNoTracking()
-                .ToListAsync();
-            return View("~/Views/Manager/UsersManager.cshtml", users);
-        }
-        public async Task<IActionResult> Payments()
-        {
-            var payments = await _context.Payments
-                .AsNoTracking()
-                .ToListAsync();
+            var usersQuery = _context.VwUsers.AsNoTracking();
 
-            return View(payments);
+            if (!string.IsNullOrWhiteSpace(search))
+            {
+                search = search.Trim();
+
+                usersQuery = usersQuery.Where(u =>
+                    u.Username.Contains(search) ||
+                    u.Name.Contains(search) ||
+                    u.Email.Contains(search) ||
+                    (u.ContactNum != null && u.ContactNum.Contains(search)) ||
+                    u.Role.Contains(search));
+            }
+
+            var users = await usersQuery.ToListAsync();
+
+            ViewBag.Search = search;
+
+            return View(users);
         }
         public async Task<IActionResult> ManagerComplaints()
         {
             var complaints = await _context.Complaints
+                .Include(c => c.User)
+                .Include(c => c.Admin)
                 .AsNoTracking()
                 .ToListAsync();
 
@@ -51,6 +60,7 @@ namespace FreelancingPlatform.Controllers
         {
             var projects = await _context.Projects
                 .Include(p => p.Client)
+                    .ThenInclude(c => c.ClientNavigation)
                 .AsNoTracking()
                 .ToListAsync();
 

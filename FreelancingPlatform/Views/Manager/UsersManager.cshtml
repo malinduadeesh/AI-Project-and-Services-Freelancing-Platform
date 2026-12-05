@@ -23,6 +23,7 @@
                 </div>
             </div>
 
+            
             <form asp-controller="Manager"
                   asp-action="UsersManager"
                   method="get"
@@ -31,10 +32,10 @@
                 <input type="text"
                        name="search"
                        value="@ViewBag.Search"
-                       placeholder="Search by username, name, email or role..." />
+                       placeholder="Search username, name, email, contact or role..." />
 
                 <button type="submit" class="btn">
-                    Search
+                    <i class="fa fa-search"></i> Search
                 </button>
 
                 <a asp-controller="Manager"
@@ -45,13 +46,14 @@
 
             </form>
 
+
             <div class="card table-wrap">
 
                 <div class="card-top">
                     <h2>Registered Users</h2>
             
-                    <p class="muted" style="margin-top: 18px; font-size: 13px;">
-                        @(Model?.Count() ?? 0)
+                    <p class="badge badge-info" style="margin-top: 18px; font-size: 13px;">
+					    @(Model?.Count() ?? 0) Users
                     </p>
 
                 </div>

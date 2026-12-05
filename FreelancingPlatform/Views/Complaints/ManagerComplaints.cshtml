@@ -14,44 +14,77 @@
     </head>
 
     <body>
+
         <main class="main-content">
 
             <div class="page-heading">
                 <div>
-                    <h1>Complaint Monitoring</h1>
-                    <p class="page-subtitle">
-                        Monitor and review platform complaints.
-                    </p>
+                    <h1>Complaints</h1>
+                    <p class="page-subtitle">Review and manage user complaints.</p>
                 </div>
             </div>
 
             <div class="card table-wrap">
 
+                <div class="card-top">
+                    <h2>All Complaints</h2>
+                    <span class="badge badge-info">
+                        @(Model?.Count() ?? 0) Complaints
+                    </span>
+                </div>
+
                 <table>
                     <thead>
                         <tr>
-                            <th>Complaint ID</th>
-                            <th>Complaint Details</th>
+                            <th>ID</th>
+                            <th>Submitted By</th>
+                            <th>Complaint</th>
+                            <th>Date</th>
                             <th>Status</th>
+                            <th>Assigned Admin</th>
                         </tr>
                     </thead>
 
                     <tbody>
                         @if (Model != null && Model.Any())
                         {
-                            @foreach (var complaint in Model)
+                            foreach (var complaint in Model)
                             {
                                 <tr>
                                     <td>@complaint.ComplaintId</td>
-                                    <td>Complaint information</td>
-                                    <td>Pending review</td>
+
+                                    <td>
+                                        @complaint.User.Firstname
+                                        @complaint.User.Lastname
+                                    </td>
+
+                                    <td>@complaint.Complaint1</td>
+
+                                    <td>
+                                        @complaint.ComplaintDate.ToString("dd MMM yyyy")
+                                    </td>
+
+                                    <td>
+                                        <span class="badge badge-warning">
+                                            @complaint.ComplaintStatus
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        @(complaint.Admin == null
+                                            ? "Not assigned"
+                                            : complaint.Admin.Firstname + " " +
+                                              complaint.Admin.Lastname)
+                                    </td>
                                 </tr>
                             }
                         }
                         else
                         {
                             <tr>
-                                <td colspan="3">No complaints found.</td>
+                                <td colspan="6" class="empty">
+                                    No complaints found.
+                                </td>
                             </tr>
                         }
                     </tbody>
@@ -59,5 +92,6 @@
 
             </div>
         </main>
+
     </body>
 </html>
