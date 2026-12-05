@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("FreelancingPlatform")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+fecdc44b1bcff07aa7d8e3ff661d513fb648e300")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+290f1cf7a7ed0265d84770a7c5402a8fc31a4e11")]
 [assembly: System.Reflection.AssemblyProductAttribute("FreelancingPlatform")]
 [assembly: System.Reflection.AssemblyTitleAttribute("FreelancingPlatform")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

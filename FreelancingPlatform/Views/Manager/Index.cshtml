@@ -3,7 +3,6 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Manager Dashboard</title>
         <link rel="stylesheet" href="~/css/style.css" asp-append-version="true">
         <script src="~/js/script.js" defer></script>
     </head>
@@ -27,11 +26,11 @@
                     Dashboard
                 </button>
                 <button class="nav-item"
-                    onclick="addContent('UsersManager.html', this)">
+                    onclick="addContent('/Manager/UsersManager', this)">
                     Users
                 </button>
                 <button class="nav-item"
-                    onclick="addContent('../projects/ProjectsManager.html', this)">
+                    onclick="addContent('/Manager/ManagerProjects', this)">
                     Projects
                 </button>
                 <button class="nav-item"
@@ -39,11 +38,11 @@
                     Project Assignments
                 </button>
                 <button class="nav-item"
-                    onclick="addContent('../payments/PaymentsManager.html', this)">
+                    onclick="addContent('/Payments/ManagerPayments', this)">
                     Payments
                 </button>
                 <button class="nav-item"
-                    onclick="addContent('ComplaintsManager.html', this)">
+                    onclick="addContent('/Manager/ManagerComplaints', this)">
                     Complaints
                 </button>
             </aside>

@@ -1,15 +1,19 @@
+@model IEnumerable<FreelancingPlatform.Models.VwUser>?
+
+@{
+    ViewData["Title"] = "Manage Users";
+}
 <!DOCTYPE html>
-<html lang="en">
-    <head>
+<html>
+	<head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Manage Users</title>
-
-        <link rel="stylesheet" href="~/css/style.css">
-    </head>
-
+        <link rel="stylesheet" href="~/css/style.css" asp-append-version="true">
+        <script src="~/js/script.js" defer></script>
+	</head>
     <body>
         <main class="main-content">
+
             <div class="page-heading">
                 <div>
                     <h1>Users</h1>
@@ -18,9 +22,39 @@
                     </p>
                 </div>
             </div>
-        
+
+            <form asp-controller="Manager"
+                  asp-action="UsersManager"
+                  method="get"
+                  class="toolbar">
+
+                <input type="text"
+                       name="search"
+                       value="@ViewBag.Search"
+                       placeholder="Search by username, name, email or role..." />
+
+                <button type="submit" class="btn">
+                    Search
+                </button>
+
+                <a asp-controller="Manager"
+                   asp-action="UsersManager"
+                   class="btn btn-outline">
+                    Clear
+                </a>
+
+            </form>
 
             <div class="card table-wrap">
+
+                <div class="card-top">
+                    <h2>Registered Users</h2>
+            
+                    <p class="muted" style="margin-top: 18px; font-size: 13px;">
+                        @(Model?.Count() ?? 0)
+                    </p>
+
+                </div>
 
                 <table>
                     <thead>
@@ -29,74 +63,34 @@
                             <th>Name</th>
                             <th>Email</th>
                             <th>Role</th>
-                            <th>Status</th>
-                            <th>Actions</th>
                         </tr>
                     </thead>
 
                     <tbody>
-                        <tr>
-                            <td>alex.morgan</td>
-                            <td>Alex Morgan</td>
-                            <td>alex@example.com</td>
-                            <td>Freelancer</td>
-                            <td>
-                                <span class="badge badge-success">Active</span>
-                            </td>
-                            <td>
-                                <button class="btn btn-outline btn-sm">View</button>
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td>taylor.lee</td>
-                            <td>Taylor Lee</td>
-                            <td>taylor@example.com</td>
-                            <td>Freelancer</td>
-                            <td>
-                                <span class="badge badge-success">Active</span>
-                            </td>
-                            <td>
-                                <button class="btn btn-outline btn-sm">View</button>
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td>nova.retail</td>
-                            <td>Nova Retail</td>
-                            <td>hello@novaretail.example</td>
-                            <td>Client</td>
-                            <td><span class="badge badge-success">Active</span></td>
-                            <td>
-                                <button class="btn btn-outline btn-sm">View</button>
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td>brightwave</td>
-                            <td>BrightWave Solutions</td>
-                            <td>team@brightwave.example</td>
-                            <td>Client</td>
-                            <td>
-                                <span class="badge badge-success">Active</span>
-                            </td>
-                            <td>
-                                <button class="btn btn-outline btn-sm">View</button>
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td>pixel.labs</td>
-                            <td>Pixel Labs</td>
-                            <td>info@pixellabs.example</td>
-                            <td>Client</td>
-                            <td>
-                                <span class="badge badge-success">Active</span>
-                            </td>
-                            <td>
-                                <button class="btn btn-outline btn-sm">View</button>
-                            </td>
-                        </tr>
+                        @if (Model != null && Model.Any())
+                        {
+                            foreach (var user in Model)
+                            {
+                                <tr>
+                                    <td>@user.Username</td>
+                                    <td>@user.Name</td>
+                                    <td>@user.Email</td>
+                                    <td>
+                                        <span class="badge badge-info">
+                                            @user.Role
+                                        </span>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="4" class="empty">
+                                    No users found.
+                                </td>
+                            </tr>
+                        }
                     </tbody>
                 </table>
             </div>
