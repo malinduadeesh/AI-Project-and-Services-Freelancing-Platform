@@ -12,3 +12,6 @@
 # Visual Studio generated files
 **/.vs/
 *.suo
+# Visual Studio generated files
+.vs/
+**/.vs/
