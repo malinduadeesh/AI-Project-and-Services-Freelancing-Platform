@@ -3,8 +3,24 @@
   "WorkspaceRootPath": "C:\\Users\\User\\Desktop\\IMR_Project\\ai-project-and-services-freelancing-platform\\FreelancingPlatform\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{CAF7185E-A24A-EAD6-E2D3-44436B8F430F}|FreelancingPlatform.csproj|c:\\users\\user\\desktop\\imr_project\\ai-project-and-services-freelancing-platform\\freelancingplatform\\data\\freelancingdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CAF7185E-A24A-EAD6-E2D3-44436B8F430F}|FreelancingPlatform.csproj|solutionrelative:data\\freelancingdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CAF7185E-A24A-EAD6-E2D3-44436B8F430F}|FreelancingPlatform.csproj|c:\\users\\user\\desktop\\imr_project\\ai-project-and-services-freelancing-platform\\freelancingplatform\\models\\projectrequiredskill.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CAF7185E-A24A-EAD6-E2D3-44436B8F430F}|FreelancingPlatform.csproj|solutionrelative:models\\projectrequiredskill.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CAF7185E-A24A-EAD6-E2D3-44436B8F430F}|FreelancingPlatform.csproj|c:\\users\\user\\desktop\\imr_project\\ai-project-and-services-freelancing-platform\\freelancingplatform\\models\\projectservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CAF7185E-A24A-EAD6-E2D3-44436B8F430F}|FreelancingPlatform.csproj|solutionrelative:models\\projectservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{CAF7185E-A24A-EAD6-E2D3-44436B8F430F}|FreelancingPlatform.csproj|c:\\users\\user\\desktop\\imr_project\\ai-project-and-services-freelancing-platform\\freelancingplatform\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{CAF7185E-A24A-EAD6-E2D3-44436B8F430F}|FreelancingPlatform.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CAF7185E-A24A-EAD6-E2D3-44436B8F430F}|FreelancingPlatform.csproj|c:\\users\\user\\desktop\\imr_project\\ai-project-and-services-freelancing-platform\\freelancingplatform\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{CAF7185E-A24A-EAD6-E2D3-44436B8F430F}|FreelancingPlatform.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
     }
   ],
   "DocumentGroupContainers": [
@@ -14,22 +30,8 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 5,
           "Children": [
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "Program.cs",
-              "DocumentMoniker": "C:\\Users\\User\\Desktop\\IMR_Project\\ai-project-and-services-freelancing-platform\\FreelancingPlatform\\Program.cs",
-              "RelativeDocumentMoniker": "Program.cs",
-              "ToolTip": "C:\\Users\\User\\Desktop\\IMR_Project\\ai-project-and-services-freelancing-platform\\FreelancingPlatform\\Program.cs",
-              "RelativeToolTip": "Program.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAXAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-04T12:05:25.815Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{007a3a6b-b5b2-454d-a2bd-cf929f989be2}"
@@ -45,6 +47,74 @@
             {
               "$type": "Bookmark",
               "Name": "ST:1:0:{d212f56b-c48a-434c-a121-1c5d80b59b9f}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "ProjectRequiredSkill.cs",
+              "DocumentMoniker": "C:\\Users\\User\\Desktop\\IMR_Project\\ai-project-and-services-freelancing-platform\\FreelancingPlatform\\Models\\ProjectRequiredSkill.cs",
+              "RelativeDocumentMoniker": "Models\\ProjectRequiredSkill.cs",
+              "ToolTip": "C:\\Users\\User\\Desktop\\IMR_Project\\ai-project-and-services-freelancing-platform\\FreelancingPlatform\\Models\\ProjectRequiredSkill.cs",
+              "RelativeToolTip": "Models\\ProjectRequiredSkill.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-05T11:25:03.811Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "FreelancingDbContext.cs",
+              "DocumentMoniker": "C:\\Users\\User\\Desktop\\IMR_Project\\ai-project-and-services-freelancing-platform\\FreelancingPlatform\\Data\\FreelancingDbContext.cs",
+              "RelativeDocumentMoniker": "Data\\FreelancingDbContext.cs",
+              "ToolTip": "C:\\Users\\User\\Desktop\\IMR_Project\\ai-project-and-services-freelancing-platform\\FreelancingPlatform\\Data\\FreelancingDbContext.cs",
+              "RelativeToolTip": "Data\\FreelancingDbContext.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAHgBAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-05T10:47:26.34Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "ProjectService.cs",
+              "DocumentMoniker": "C:\\Users\\User\\Desktop\\IMR_Project\\ai-project-and-services-freelancing-platform\\FreelancingPlatform\\Models\\ProjectService.cs",
+              "RelativeDocumentMoniker": "Models\\ProjectService.cs",
+              "ToolTip": "C:\\Users\\User\\Desktop\\IMR_Project\\ai-project-and-services-freelancing-platform\\FreelancingPlatform\\Models\\ProjectService.cs",
+              "RelativeToolTip": "Models\\ProjectService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAA7AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-05T11:25:26.746Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\User\\Desktop\\IMR_Project\\ai-project-and-services-freelancing-platform\\FreelancingPlatform\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "C:\\Users\\User\\Desktop\\IMR_Project\\ai-project-and-services-freelancing-platform\\FreelancingPlatform\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAA4AAAAlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-05T08:56:04.66Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\User\\Desktop\\IMR_Project\\ai-project-and-services-freelancing-platform\\FreelancingPlatform\\appsettings.json",
+              "RelativeDocumentMoniker": "appsettings.json",
+              "ToolTip": "C:\\Users\\User\\Desktop\\IMR_Project\\ai-project-and-services-freelancing-platform\\FreelancingPlatform\\appsettings.json",
+              "RelativeToolTip": "appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-12-05T08:44:21.765Z",
+              "OwnerCaption": "%2"
             }
           ]
         }

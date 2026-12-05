@@ -2,6 +2,7 @@ wwwroot\css\public.css
 wwwroot\css\site.css
 wwwroot\css\style.css
 wwwroot\favicon.ico
+wwwroot\js\script.js
 wwwroot\js\site.js
 wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css
 wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css.map
@@ -63,11 +64,11 @@ wwwroot\lib\jquery\dist\jquery.slim.js
 wwwroot\lib\jquery\dist\jquery.slim.min.js
 wwwroot\lib\jquery\dist\jquery.slim.min.map
 wwwroot\lib\jquery\LICENSE.txt
-wwwroot\js\script.js
 C:\Users\User\Desktop\IMR_Project\ai-project-and-services-freelancing-platform\FreelancingPlatform\wwwroot\css\public.css
 C:\Users\User\Desktop\IMR_Project\ai-project-and-services-freelancing-platform\FreelancingPlatform\wwwroot\css\site.css
 C:\Users\User\Desktop\IMR_Project\ai-project-and-services-freelancing-platform\FreelancingPlatform\wwwroot\css\style.css
 C:\Users\User\Desktop\IMR_Project\ai-project-and-services-freelancing-platform\FreelancingPlatform\wwwroot\favicon.ico
+C:\Users\User\Desktop\IMR_Project\ai-project-and-services-freelancing-platform\FreelancingPlatform\wwwroot\js\script.js
 C:\Users\User\Desktop\IMR_Project\ai-project-and-services-freelancing-platform\FreelancingPlatform\wwwroot\js\site.js
 C:\Users\User\Desktop\IMR_Project\ai-project-and-services-freelancing-platform\FreelancingPlatform\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css
 C:\Users\User\Desktop\IMR_Project\ai-project-and-services-freelancing-platform\FreelancingPlatform\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css.map
@@ -128,4 +129,3 @@ C:\Users\User\Desktop\IMR_Project\ai-project-and-services-freelancing-platform\F
 C:\Users\User\Desktop\IMR_Project\ai-project-and-services-freelancing-platform\FreelancingPlatform\wwwroot\lib\jquery\dist\jquery.slim.min.js
 C:\Users\User\Desktop\IMR_Project\ai-project-and-services-freelancing-platform\FreelancingPlatform\wwwroot\lib\jquery\dist\jquery.slim.min.map
 C:\Users\User\Desktop\IMR_Project\ai-project-and-services-freelancing-platform\FreelancingPlatform\wwwroot\lib\jquery\LICENSE.txt
-C:\Users\User\Desktop\IMR_Project\ai-project-and-services-freelancing-platform\FreelancingPlatform\wwwroot\js\script.js

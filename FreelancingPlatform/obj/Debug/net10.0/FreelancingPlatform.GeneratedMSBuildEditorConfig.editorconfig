@@ -1,15 +1,23 @@
 is_global = true
 build_property.TargetFramework = net10.0
-build_property.TargetFrameworkIdentifier = .NETCoreApp
-build_property.TargetFrameworkVersion = v10.0
+build_property.TargetFramework = net10.0
+build_property.TargetPlatformMinVersion = 
 build_property.TargetPlatformMinVersion = 
 build_property.UsingMicrosoftNETSdkWeb = true
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
 build_property.ProjectTypeGuids = 
 build_property.InvariantGlobalization = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
 build_property.PlatformNeutralAssembly = 
 build_property.EnforceExtendedAnalyzerRules = 
-build_property.EntryPointFilePath = 
+build_property.EnforceExtendedAnalyzerRules = 
 build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.TargetFrameworkIdentifier = .NETCoreApp
+build_property.TargetFrameworkVersion = v10.0
+build_property.EntryPointFilePath = 
 build_property.RootNamespace = FreelancingPlatform
 build_property.RootNamespace = FreelancingPlatform
 build_property.ProjectDir = C:\Users\User\Desktop\IMR_Project\ai-project-and-services-freelancing-platform\FreelancingPlatform\
@@ -83,8 +91,16 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxQcml2YWN5LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
+[C:/Users/User/Desktop/IMR_Project/ai-project-and-services-freelancing-platform/FreelancingPlatform/Views/Manager/Dashboard.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTWFuYWdlclxEYXNoYm9hcmQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
 [C:/Users/User/Desktop/IMR_Project/ai-project-and-services-freelancing-platform/FreelancingPlatform/Views/Manager/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTWFuYWdlclxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/User/Desktop/IMR_Project/ai-project-and-services-freelancing-platform/FreelancingPlatform/Views/Manager/UsersManager.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTWFuYWdlclxVc2Vyc01hbmFnZXIuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
 [C:/Users/User/Desktop/IMR_Project/ai-project-and-services-freelancing-platform/FreelancingPlatform/Views/Payments/AdminPayments.cshtml]
@@ -99,6 +115,10 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGF5bWVudHNcRnJlZWxhbmNlclBheW1lbnRzLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
+[C:/Users/User/Desktop/IMR_Project/ai-project-and-services-freelancing-platform/FreelancingPlatform/Views/Payments/ManagerPayments.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGF5bWVudHNcTWFuYWdlclBheW1lbnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
 [C:/Users/User/Desktop/IMR_Project/ai-project-and-services-freelancing-platform/FreelancingPlatform/Views/Projects/AdminProjects.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvamVjdHNcQWRtaW5Qcm9qZWN0cy5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
@@ -107,12 +127,16 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvamVjdHNcQnJvd3NlLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/User/Desktop/IMR_Project/ai-project-and-services-freelancing-platform/FreelancingPlatform/Views/Reviews/ClientReviews.cshtml]
-build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmV2aWV3c1xDbGllbnRSZXZpZXdzLmNzaHRtbA==
+[C:/Users/User/Desktop/IMR_Project/ai-project-and-services-freelancing-platform/FreelancingPlatform/Views/Projects/ManagerProjects.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvamVjdHNcTWFuYWdlclByb2plY3RzLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/User/Desktop/IMR_Project/ai-project-and-services-freelancing-platform/FreelancingPlatform/Views/Reviews/FreelancerReviews.cshtml]
-build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmV2aWV3c1xGcmVlbGFuY2VyUmV2aWV3cy5jc2h0bWw=
+[C:/Users/User/Desktop/IMR_Project/ai-project-and-services-freelancing-platform/FreelancingPlatform/Views/reviews/ClientReviews.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NccmV2aWV3c1xDbGllbnRSZXZpZXdzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/User/Desktop/IMR_Project/ai-project-and-services-freelancing-platform/FreelancingPlatform/Views/reviews/FreelancerReviews.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NccmV2aWV3c1xGcmVlbGFuY2VyUmV2aWV3cy5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
 [C:/Users/User/Desktop/IMR_Project/ai-project-and-services-freelancing-platform/FreelancingPlatform/Views/Shared/Error.cshtml]
