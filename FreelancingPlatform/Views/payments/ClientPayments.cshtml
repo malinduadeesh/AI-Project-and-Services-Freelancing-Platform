@@ -1,58 +1,49 @@
+@model IReadOnlyList<PaymentListItemViewModel>
 <!doctype html>
 <html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f4f6fb">
     <title>Client Payments</title>
     <link rel="stylesheet" href="~/css/style.css" asp-append-version="true">
 </head>
-
 <body>
     <main class="main-content">
-
         <div class="page-heading">
-            <p class="eyebrow">Client workspace</p>
-            <h1>Payments</h1>
-            <p class="page-subtitle">
-                View recorded project payments and transaction statuses
-            </p>
-        </div>
-
-        <section class="card table-wrap" aria-label="Client payment history">
             <div>
-                <table>
-                    <thead>
-                        <tr>
-                            <th scope="col">Project</th>
-                            <th scope="col">Amount</th>
-                            <th scope="col">Date</th>
-                            <th scope="col">Status</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-                        <tr>
-                            <td>Sales Forecasting Dashboard</td>
-                            <td class="amount">$1,150.00</td>
-                            <td>Nov 18, 2026</td>
-                            <td>
-                                <span class="badge badge-success">Paid</span>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>Product Image Classification</td>
-                            <td class="amount">$650.00</td>
-                            <td>Nov 20, 2026</td>
-                            <td>
-                                <span class="badge badge-warning">Pending</span>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
+                <p class="eyebrow">Client workspace</p>
+                <h1>Payments</h1>
+                <p class="page-subtitle">Recorded payments for your projects</p>
             </div>
+            <form asp-controller="Account" asp-action="Logout" method="post">
+                <button class="logout-button" type="submit">Sign out</button>
+            </form>
+        </div>
+        <section class="card table-wrap" aria-label="Client payment history">
+            <table>
+                <thead><tr><th>Project</th><th>Freelancer</th><th>Amount</th><th>Date</th><th>Status</th></tr></thead>
+                <tbody>
+                @if (Model.Count == 0)
+                {
+                    <tr><td colspan="5" class="empty">No payment records found.</td></tr>
+                }
+                else
+                {
+                    @foreach (var payment in Model)
+                    {
+                        <tr>
+                            <td>@payment.ProjectTitle</td>
+                            <td>@payment.FreelancerName</td>
+                            <td class="amount">@payment.Amount.ToString("N2")</td>
+                            <td>@payment.PaymentDate.ToString("dd MMM yyyy")</td>
+                            <td><span class="badge badge-info">@payment.Status</span></td>
+                        </tr>
+                    }
+                }
+                </tbody>
+            </table>
         </section>
+        <p class="muted">This page displays recorded payment entries. It does not process payments.</p>
     </main>
-    
-    </body>
+</body>
 </html>

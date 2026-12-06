@@ -1,91 +1,42 @@
-@model IEnumerable<FreelancingPlatform.Models.Payment>?
-
-@{
-    ViewData["Title"] = "Payment Monitoring";
-}
-
-<!DOCTYPE html>
+@model IReadOnlyList<PaymentListItemViewModel>
+<!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Payment Monitoring</title>
-        <link rel="stylesheet" href="~/css/style.css">
-    </head>
-
-    <body>
-        <main class="main-content">
-
-            <div class="page-heading">
-                <div>
-                    <h1>Payments</h1>
-                    <p class="page-subtitle">Monitor platform payment records.</p>
-                </div>
-            </div>
-
-            <div class="card table-wrap">
-
-                <div class="card-top">
-                    <h2>All Payments</h2>
-                    <span class="badge badge-info">
-                        @(Model?.Count() ?? 0) Payments
-                    </span>
-                </div>
-
-                <table>
-                    <thead>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Payment Monitoring</title>
+    <link rel="stylesheet" href="~/css/style.css" asp-append-version="true">
+</head>
+<body>
+    <main class="main-content">
+        <div class="page-heading">
+            <div><h1>Payments</h1><p class="page-subtitle">Monitor recorded platform payment entries</p></div>
+            <form asp-controller="Account" asp-action="Logout" method="post"><button class="logout-button" type="submit">Sign out</button></form>
+        </div>
+        <section class="card table-wrap" aria-label="All payments">
+            <div class="card-top"><h2>All Payments</h2><span class="badge badge-info">@Model.Count payments</span></div>
+            <table>
+                <thead><tr><th>ID</th><th>Project</th><th>Client</th><th>Freelancer</th><th>Amount</th><th>Date</th><th>Status</th></tr></thead>
+                <tbody>
+                @if (Model.Count == 0)
+                {
+                    <tr><td colspan="7" class="empty">No payment records found.</td></tr>
+                }
+                else
+                {
+                    @foreach (var payment in Model)
+                    {
                         <tr>
-                            <th>Payment ID</th>
-                            <th>Project</th>
-                            <th>Freelancer ID</th>
-                            <th>Amount</th>
-                            <th>Payment Date</th>
-                            <th>Status</th>
+                            <td>@payment.PaymentId</td><td>@payment.ProjectTitle</td><td>@payment.ClientName</td>
+                            <td>@payment.FreelancerName</td><td class="amount">@payment.Amount.ToString("N2")</td>
+                            <td>@payment.PaymentDate.ToString("dd MMM yyyy")</td><td><span class="badge badge-info">@payment.Status</span></td>
                         </tr>
-                    </thead>
-
-                    <tbody>
-                        @if (Model != null && Model.Any())
-                        {
-                            foreach (var payment in Model)
-                            {
-                                <tr>
-                                    <td>@payment.PaymentId</td>
-
-                                    <td>
-                                        @(payment.Project?.ProjectTitle ?? "N/A")
-                                    </td>
-
-                                    <td>@payment.FreelancerId</td>
-
-                                    <td class="amount">
-                                        @payment.Amount.ToString("N2")
-                                    </td>
-
-                                    <td>
-                                        @payment.PaymentDate.ToString("dd MMM yyyy")
-                                    </td>
-
-                                    <td>
-                                        <span class="badge badge-info">
-                                            @(payment.PaymentStatus ?? "Unknown")
-                                        </span>
-                                    </td>
-                                </tr>
-                            }
-                        }
-                        else
-                        {
-                            <tr>
-                                <td colspan="6" class="empty">
-                                    No payment records found.
-                                </td>
-                            </tr>
-                        }
-                    </tbody>
-                </table>
-
-            </div>
-        </main>
-    </body>
+                    }
+                }
+                </tbody>
+            </table>
+        </section>
+        <p class="muted">This page monitors recorded payment entries. It does not process payments.</p>
+    </main>
+</body>
 </html>
