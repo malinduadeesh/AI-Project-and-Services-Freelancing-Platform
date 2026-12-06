@@ -22,25 +22,25 @@
                     <div class="grid grid-4">
                         <div class="card stat">
                         <span class="stat-label">Users</span>
-                        <strong class="stat-value">8</strong>
+                    <strong class="stat-value">@ViewBag.TotalUsers</strong>
                         <span class="stat-note">Registered accounts</span>
                     </div>
 
                     <div class="card stat">
                         <span class="stat-label">Projects</span>
-                        <strong class="stat-value">4</strong>
+                    <strong class="stat-value">@ViewBag.TotalProjects</strong>
                         <span class="stat-note">Marketplace listings</span>
                     </div>
 
                     <div class="card stat">
                         <span class="stat-label">Proposals</span>
-                        <strong class="stat-value">3</strong>
+                    <strong class="stat-value">@ViewBag.TotalProposals</strong>
                         <span class="stat-note">Submitted by freelancers</span>
                     </div>
 
                     <div class="card stat">
                         <span class="stat-label">Complaints</span>
-                        <strong class="stat-value">1</strong>
+                    <strong class="stat-value">@ViewBag.OpenComplaints</strong>
                         <span class="stat-note">Require attention</span>
                     </div>
                 </div>
@@ -58,85 +58,21 @@
                         </thead>
 
                         <tbody>
-                            <tr>
-                                <td>alex.morgan</td>
-                                <td>Alex Morgan</td>
-                                <td>alex@example.com</td>
-                                <td>Freelancer</td>
-                                <td>
-                                    <span class="badge badge-success">Active</span>
-                                </td>
-                            </tr>
+                           @foreach (var user in Model)
+{
+    var type = user.GetType();
 
-                            <tr>
-                                <td>taylor.lee</td>
-                                <td>Taylor Lee</td>
-                                <td>taylor@example.com</td>
-                                <td>Freelancer</td>
-                                <td>
-                                    <span class="badge badge-success">Active</span>
-                                </td>
-                            </tr>
-
-                            <tr>
-                                <td>nova.retail</td>
-                                <td>Nova Retail</td>
-                                <td>hello@novaretail.example</td>
-                                <td>Client</td>
-                                <td>
-                                    <span class="badge badge-success">Active</span>
-                                </td>
-                            </tr>
-
-                            <tr>
-                                <td>brightwave</td>
-                                <td>BrightWave Solutions</td>
-                                <td>team@brightwave.example</td>
-                                <td>Client</td>
-                                <td>
-                                    <span class="badge badge-success">Active</span>
-                                </td>
-                            </tr>
-
-                            <tr>
-                                <td>pixel.labs</td>
-                                <td>Pixel Labs</td>
-                                <td>info@pixellabs.example</td>
-                                <td>Client</td>
-                                <td>
-                                    <span class="badge badge-success">Active</span>
-                                </td>
-                            </tr>
-
-                            <tr>
-                                <td>acme.docs</td>
-                                <td>Acme Docs</td>
-                                <td>office@acmedocs.example</td>
-                                <td>Client</td>
-                                <td>
-                                    <span class="badge badge-success">Active</span>
-                                </td>
-                            </tr>
-
-                            <tr>
-                                <td>admin</td>
-                                <td>Platform Admin</td>
-                                <td>admin@skillforge.example</td>
-                                <td>Administrator</td>
-                                <td>
-                                    <span class="badge badge-success">Active</span>
-                                </td>
-                            </tr>
-
-                            <tr>
-                                <td>manager</td>
-                                <td>Platform Manager</td>
-                                <td>manager@skillforge.example</td>
-                                <td>Manager</td>
-                                <td>
-                                    <span class="badge badge-success">Active</span>
-                                </td>
-                            </tr>
+    <tr>
+        <td>@(type.GetProperty("username").GetValue(user))</td>
+        <td>
+            @(type.GetProperty("firstName").GetValue(user))
+            @(type.GetProperty("lastName").GetValue(user))
+        </td>
+        <td>@(type.GetProperty("email").GetValue(user))</td>
+        <td>@(type.GetProperty("userType").GetValue(user))</td>
+        <td>Not available</td>
+    </tr>
+}
                         </tbody>
                     </table>
                 </div>

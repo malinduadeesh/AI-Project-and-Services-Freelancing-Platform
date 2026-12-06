@@ -1,0 +1,66 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View User</title>
+    <link rel="stylesheet" href="~/css/style.css" asp-append-version="true">
+</head>
+
+<body>
+    <main class="main-content">
+
+        <div class="page-heading">
+            <h1>User Details</h1>
+            <p class="page-subtitle">
+                View registered user information.
+            </p>
+        </div>
+
+        <div class="card table-wrap">
+            <table>
+                <tbody>
+                    <tr>
+                        <th>User ID</th>
+                        <td>@ViewBag.UserId</td>
+                    </tr>
+                    <tr>
+                        <th>First Name</th>
+                        <td>@ViewBag.FirstName</td>
+                    </tr>
+                    <tr>
+                        <th>Last Name</th>
+                        <td>@ViewBag.LastName</td>
+                    </tr>
+                    <tr>
+                        <th>Username</th>
+                        <td>@ViewBag.Username</td>
+                    </tr>
+                    <tr>
+                        <th>Email</th>
+                        <td>@ViewBag.Email</td>
+                    </tr>
+                    <tr>
+                        <th>Role</th>
+                        <td>@ViewBag.UserType</td>
+                    </tr>
+                    <tr>
+                        <th>Status</th>
+                        <td>Not available</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <a href="@Url.Action("ManageUsers", "Admin")"
+               class="btn btn-outline">
+                Back to Manage Users
+            </a>
+        </div>
+
+    </main>
+</body>
+</html>
