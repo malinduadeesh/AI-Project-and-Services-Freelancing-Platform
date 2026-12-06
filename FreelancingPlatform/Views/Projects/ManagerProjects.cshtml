@@ -60,7 +60,9 @@
                                     </td>
 
                                     <td>
-                                        @(project.Client?.GetType().GetProperty("Name")?.GetValue(project.Client) ?? "N/A")
+                                        @(project.Client?.ClientNavigation == null
+                                            ? "N/A"
+                                            : $"{project.Client.ClientNavigation.Firstname} {project.Client.ClientNavigation.Lastname}")
                                     </td>
 
                                     <td>

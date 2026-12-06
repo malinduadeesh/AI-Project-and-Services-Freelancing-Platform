@@ -7,7 +7,128 @@
         <link rel="stylesheet" href="~/css/style.css" asp-append-version="true">
         <script src="~/js/script.js" defer></script>
 	</head>
-    <body>
 
+    <body>
+        <div class="main-content" style="margin-top:25px">
+            <section class="platform-overview">
+                <div class="page-heading">
+                    <h2>Platform Overview</h2>
+                    <p class="page-subtitle">Platform Summary</p>
+                </div>
+
+                <div class="summary-grid">
+                    <div class="summary-card summary-purple">
+                        <div class="summary-icon">
+                            <i class="fa fa-users"></i>
+                        </div>
+
+                        <div class="summary-info">
+                            <p>Total Members</p>
+                            <h2>@ViewBag.TotalMembers</h2>
+                        </div>
+                    </div>
+
+                    <div class="summary-card summary-blue">
+                        <div class="summary-icon">
+                            <i class="fa fa-folder-open"></i>
+                        </div>
+
+                        <div class="summary-info">
+                            <p>Total Projects</p>
+                            <h2>@ViewBag.TotalProjects</h2>
+                        </div>
+                    </div>
+
+                    <div class="summary-card summary-amber">
+                        <div class="summary-icon">
+                            <i class="fa fa-spinner"></i>
+                        </div>
+
+                        <div class="summary-info">
+                            <p>Active Projects</p>
+                            <h2>@ViewBag.ActiveProjects</h2>
+                        </div>
+                    </div>
+
+                    <div class="summary-card summary-green">
+                        <div class="summary-icon">
+                            <i class="fa fa-check-circle"></i>
+                        </div>
+
+                        <div class="summary-info">
+                            <p>Completed Projects</p>
+                            <h2>@ViewBag.CompletedProjects</h2>
+                        </div>
+                    </div>
+
+                    <div class="summary-card summary-teal">
+                        <div class="summary-icon">
+                            <i class="fa fa-money"></i>
+                        </div>
+
+                        <div class="summary-info">
+                            <p>Total Payments</p>
+                            <h2>@(((decimal)ViewBag.TotalPayments).ToString("N2"))</h2>
+                        </div>
+                    </div>
+
+                    <div class="summary-card summary-red">
+                        <div class="summary-icon">
+                            <i class="fa fa-exclamation-circle"></i>
+                        </div>
+
+                        <div class="summary-info">
+                            <p>Pending Complaints</p>
+                            <h2>@ViewBag.PendingComplaints</h2>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <div class="card-top">
+                <div>
+                    <h2>Generate Reports</h2>
+                    <p class="page-subtitle">
+                        Generate and download platform reports.
+                    </p>
+                </div>
+            </div>
+
+            <form asp-controller="Manager"
+                  asp-action="ExportReport"
+                  method="get"
+                  class="report-form">
+
+                <div class="report-field">
+                    <label for="type">Report Type</label>
+
+                    <select name="type" id="type" required>
+                        <option value="summary">Platform Summary</option>
+                        <option value="projects">Projects Report</option>
+                        <option value="payments">Payments Report</option>
+                        <option value="assignments">Assignments Report</option>
+                        <option value="freelancers">Freelancer Performance</option>
+                        <option value="complaints">Complaints Report</option>
+                        <option value="users">Users by Role</option>
+                    </select>
+                </div>
+
+                <div class="report-field">
+                    <label for="from">From Date</label>
+                    <input type="date" name="from" id="from">
+                </div>
+
+                <div class="report-field">
+                    <label for="to">To Date</label>
+                    <input type="date" name="to" id="to">
+                </div>
+
+                <button type="submit" class="btn">
+                    <i class="fa fa-download"></i>
+                    Generate Report
+                </button>
+
+            </form>
+
+        </div>
     </body>
 </html>
