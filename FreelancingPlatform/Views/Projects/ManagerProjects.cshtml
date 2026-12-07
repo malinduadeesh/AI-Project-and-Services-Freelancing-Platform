@@ -1,0 +1,105 @@
+@model IEnumerable<FreelancingPlatform.Models.Project>
+
+@{
+    ViewData["Title"] = "Project Monitoring";
+}
+
+<!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="~/css/style.css" asp-append-version="true">
+        <script src="~/js/script.js" defer></script>
+    </head>
+
+    <body>
+        <main class="main-content">
+
+            <div class="page-heading">
+                <div>
+                    <h1>Projects</h1>
+                    <p class="page-subtitle">
+                        Monitor and manage projects posted on the platform.
+                    </p>
+                </div>
+            </div>
+
+            <div class="card table-wrap">
+
+                <div class="card-top">
+                    <h2>Platform Projects</h2>
+
+                    <span class="badge badge-info">
+                        @(Model?.Count() ?? 0) Projects
+                    </span>
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Project ID</th>
+                            <th>Project Title</th>
+                            <th>Client</th>
+                            <th>Project Date</th>
+                            <th>Status</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @if (Model != null && Model.Any())
+                        {
+                            foreach (var project in Model)
+                            {
+                                <tr>
+                                    <td>@project.ProjectId</td>
+
+                                    <td>
+                                        <strong>@project.ProjectTitle</strong>
+                                    </td>
+
+                                    <td>
+                                        @(project.Client?.ClientNavigation == null
+                                            ? "N/A"
+                                            : $"{project.Client.ClientNavigation.Firstname} {project.Client.ClientNavigation.Lastname}")
+                                    </td>
+
+                                    <td>
+                                        @project.ProjectDate.ToString("dd MMM yyyy")
+                                    </td>
+
+                                    <td>
+                                        <span class="badge badge-info">
+                                            @project.ProjectStatus
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        @(string.IsNullOrWhiteSpace(project.ProjectDescription)
+                                            ? "No description"
+                                            : project.ProjectDescription)
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="6" class="empty">
+                                    No projects found.
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+
+                <p class="muted" style="margin-top: 18px; font-size: 13px;">
+                    Total projects displayed: @(Model?.Count() ?? 0)
+                </p>
+
+            </div>
+
+        </main>
+    </body>
+</html>

@@ -3,7 +3,6 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Manager Dashboard</title>
         <link rel="stylesheet" href="~/css/style.css" asp-append-version="true">
         <script src="~/js/script.js" defer></script>
     </head>
@@ -11,11 +10,15 @@
 
         <header class="header">
             <div class="logo">
-                AI Projects and Services Freelancincing Platform
+                AI Projects and Services Freelancing Platform
             </div>
             <div class="header">
                 <span>Platform Manager · Manager</span>
-                <a asp-controller="Home" asp-action="Index">Sign Out</a>
+                <a asp-controller="Home"
+                   asp-action="Index"
+                   onclick="return confirm('Are you sure you want to sign out?');">
+                    Sign Out
+                </a>
             </div>
         </header>
 
@@ -27,23 +30,23 @@
                     Dashboard
                 </button>
                 <button class="nav-item"
-                    onclick="addContent('', this)">
+                    onclick="addContent('/Manager/UsersManager', this)">
                     Users
                 </button>
                 <button class="nav-item"
-                    onclick="addContent('', this)">
+                    onclick="addContent('/Manager/ManagerProjects', this)">
                     Projects
                 </button>
                 <button class="nav-item"
-                    onclick="addContent('', this)">
+                    onclick="addContent('/Manager/Assignments', this)">
                     Project Assignments
                 </button>
                 <button class="nav-item"
-                    onclick="addContent('', this)">
+                    onclick="addContent('/Payments/ManagerPayments', this)">
                     Payments
                 </button>
                 <button class="nav-item"
-                    onclick="addContent('', this)">
+                    onclick="addContent('/Manager/ManagerComplaints', this)">
                     Complaints
                 </button>
             </aside>

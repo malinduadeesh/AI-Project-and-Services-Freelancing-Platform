@@ -1,0 +1,91 @@
+@model IEnumerable<FreelancingPlatform.Models.Payment>?
+
+@{
+    ViewData["Title"] = "Payment Monitoring";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Payment Monitoring</title>
+        <link rel="stylesheet" href="~/css/style.css">
+    </head>
+
+    <body>
+        <main class="main-content">
+
+            <div class="page-heading">
+                <div>
+                    <h1>Payments</h1>
+                    <p class="page-subtitle">Monitor platform payment records.</p>
+                </div>
+            </div>
+
+            <div class="card table-wrap">
+
+                <div class="card-top">
+                    <h2>All Payments</h2>
+                    <span class="badge badge-info">
+                        @(Model?.Count() ?? 0) Payments
+                    </span>
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Payment ID</th>
+                            <th>Project</th>
+                            <th>Freelancer ID</th>
+                            <th>Amount</th>
+                            <th>Payment Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @if (Model != null && Model.Any())
+                        {
+                            foreach (var payment in Model)
+                            {
+                                <tr>
+                                    <td>@payment.PaymentId</td>
+
+                                    <td>
+                                        @(payment.Project?.ProjectTitle ?? "N/A")
+                                    </td>
+
+                                    <td>@payment.FreelancerId</td>
+
+                                    <td class="amount">
+                                        @payment.Amount.ToString("N2")
+                                    </td>
+
+                                    <td>
+                                        @payment.PaymentDate.ToString("dd MMM yyyy")
+                                    </td>
+
+                                    <td>
+                                        <span class="badge badge-info">
+                                            @(payment.PaymentStatus ?? "Unknown")
+                                        </span>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="6" class="empty">
+                                    No payment records found.
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+
+            </div>
+        </main>
+    </body>
+</html>
