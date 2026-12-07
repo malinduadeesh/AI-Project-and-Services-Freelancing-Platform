@@ -28,6 +28,7 @@
     .proposal-heading h1 {
         font-size: 30px;
         font-weight: 700;
+        letter-spacing: -0.5px;
         color: #1a2238;
         margin: 0 0 6px;
     }
@@ -77,6 +78,7 @@
         border: 1px solid #e6e9f0;
         border-radius: 16px;
         padding: 26px;
+        margin-bottom: 26px;
         box-shadow: 0 6px 24px rgba(30, 41, 90, 0.05);
     }
 
@@ -135,20 +137,6 @@
     .status-pending { background: #fff1d6; color: #9a5b00; }
     .status-accepted { background: #dcf5e7; color: #15803d; }
     .status-rejected { background: #fde2e2; color: #b42318; }
-
-    .action-buttons { display: flex; gap: 8px; }
-
-    .action-buttons button {
-        border: none;
-        border-radius: 7px;
-        padding: 8px 12px;
-        font-size: 12px;
-        font-weight: 600;
-        cursor: pointer;
-    }
-
-    .accept-button { background: #dcf5e7; color: #15803d; }
-    .reject-button { background: #fde2e2; color: #b42318; }
 
     .empty-message {
         text-align: center;
@@ -213,7 +201,6 @@
                             <th>Proposal Date</th>
                             <th>Description</th>
                             <th>Status</th>
-                            <th>Actions</th>
                         </tr>
                     </thead>
 
@@ -246,7 +233,7 @@
                         @if (!proposals.Any())
                         {
                             <tr>
-                                <td colspan="7" class="empty-message">
+                                <td colspan="6" class="empty-message">
                                     You haven't submitted any proposals yet.
                                 </td>
                             </tr>

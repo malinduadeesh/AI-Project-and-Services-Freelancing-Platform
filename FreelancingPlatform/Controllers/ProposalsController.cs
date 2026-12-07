@@ -57,5 +57,27 @@ namespace FreelancingPlatform.Controllers
 
             return RedirectToAction(nameof(Index));
         }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> UpdateStatus(int id, string status)
+        {
+            if (status != "Accepted" && status != "Rejected")
+            {
+                return BadRequest("Invalid proposal status.");
+            }
+
+            var proposal = await _context.Proposals.FindAsync(id);
+
+            if (proposal == null)
+            {
+                return NotFound();
+            }
+
+            proposal.ProposalStatus = status;
+            await _context.SaveChangesAsync();
+
+            return RedirectToAction(nameof(Index));
+        }
     }
 }
