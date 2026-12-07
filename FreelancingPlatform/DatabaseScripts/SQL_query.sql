@@ -258,25 +258,47 @@ END;
 
 
     -- Triggers
---Trigger on Payment Insertions
+-- Maintain assignment status and freelancer payment totals for every payment change.
+-- The delta calculation is set-based, so it also handles multi-row statements,
+-- amount edits, freelancer/project reassignment, and payment deletion.
 CREATE OR ALTER TRIGGER trg_payment_after_insert
 ON Payment
-AFTER INSERT
+AFTER INSERT, UPDATE, DELETE
 AS
 BEGIN
-    --Update Project Assignment Status
+    SET NOCOUNT ON;
+
+    -- A recorded or edited payment activates its matching project assignment.
     UPDATE PA
     SET PA.Assignment_Status = 'Active'
-    FROM Project_Assignment PA
-    INNER JOIN inserted I
-    ON PA.Project_ID = I.Project_ID;
+    FROM Project_Assignment AS PA
+    INNER JOIN (SELECT DISTINCT Project_ID, Freelancer_ID FROM inserted) AS I
+        ON I.Project_ID = PA.Project_ID
+       AND I.Freelancer_ID = PA.Freelancer_ID;
 
-    --Deposit to Freelancer Earnings
+    -- Keep Earnings synchronized with the net payment-row amount change.
+    ;WITH PaymentDeltas AS
+    (
+        SELECT Freelancer_ID, SUM(Amount) AS Amount_Delta
+        FROM inserted
+        GROUP BY Freelancer_ID
+
+        UNION ALL
+
+        SELECT Freelancer_ID, -SUM(Amount) AS Amount_Delta
+        FROM deleted
+        GROUP BY Freelancer_ID
+    ), NetDeltas AS
+    (
+        SELECT Freelancer_ID, SUM(Amount_Delta) AS Amount_Delta
+        FROM PaymentDeltas
+        GROUP BY Freelancer_ID
+    )
     UPDATE F
-    SET F.Earnings = ISNULL(F.Earnings, 0) + I.Amount
-    FROM Freelancer F
-    INNER JOIN inserted I
-    ON F.Freelancer_ID = I.Freelancer_ID;
+    SET F.Earnings = ISNULL(F.Earnings, 0) + D.Amount_Delta
+    FROM Freelancer AS F
+    INNER JOIN NetDeltas AS D ON D.Freelancer_ID = F.Freelancer_ID
+    WHERE D.Amount_Delta <> 0;
 END;
 
 --Trigger for Project Assignment deleting

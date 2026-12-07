@@ -30,6 +30,6 @@ The user's SQL Server account must have read access to `User`, `Client`, `Freela
 ## Verification status
 
 - The MVC controllers, role checks, login flow, and data-backed views are implemented on `member4/backend-integration`.
-- The payment trigger and freelancer-rating function are present in the team's SQL Server script; their behavior has not been executed from this environment.
+- The SQL Server payment trigger handles INSERT, UPDATE, and DELETE statements with set-based earnings deltas; the freelancer-rating function is also present. Their database behavior has not been executed from this environment.
 - `dotnet build` could not run because no .NET SDK is installed in this environment.
 - The manual database checks and final screenshots remain pending and must be completed on a machine with the .NET 10 SDK and access to the team's configured SQL Server database.
