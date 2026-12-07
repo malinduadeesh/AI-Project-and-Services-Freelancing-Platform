@@ -20,6 +20,7 @@ public partial class User
     public string Password { get; set; } = null!;
 
     public string UserType { get; set; } = null!;
+    public bool IsActive { get; set; } = true;
 
     public virtual Client? Client { get; set; }
 
