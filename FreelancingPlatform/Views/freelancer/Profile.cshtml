@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Freelancer Profile | Ai Projects And Services Freelancing Platform</title>
+        <link rel="stylesheet" href="~/css/style.css" asp-append-version="true">
+    </head>
+
+    <body>
+        <main class="main-content">
+
+            <div class="page-heading">
+                <h1>My Profile</h1>
+                <p class="page-subtitle">Manage your personal and professional information.</p>
+            </div>
+
+            <div class="stack">
+                <section class="card">
+                    <div class="card-top">
+                        <div class="row">
+                            <div class="avatar">FL</div>
+                            <div>
+                                <h2>Freelancer Name</h2>
+                                <p class="muted">AI Freelancer</p>
+                            </div>
+                        </div>
+
+                        <button class="btn" id="edit-profile-btn">
+                            Edit Profile
+                        </button>
+                    </div>
+                </section>
+
+                <section class="card">
+                    <h2 class="section-title">Personal Information</h2>
+
+                    <div class="grid grid-2">
+                        <div>
+                            <p class="detail-label">First Name</p>
+                            <p class="detail-value">Freelancer</p>
+                        </div>
+
+                        <div>
+                            <p class="detail-label">Last Name</p>
+                            <p class="detail-value">Name</p>
+                        </div>
+
+                        <div>
+                            <p class="detail-label">Username</p>
+                            <p class="detail-value">freelancer123</p>
+                        </div>
+
+                        <div>
+                            <p class="detail-label">Email Address</p>
+                            <p class="detail-value">freelancer@example.com</p>
+                        </div>
+
+                        <div>
+                            <p class="detail-label">Contact Number</p>
+                            <p class="detail-value">Not provided</p>
+                        </div>
+
+                        <div>
+                            <p class="detail-label">GitHub Profile</p>
+                            <p class="detail-value">Not provided</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="card">
+                    <h2 class="section-title">Professional Description</h2>
+                    <p>
+                        AI freelancer interested in developing intelligent
+                        solutions and working on AI-related projects.
+                    </p>
+                </section>
+
+                <section class="card">
+                    <h2 class="section-title">My Skills</h2>
+                    <div class="tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">Machine Learning</span>
+                        <span class="tag">Data Analytics</span>
+                    </div>
+                </section>
+
+                <section class="card">
+                    <h2 class="section-title">My Services</h2>
+                    <div class="tags">
+                        <span class="skill-tag">AI Chatbot Development</span>
+                        <span class="skill-tag">Predictive Analytics</span>
+                    </div>
+                </section>
+            </div>
+            
+        </main>
+        
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const editButton = document.getElementById("edit-profile-btn");
+    const details = document.querySelectorAll(
+        ".grid.grid-2 .detail-value"
+    );
+
+    if (!editButton || details.length < 6) {
+        console.error("Profile elements not found.");
+        return;
+    }
+
+    let editing = false;
+    let profileLoaded = false;
+
+    async function loadFreelancerProfile() {
+        try {
+            const response = await fetch(
+                "http://localhost:5277/api/freelancers/4"
+            );
+
+            if (!response.ok) {
+                throw new Error("Unable to load freelancer profile");
+            }
+
+            const profile = await response.json();
+
+            const values = [
+                profile.firstname,
+                profile.lastname,
+                profile.username,
+                profile.email,
+                profile.contactNumber,
+                profile.git
+            ];
+
+            details.forEach(function (detail, index) {
+                if (index < values.length) {
+                    detail.textContent =
+                        values[index] || "Not provided";
+                }
+            });
+
+            profileLoaded = true;
+            console.log("Freelancer profile loaded successfully.");
+
+        } catch (error) {
+            console.error("Profile loading error:", error);
+        }
+    }
+
+    editButton.addEventListener("click", function () {
+
+        if (!profileLoaded) {
+            alert("Please wait until the profile loads.");
+            return;
+        }
+
+        if (!editing) {
+
+            details.forEach(function (detail) {
+                const input = document.createElement("input");
+
+                input.type = "text";
+                input.value =
+                    detail.textContent.trim() === "Not provided"
+                    ? ""
+                    : detail.textContent.trim();
+
+                input.style.width = "100%";
+                input.style.padding = "8px";
+                input.style.border = "1px solid #ccc";
+                input.style.borderRadius = "6px";
+
+                detail.textContent = "";
+                detail.appendChild(input);
+            });
+
+            editButton.textContent = "Save Changes";
+            editing = true;
+
+        } else {
+
+            details.forEach(function (detail) {
+                const input = detail.querySelector("input");
+
+                if (input) {
+                    detail.textContent =
+                        input.value.trim() || "Not provided";
+                }
+            });
+
+            editButton.textContent = "Edit Profile";
+            editing = false;
+
+            
+            alert("Changes are displayed locally but are not saved to Azure SQL.");
+        }
+    });
+
+    loadFreelancerProfile();
+});
+</script>
+
+    </body>
+</html>

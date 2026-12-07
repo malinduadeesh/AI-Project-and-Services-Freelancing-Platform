@@ -8,16 +8,19 @@ namespace FreelancingPlatform.Controllers
 {
     public class ProposalsController : Controller
     {
-        private readonly ApplicationDbContext _context;
+        private readonly FreelancingDbContext _context;
 
-        public ProposalsController(ApplicationDbContext context)
+        public ProposalsController(FreelancingDbContext context)
         {
             _context = context;
         }
 
         public async Task<IActionResult> Index()
         {
-            var proposals = await _context.Proposals.ToListAsync();
+            var proposals = await _context.Proposals
+                .OrderByDescending(p => p.ProposalDate)
+                .ToListAsync();
+
             return View(proposals);
         }
 
@@ -32,22 +35,25 @@ namespace FreelancingPlatform.Controllers
                 return BadRequest(ModelState);
             }
 
-            proposal.Proposal_Date = DateTime.Today;
-            proposal.Proposal_Status = "Pending";
+            proposal.ProposalDate = DateOnly.FromDateTime(DateTime.Today);
+            proposal.ProposalStatus = "Pending";
 
             if (proposalUpload != null && proposalUpload.Length > 0)
             {
                 using var memoryStream = new MemoryStream();
                 await proposalUpload.CopyToAsync(memoryStream);
-                proposal.Proposal_File = memoryStream.ToArray();
+                proposal.ProposalFile = memoryStream.ToArray();
             }
             else
             {
-                proposal.Proposal_File = null;
+                proposal.ProposalFile = null;
             }
 
             _context.Proposals.Add(proposal);
             await _context.SaveChangesAsync();
+
+            TempData["SuccessMessage"] =
+                "Your proposal was submitted successfully! You can view and track its status in My Proposals.";
 
             return RedirectToAction(nameof(Index));
         }
@@ -68,7 +74,7 @@ namespace FreelancingPlatform.Controllers
                 return NotFound();
             }
 
-            proposal.Proposal_Status = status;
+            proposal.ProposalStatus = status;
             await _context.SaveChangesAsync();
 
             return RedirectToAction(nameof(Index));

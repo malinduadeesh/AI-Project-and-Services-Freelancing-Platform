@@ -1,9 +1,16 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using FreelancingPlatform.Data;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace FreelancingPlatform.Controllers
 {
     public class PaymentsController : Controller
     {
+        private readonly FreelancingDbContext _context;
+        public PaymentsController(FreelancingDbContext context)
+        {
+            _context = context;
+        }
         public IActionResult AdminPayments()
         {
             return View();
@@ -16,9 +23,13 @@ namespace FreelancingPlatform.Controllers
         {
             return View();
         }
-        public IActionResult ManagerPayments()
+        public async Task<IActionResult> ManagerPayments()
         {
-            return View();
+            var payments = await _context.Payments
+                .AsNoTracking()
+                .ToListAsync();
+
+            return View("~/Views/Payments/ManagerPayments.cshtml", payments);
         }
     }
 }
