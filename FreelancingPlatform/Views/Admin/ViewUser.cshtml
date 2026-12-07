@@ -1,5 +1,7 @@
-﻿@{
+﻿
+@{
     Layout = null;
+    bool isActive = ViewBag.IsActive == true;
 }
 
 <!DOCTYPE html>
@@ -50,7 +52,20 @@
                     </tr>
                     <tr>
                         <th>Status</th>
-                        <td>Not available</td>
+                        <td>
+                            @if (isActive)
+                            {
+                                <span style="color: green; font-weight: bold;">
+                                    Active
+                                </span>
+                            }
+                            else
+                            {
+                                <span style="color: red; font-weight: bold;">
+                                    Deactivated
+                                </span>
+                            }
+                        </td>
                     </tr>
                 </tbody>
             </table>

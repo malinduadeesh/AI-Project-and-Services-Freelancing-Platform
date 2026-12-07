@@ -15,6 +15,12 @@ namespace FreelancingPlatform.Controllers
 
         public IActionResult Index()
         {
+            if (User.Identity?.IsAuthenticated != true ||
+                !User.IsInRole("Admin"))
+            {
+                return StatusCode(403);
+            }
+
             return View();
         }
 
@@ -34,12 +40,12 @@ namespace FreelancingPlatform.Controllers
             await connection.OpenAsync();
 
             string query = @"
-        SELECT
-        (SELECT COUNT(*) FROM dbo.[User]),
-        (SELECT COUNT(*) FROM dbo.Project),
-        (SELECT COUNT(*) FROM dbo.Proposal),
-        (SELECT COUNT(*) FROM dbo.Complaint
-         WHERE Complaint_Status = 'Open')";
+                SELECT
+                (SELECT COUNT(*) FROM dbo.[User]),
+                (SELECT COUNT(*) FROM dbo.Project),
+                (SELECT COUNT(*) FROM dbo.Proposal),
+                (SELECT COUNT(*) FROM dbo.Complaint
+                 WHERE Complaint_Status = 'Open')";
 
             using var command = new SqlCommand(query, connection);
             using var reader = await command.ExecuteReaderAsync();
@@ -53,7 +59,9 @@ namespace FreelancingPlatform.Controllers
             }
 
             await reader.CloseAsync();
+
             var users = await GetUsersAsync();
+
             return View(users);
         }
 
@@ -66,8 +74,10 @@ namespace FreelancingPlatform.Controllers
             }
 
             var users = await GetUsersAsync();
+
             return View(users);
         }
+
         public async Task<IActionResult> ViewUser(int id)
         {
             if (User.Identity?.IsAuthenticated != true ||
@@ -84,13 +94,14 @@ namespace FreelancingPlatform.Controllers
             await connection.OpenAsync();
 
             string query = @"SELECT User_ID, Firstname,
-                     Lastname, Username, Email, User_Type
-                     FROM dbo.[User]
-                     WHERE User_ID = @id";
+                Lastname, Username, Email, User_Type, IsActive
+                FROM dbo.[User]
+                WHERE User_ID = @id";
 
             using var command = new SqlCommand(query, connection);
 
-            command.Parameters.Add("@id", System.Data.SqlDbType.Int).Value = id;
+            command.Parameters.Add(
+                "@id", System.Data.SqlDbType.Int).Value = id;
 
             using var reader = await command.ExecuteReaderAsync();
 
@@ -105,9 +116,77 @@ namespace FreelancingPlatform.Controllers
             ViewBag.Username = reader.GetString(3);
             ViewBag.Email = reader.GetString(4);
             ViewBag.UserType = reader.GetString(5);
+            ViewBag.IsActive = reader.GetBoolean(6);
 
             return View();
         }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeactivateUser(int id)
+        {
+            return await UpdateUserStatusAsync(id, false);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ReactivateUser(int id)
+        {
+            return await UpdateUserStatusAsync(id, true);
+        }
+
+        private async Task<IActionResult> UpdateUserStatusAsync(
+            int id, bool isActive)
+        {
+            if (User.Identity?.IsAuthenticated != true ||
+                !User.IsInRole("Admin"))
+            {
+                return StatusCode(403);
+            }
+
+            if (id <= 0)
+            {
+                return BadRequest();
+            }
+
+            string connectionString =
+                _configuration.GetConnectionString("DefaultConnection")!;
+
+            using var connection = new SqlConnection(connectionString);
+
+            await connection.OpenAsync();
+
+            string query = @"
+                UPDATE dbo.[User]
+                SET IsActive = @isActive
+                WHERE User_ID = @id
+                AND UPPER(LTRIM(RTRIM(User_Type))) <> 'ADMIN'";
+
+            using var command = new SqlCommand(query, connection);
+
+            command.Parameters.Add(
+                "@id", System.Data.SqlDbType.Int).Value = id;
+
+            command.Parameters.Add(
+                "@isActive", System.Data.SqlDbType.Bit).Value = isActive;
+
+            int affectedRows = await command.ExecuteNonQueryAsync();
+
+            if (affectedRows == 0)
+            {
+                TempData["Error"] =
+                    "User not found or administrator account is protected.";
+            }
+            else
+            {
+                TempData["Success"] = isActive
+                    ? "User reactivated successfully."
+                    : "User deactivated successfully.";
+            }
+
+            return RedirectToAction(nameof(ManageUsers));
+        }
+
         private async Task<List<object>> GetUsersAsync()
         {
             var users = new List<object>();
@@ -115,17 +194,17 @@ namespace FreelancingPlatform.Controllers
             string connectionString =
                 _configuration.GetConnectionString("DefaultConnection")!;
 
-            using var connection =
-                new SqlConnection(connectionString);
+            using var connection = new SqlConnection(connectionString);
 
             await connection.OpenAsync();
 
             string query = @"SELECT User_ID, Firstname,
-                             Lastname, Username, Email, User_Type
-                             FROM dbo.[User]
-                             ORDER BY User_ID";
+                Lastname, Username, Email, User_Type, IsActive
+                FROM dbo.[User]
+                ORDER BY User_ID";
 
             using var command = new SqlCommand(query, connection);
+
             using var reader = await command.ExecuteReaderAsync();
 
             while (await reader.ReadAsync())
@@ -137,7 +216,8 @@ namespace FreelancingPlatform.Controllers
                     lastName = reader.GetString(2),
                     username = reader.GetString(3),
                     email = reader.GetString(4),
-                    userType = reader.GetString(5)
+                    userType = reader.GetString(5),
+                    isActive = reader.GetBoolean(6)
                 });
             }
 

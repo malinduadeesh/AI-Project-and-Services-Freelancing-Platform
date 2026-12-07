@@ -1,64 +1,158 @@
+
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Manage Users</title>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Users</title>
 
-        <link rel="stylesheet" href="~/css/style.css" asp-append-version="true">
-    </head>
+    <link rel="stylesheet" href="~/css/style.css" asp-append-version="true">
+</head>
 
-    <body>
-        <main class="main-content">
-            <div class="page-heading">
-                <div>
-                    <h1>User Management</h1>
-                    <p class="page-subtitle">
-                        Manage registered users on the platform.
-                    </p>
-                </div>
+<body>
+    <main class="main-content">
+
+        <div class="page-heading">
+            <div>
+                <h1>User Management</h1>
+                <p class="page-subtitle">
+                    Manage registered users on the platform.
+                </p>
             </div>
-        
+        </div>
 
-            <div class="card table-wrap">
+        @if (TempData["Success"] != null)
+        {
+            <p style="color: green;">
+                @TempData["Success"]
+            </p>
+        }
 
-                <table>
-                    <thead>
+        @if (TempData["Error"] != null)
+        {
+            <p style="color: red;">
+                @TempData["Error"]
+            </p>
+        }
+
+        <div class="card table-wrap">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Username</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @foreach (var user in Model)
+                    {
+                        var type = user.GetType();
+
+                        var userId = type.GetProperty("userId").GetValue(user);
+
+                        string userType = Convert.ToString(
+                            type.GetProperty("userType").GetValue(user)) ?? "";
+
+                        bool isActive = Convert.ToBoolean(
+                            type.GetProperty("isActive").GetValue(user));
+
+                        bool isAdmin = string.Equals(
+                            userType.Trim(),
+                            "Admin",
+                            StringComparison.OrdinalIgnoreCase);
+
                         <tr>
-                            <th>Username</th>
-                            <th>Name</th>
-                            <th>Email</th>
-                            <th>Role</th>
-                            <th>Status</th>
-                            <th>Actions</th>
+                            <td>
+                                @(type.GetProperty("username").GetValue(user))
+                            </td>
+
+                            <td>
+                                @(type.GetProperty("firstName").GetValue(user))
+                                @(type.GetProperty("lastName").GetValue(user))
+                            </td>
+
+                            <td>
+                                @(type.GetProperty("email").GetValue(user))
+                            </td>
+
+                            <td>@userType</td>
+
+                            <td>
+                                @if (isActive)
+                                {
+                                    <span style="color: green; font-weight: bold;">
+                                        Active
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span style="color: red; font-weight: bold;">
+                                        Deactivated
+                                    </span>
+                                }
+                            </td>
+
+                            <td>
+                                <a href="@Url.Action("ViewUser", "Admin", new { id = userId })"
+                                   class="btn btn-outline btn-sm">
+                                    View
+                                </a>
+
+                                @if (isAdmin)
+                                {
+                                    <button class="btn btn-outline btn-sm" disabled>
+                                        Protected
+                                    </button>
+                                }
+                                else if (isActive)
+                                {
+                                    <form method="post"
+                                          action="@Url.Action("DeactivateUser", "Admin")"
+                                          style="display: inline;"
+                                          onsubmit="return confirm('Are you sure you want to deactivate this user?');">
+
+                                        @Html.AntiForgeryToken()
+
+                                        <input type="hidden" name="id" value="@userId">
+
+                                        <button type="submit"
+                                                class="btn btn-danger btn-sm">
+                                            Deactivate
+                                        </button>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <form method="post"
+                                          action="@Url.Action("ReactivateUser", "Admin")"
+                                          style="display: inline;"
+                                          onsubmit="return confirm('Are you sure you want to reactivate this user?');">
+
+                                        @Html.AntiForgeryToken()
+
+                                        <input type="hidden" name="id" value="@userId">
+
+                                        <button type="submit"
+                                                class="btn btn-outline btn-sm">
+                                            Reactivate
+                                        </button>
+                                    </form>
+                                }
+                            </td>
                         </tr>
-                    </thead>
+                    }
 
-                    <tbody>
-@foreach (var user in Model)
-{
-    var type = user.GetType();
+                </tbody>
+            </table>
+        </div>
 
-    <tr>
-        <td>@(type.GetProperty("username").GetValue(user))</td>
-        <td>
-            @(type.GetProperty("firstName").GetValue(user))
-            @(type.GetProperty("lastName").GetValue(user))
-        </td>
-        <td>@(type.GetProperty("email").GetValue(user))</td>
-        <td>@(type.GetProperty("userType").GetValue(user))</td>
-        <td>Not available</td>
-        <td>
-                                <a href="@Url.Action("ViewUser", "Admin", new { id = type.GetProperty("userId").GetValue(user) })"
-                                   class="btn btn-outline btn-sm">View</a>
-            <button class="btn btn-danger btn-sm" disabled>Deactivate</button>
-        </td>
-    </tr>
-}
-                    </tbody>
-                </table>
-            </div>
-
-        </main>
-    </body>
+    </main>
+</body>
 </html>
