@@ -114,6 +114,18 @@ builder.Services.AddRateLimiter(options =>
                 QueueLimit = 0,
                 AutoReplenishment = true
             }));
+    options.AddPolicy("RegistrationPolicy", context =>
+RateLimitPartition.GetFixedWindowLimiter(
+partitionKey:
+    context.Connection.RemoteIpAddress?.ToString()
+    ?? "unknown",
+factory: _ => new FixedWindowRateLimiterOptions
+{
+    PermitLimit = 5,
+    Window = TimeSpan.FromMinutes(5),
+    QueueLimit = 0,
+    AutoReplenishment = true
+}));
 });
 
 var app = builder.Build();

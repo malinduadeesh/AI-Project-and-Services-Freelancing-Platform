@@ -1,218 +1,293 @@
 <!DOCTYPE html>
 <html lang="en">
 
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width,initial-scale=1">
-        <title>Freelancer Registration | Ai Projects And Services Freelancing Platform</title>
-        <link rel="stylesheet" href="~/css/public.css" asp-append-version="true">
-        <script src="~/js/script.js" defer></script>
-    </head>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Freelancer Registration | Ai Projects And Services Freelancing Platform</title>
+    <link rel="stylesheet" href="~/css/public.css" asp-append-version="true">
+    <script src="~/js/script.js" defer></script>
+</head>
 
-    <body>
-        <header class="topbar">
-            <a class="brand" href="HomePage.html">Ai Projects And Services Freelancing Platform</a>
-            <nav class="toplinks">
-                <a asp-controller="Projects" asp-action="Browse">Browse Projects</a>
-                <a asp-controller="Account" asp-action="Login">Log In</a>
-            </nav>
-        </header>
-        <main class="auth-main">
+<body>
+    <header class="topbar">
+        <a class="brand" asp-controller="Home" asp-action="Index">Ai Projects And Services Freelancing Platform</a>
+        <nav class="toplinks">
+            <a asp-controller="Projects" asp-action="Browse">Browse Projects</a>
+            <a asp-controller="Account" asp-action="Login">Log In</a>
+        </nav>
+    </header>
+    <main class="auth-main">
 
-            <section class="auth-card register-card">
-                <h1>Register as a Freelancer</h1>
-                <p class="muted intro">Create your freelancer profile and list the AI skills and services you offer.</p>
-                <form id="register-form">
+        <section class="auth-card register-card">
+            <h1>Register as a Freelancer</h1>
+            <p class="muted intro">Create your freelancer profile and list the AI skills and services you offer.</p>
+            <form id="register-form">
 
-                    <div class="form-grid">
-                        <div class="field">
-                            <label for="first">First Name</label>
-                            <input id="first" name="first" required>
-                        </div>
-                        <div class="field">
-                            <label for="last">Last Name</label>
-                            <input id="last" name="last" required>
-                        </div>
-                        <div class="field">
-                            <label for="user">Username</label>
-                            <input id="user" name="username" required>
-                        </div>
-                        <div class="field">
-                            <label for="email">Email</label>
-                            <input id="email" type="email"
-                                placeholder="you@example.com" required>
-                        </div>
-                        <div class="field">
-                            <label for="contact">Contact Number</label>
-                            <input id="contact" type="tel" required>
-                        </div>
-                        <div class="field">
-                            <label for="git">Git Profile URL</label>
-                            <input id="git" type="url"
-                                placeholder="https://github.com/username">
-                        </div>
-                        <div class="field">
-                            <label for="password">Password</label>
-                            <input id="password" type="password"
-                                placeholder="At least 8 characters" minlength="8" required>
-                        </div>
-                        <div class="field">
-                            <label for="confirm-password">Confirm Password</label>
-                            <input
-                                id="confirm-password" type="password" minlength="6" required>
-                        </div>
-                        <div class="field span-2">
-                            <label for="description">Description</label>
-                            <textarea id="description"
-                                placeholder="Tell clients about your experience and the AI work you do">
-                            </textarea>
-                        </div>
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="first">First Name</label>
+                        <input id="first" name="first" required>
                     </div>
+                    <div class="field">
+                        <label for="last">Last Name</label>
+                        <input id="last" name="last" required>
+                    </div>
+                    <div class="field">
+                        <label for="user">Username</label>
+                        <input id="user" name="username" required>
+                    </div>
+                    <div class="field">
+                        <label for="email">Email</label>
+                        <input id="email" type="email" placeholder="you@example.com" required>
+                    </div>
+                    <div class="field">
+                        <label for="contact">Contact Number</label>
+                        <input id="contact" type="tel" required>
+                    </div>
+                    <div class="field">
+                        <label for="git">Git Profile URL</label>
+                        <input id="git" type="url" placeholder="https://github.com/username">
+                    </div>
+                    <div class="field">
+                        <label for="password">Password</label>
+                        <input id="password" type="password" placeholder="At least 8 characters" minlength="8" required>
+                    </div>
+                    <div class="field">
+                        <label for="confirm-password">Confirm Password</label>
+                        <input id="confirm-password" type="password" minlength="6" required>
+                    </div>
+                    <div class="field span-2">
+                        <label for="description">Description</label>
+                        <textarea id="description"
+                                  placeholder="Tell clients about your experience and the AI work you do">
+                            </textarea>
+                    </div>
+                </div>
 
-                    <fieldset>
-                        <legend>AI Skills</legend>
+                <fieldset>
+                    <legend>AI Skills</legend>
 
-                        <div class="checks">
-                            <label>
-                                <input type="checkbox" name="skills" value="Machine Learning">
-                                Machine Learning
-                            </label>
-                            <label>
-                                <input type="checkbox" name="skills" value="Deep Learning"> Deep Learning
-                            </label>
-                            <label>
-                                <input type="checkbox" name="skills" value="Natural Language Processing"> 
-                                Natural Language Processing
-                            </label>
-                            <label>
-                                <input type="checkbox" name="skills" value="Computer Vision">
-                                Computer Vision
-                            </label>
-                            <label>
-                                <input type="checkbox" name="skills" value="Generative AI">
-                                Generative AI
-                            </label>
-                            <label>
-                                <input type="checkbox" name="skills" value="Data Analytics">
-                                Data Analytics
-                            </label>
-                            <label>
-                                <input type="checkbox" name="skills" value="Python">
-                                Python
-                            </label>
-                        </div>
+                    <div class="checks" id="skills-list">
+                        Loading skills...
+                    </div>
+                </fieldset>
 
-                    </fieldset>
+                <fieldset>
+                    <legend>AI Services</legend>
 
-                    <fieldset>
-                        <legend>AI Services</legend>
-                        
-                        <div class="checks">
-                            <label>
-                                <input type="checkbox" name="services" value="AI Chatbot Development">
-                                AI Chatbot Development
-                            </label>
-                            <label>
-                                <input type="checkbox" name="services" value="Predictive Analytics">
-                                Predictive Analytics
-                            </label>
-                            <label>
-                                <input type="checkbox"  name="services" value="Image Recognition">
-                                Image Recognition</label>
-                            <label>
-                                <input type="checkbox" name="services" value="AI Consulting">
-                                AI Consulting
-                            </label>
-                            <label>
-                                <input type="checkbox" name="services" value="Data Visualization">
-                                Data Visualization
-                            </label>
-                        </div>
+                    <div class="checks" id="services-list">
+                        Loading services...
+                    </div>
+                </fieldset>
 
-                    </fieldset>
-                    
-                    <button type="submit" class="primary full">Create Freelancer Account</button>
-                    <p class="muted after">
-                        Already have an account? 
-                        <a href="Login.html">Login</a>
-                        · Wrong account type? 
-                        <a href="HomePage.html">Go back</a>
-                    </p>
-                    <p id="form-note" class="notice" aria-live="polite"></p>
-                </form>
-            </section>
+                <button type="submit" class="primary full">Create Freelancer Account</button>
+                <p class="muted after">
+                    Already have an account?
+                    <a asp-controller="Account" asp-action="Login">Login</a>
+                    · Wrong account type?
+                    <a asp-controller="Home" asp-action="Index">Go back</a>
+                </p>
+                <p id="form-note" class="notice" aria-live="polite"></p>
+            </form>
+        </section>
 
-        </main>
+    </main>
 
-        
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-    const form = document.getElementById("register-form");
-    const note = document.getElementById("form-note");
 
-    if (!form) return;
 
-    form.addEventListener("submit", async function (event) {
-        event.preventDefault();
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
 
-        const password = document.getElementById("password").value;
-        const confirmPassword =
-            document.getElementById("confirm-password").value;
+            const form = document.getElementById("register-form");
+            const note = document.getElementById("form-note");
 
-        if (password !== confirmPassword) {
-            note.textContent = "Passwords do not match!";
-            return;
-        }
+            if (!form) return;
 
-        if (password.length < 8) {
-            note.textContent = "Password must contain at least 8 characters.";
-            return;
-        }
+            const submitButton =
+                form.querySelector('button[type="submit"]');
 
-        const registrationData = {
-          firstname: document.getElementById("first").value.trim(),
-          lastname: document.getElementById("last").value.trim(),
-          username: document.getElementById("user").value.trim(),
-          email: document.getElementById("email").value.trim(),
-          contactNumber: document.getElementById("contact").value.trim(),
-          password: password,
-          git: document.getElementById("git").value.trim(),
-          description: document.getElementById("description").value.trim()
-        };
-        const submitButton = form.querySelector('button[type="submit"]');
-        submitButton.disabled = true;
-        note.textContent = "Creating your account...";
+            let catalogueLoaded = false;
 
-        try {
-            const response = await fetch(
-                "http://localhost:5277/api/auth/register",
-                {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify(registrationData)
+            submitButton.disabled = true;
+
+            function renderCatalogue(containerId, items, fieldName) {
+
+                const container =
+                    document.getElementById(containerId);
+
+                container.textContent = "";
+
+                items.forEach(function (item) {
+
+                    const label = document.createElement("label");
+
+                    const checkbox =
+                        document.createElement("input");
+
+                    checkbox.type = "checkbox";
+                    checkbox.name = fieldName;
+                    checkbox.value = item;
+
+                    label.appendChild(checkbox);
+
+                    label.appendChild(
+                        document.createTextNode(" " + item)
+                    );
+
+                    container.appendChild(label);
+                });
+
+                if (items.length === 0) {
+                    container.textContent =
+                        "No entries currently available.";
                 }
-            );
-
-            if (response.ok) {
-                note.textContent = "Freelancer registered successfully!";
-                form.reset();
-            } else {
-                note.textContent =
-                    "Registration failed. Please check your details.";
             }
-        } catch (error) {
-            console.error("Registration request failed:", error);
-            note.textContent =
-                "Cannot connect to the server. Please try again.";
-        } finally {
-            submitButton.disabled = false;
-        }
-    });
-});
-</script>
 
-    </body>
+            async function loadCatalogue() {
+
+                try {
+
+                    const response = await fetch(
+                        "/api/auth/catalogue"
+                    );
+
+                    if (!response.ok) {
+                        throw new Error("Unable to load catalogue.");
+                    }
+
+                    const data = await response.json();
+
+                    renderCatalogue(
+                        "skills-list", data.skills, "skills"
+                    );
+
+                    renderCatalogue(
+                        "services-list", data.services, "services"
+                    );
+
+                    catalogueLoaded = true;
+                    submitButton.disabled = false;
+
+                } catch (error) {
+
+                    document.getElementById("skills-list")
+                        .textContent = "Unable to load skills.";
+
+                    document.getElementById("services-list")
+                        .textContent = "Unable to load services.";
+
+                    note.textContent =
+                        "Unable to load catalogue. Please refresh the page.";
+                }
+            }
+
+            form.addEventListener("submit", async function (event) {
+
+                event.preventDefault();
+
+                if (!catalogueLoaded) return;
+
+                const password =
+                    document.getElementById("password").value;
+
+                const confirmPassword =
+                    document.getElementById("confirm-password").value;
+
+                if (password !== confirmPassword) {
+                    note.textContent = "Passwords do not match!";
+                    return;
+                }
+
+                if (password.length < 8) {
+                    note.textContent =
+                        "Password must contain at least 8 characters.";
+                    return;
+                }
+
+                const selectedSkills = Array.from(
+                    form.querySelectorAll(
+                        'input[name="skills"]:checked'
+                    )
+                ).map(item => item.value);
+
+                const selectedServices = Array.from(
+                    form.querySelectorAll(
+                        'input[name="services"]:checked'
+                    )
+                ).map(item => item.value);
+
+                const registrationData = {
+                    firstname: document.getElementById("first").value.trim(),
+                    lastname: document.getElementById("last").value.trim(),
+                    username: document.getElementById("user").value.trim(),
+                    email: document.getElementById("email").value.trim(),
+                    contactNumber: document.getElementById("contact").value.trim(),
+                    password: password,
+                    git: document.getElementById("git").value.trim(),
+                    description: document.getElementById("description").value.trim(),
+                    skills: selectedSkills,
+                    services: selectedServices
+                };
+
+                submitButton.disabled = true;
+
+                note.textContent = "Creating your account...";
+
+                try {
+
+                    const response = await fetch(
+                        "/api/auth/register",
+                        {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/json"
+                            },
+                            body: JSON.stringify(registrationData)
+                        }
+                    );
+
+                    if (response.ok) {
+
+                        note.textContent =
+                            "Freelancer registered successfully!";
+
+                        form.reset();
+
+                    } else if (response.status === 409) {
+
+                        note.textContent =
+                            "Username or email already exists.";
+
+                    } else if (response.status === 400) {
+
+                        note.textContent =
+                            "Please check your registration details and selected catalogue entries.";
+
+                    } else {
+
+                        note.textContent =
+                            "Registration failed. Please try again.";
+                    }
+
+                } catch (error) {
+
+                    console.error("Registration request failed:", error);
+
+                    note.textContent =
+                        "Cannot connect to the server. Please try again.";
+
+                } finally {
+
+                    submitButton.disabled = false;
+                }
+            });
+
+            loadCatalogue();
+        });
+    </script>
+
+
+</body>
 
 </html>
