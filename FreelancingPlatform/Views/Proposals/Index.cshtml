@@ -5,9 +5,9 @@
     ViewData["Title"] = "My Proposals";
     var proposals = Model.ToList();
     var totalProposals = proposals.Count;
-    var pendingCount = proposals.Count(p => p.Proposal_Status == "Pending");
-    var acceptedCount = proposals.Count(p => p.Proposal_Status == "Accepted");
-    var rejectedCount = proposals.Count(p => p.Proposal_Status == "Rejected");
+    var pendingCount = proposals.Count(p => p.ProposalStatus == "Pending");
+    var acceptedCount = proposals.Count(p => p.ProposalStatus == "Accepted");
+    var rejectedCount = proposals.Count(p => p.ProposalStatus == "Rejected");
 }
 
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -221,47 +221,23 @@
                         @foreach (var proposal in proposals)
                         {
                             <tr>
-                                <td class="proposal-id">#@proposal.Proposal_ID</td>
-                                <td>@proposal.Project_ID</td>
-                                <td>@proposal.Freelancer_ID</td>
-                                <td>@proposal.Proposal_Date.ToString("dd MMM yyyy")</td>
-                                <td>@proposal.Proposal_Description</td>
+                                <td class="proposal-id">#@proposal.ProposalId</td>
+                                <td>@proposal.ProjectId</td>
+                                <td>@proposal.FreelancerId</td>
+                                <td>@proposal.ProposalDate.ToString("dd MMM yyyy")</td>
+                                <td>@proposal.ProposalDescription</td>
                                 <td>
-                                    @if (proposal.Proposal_Status == "Accepted")
+                                    @if (proposal.ProposalStatus == "Accepted")
                                     {
                                         <span class="status-badge status-accepted">Accepted</span>
                                     }
-                                    else if (proposal.Proposal_Status == "Rejected")
+                                    else if (proposal.ProposalStatus == "Rejected")
                                     {
                                         <span class="status-badge status-rejected">Rejected</span>
                                     }
                                     else
                                     {
                                         <span class="status-badge status-pending">Pending</span>
-                                    }
-                                </td>
-                                <td>
-                                    @if (proposal.Proposal_Status == "Pending")
-                                    {
-                                        <div class="action-buttons">
-                                            <form asp-controller="Proposals" asp-action="UpdateStatus" method="post">
-                                                @Html.AntiForgeryToken()
-                                                <input type="hidden" name="id" value="@proposal.Proposal_ID" />
-                                                <input type="hidden" name="status" value="Accepted" />
-                                                <button type="submit" class="accept-button">Accept</button>
-                                            </form>
-
-                                            <form asp-controller="Proposals" asp-action="UpdateStatus" method="post">
-                                                @Html.AntiForgeryToken()
-                                                <input type="hidden" name="id" value="@proposal.Proposal_ID" />
-                                                <input type="hidden" name="status" value="Rejected" />
-                                                <button type="submit" class="reject-button">Reject</button>
-                                            </form>
-                                        </div>
-                                    }
-                                    else
-                                    {
-                                        <span>-</span>
                                     }
                                 </td>
                             </tr>
