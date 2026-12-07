@@ -2,6 +2,7 @@
 using FreelancingPlatform.Models;
 using FreelancingPlatform.Services;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Identity.Client.NativeInterop;
 using System.Text;
@@ -10,6 +11,7 @@ using System.Text;
 
 namespace FreelancingPlatform.Controllers
 {
+    [Authorize(Roles = "Manager")]
     public class ManagerController : Controller
     {
         private readonly FreelancingDbContext _context;

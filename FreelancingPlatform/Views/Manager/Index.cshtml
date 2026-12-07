@@ -14,11 +14,9 @@
             </div>
             <div class="header">
                 <span>Platform Manager · Manager</span>
-                <a asp-controller="Home"
-                   asp-action="Index"
-                   onclick="return confirm('Are you sure you want to sign out?');">
-                    Sign Out
-                </a>
+                <form asp-controller="Account" asp-action="Logout" method="post">
+                    <button class="logout-button" type="submit">Sign Out</button>
+                </form>
             </div>
         </header>
 

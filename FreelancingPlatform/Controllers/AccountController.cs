@@ -88,7 +88,7 @@ namespace FreelancingPlatform.Controllers
             {
                 "Client" => RedirectToAction("ClientPayments", "Payments"),
                 "Freelancer" => RedirectToAction("FreelancerPayments", "Payments"),
-                "Manager" => RedirectToAction("ManagerPayments", "Payments"),
+                "Manager" => RedirectToAction("Index", "Manager"),
                 _ => RedirectToAction("AdminPayments", "Payments")
             };
         }
