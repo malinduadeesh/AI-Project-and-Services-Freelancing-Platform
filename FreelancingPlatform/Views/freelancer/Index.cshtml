@@ -18,7 +18,22 @@
             </div>
 
             <div class="header-right">
-                <a asp-controller="Home" asp-action="Index">Sign Out</a>
+                <form asp-controller="Account"
+      asp-action="Logout"
+      asp-antiforgery="true"
+      method="post"
+      style="margin: 0;">
+
+    <button type="submit"
+            style="background: none;
+                   border: none;
+                   cursor: pointer;
+                   font: inherit;
+                   color: inherit;">
+        Sign Out
+    </button>
+
+</form>
             </div>
         </header>
             
