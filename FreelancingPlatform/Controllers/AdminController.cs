@@ -134,56 +134,45 @@ namespace FreelancingPlatform.Controllers
             return View();
         }
 
-        public async Task<IActionResult> MarketplaceMonitoring(int? freelancerId)
+        public async Task<IActionResult> PaymentMonitoring()
         {
             if (User.Identity?.IsAuthenticated != true || !User.IsInRole("Admin"))
                 return StatusCode(StatusCodes.Status403Forbidden);
-            if (freelancerId.HasValue && freelancerId.Value <= 0) return BadRequest();
 
             var payments = await _context.Payments.AsNoTracking()
-                .OrderByDescending(p => p.PaymentDate).ThenByDescending(p => p.PaymentId)
-                .Select(p => new AdminMarketplaceViewModel.PaymentRow(
-                    p.PaymentId, p.Project.ProjectTitle,
-                    p.Project.Client.ClientNavigation.Firstname + " " + p.Project.Client.ClientNavigation.Lastname,
-                    p.Freelancer.FreelancerNavigation.Firstname + " " + p.Freelancer.FreelancerNavigation.Lastname,
-                    p.Amount, p.PaymentDate, p.PaymentStatus ?? "Unknown"))
+                .OrderByDescending(payment => payment.PaymentDate)
+                .ThenByDescending(payment => payment.PaymentId)
+                .Select(payment => new AdminPaymentMonitoringViewModel.PaymentRow(
+                    payment.PaymentId,
+                    payment.Project.ProjectTitle,
+                    payment.Project.Client.ClientNavigation.Firstname + " " + payment.Project.Client.ClientNavigation.Lastname,
+                    payment.Freelancer.FreelancerNavigation.Firstname + " " + payment.Freelancer.FreelancerNavigation.Lastname,
+                    payment.Amount,
+                    payment.PaymentDate,
+                    payment.PaymentStatus ?? "Unknown"))
                 .ToListAsync();
 
-            var freelancers = await _context.Freelancers.AsNoTracking()
-                .OrderBy(f => f.FreelancerNavigation.Lastname).ThenBy(f => f.FreelancerNavigation.Firstname)
-                .Select(f => new AdminMarketplaceViewModel.FreelancerRow(
-                    f.FreelancerId, f.FreelancerNavigation.Firstname + " " + f.FreelancerNavigation.Lastname,
-                    f.FreelancerNavigation.Username, f.FreelancerNavigation.Email ?? "",
-                    f.FreelancerNavigation.IsActive, f.Earnings ?? 0, f.ProjectAssignments.Count))
-                .ToListAsync();
-
-            var assignmentQuery = _context.ProjectAssignments.AsNoTracking();
-            if (freelancerId.HasValue)
-                assignmentQuery = assignmentQuery.Where(a => a.FreelancerId == freelancerId.Value);
-            var assignments = await assignmentQuery.OrderByDescending(a => a.AssignedDate)
-                .Select(a => new AdminMarketplaceViewModel.AssignmentRow(
-                    a.FreelancerId,
-                    a.Freelancer.FreelancerNavigation.Firstname + " " + a.Freelancer.FreelancerNavigation.Lastname,
-                    a.Project.ProjectTitle,
-                    a.Project.Client.ClientNavigation.Firstname + " " + a.Project.Client.ClientNavigation.Lastname,
-                    a.AssignedDate, a.Price, a.AssignmentStatus ?? "Unknown"))
-                .ToListAsync();
-
-            var reviews = await _context.Reviews.AsNoTracking().OrderByDescending(r => r.ReviewId)
-                .Select(r => new AdminMarketplaceViewModel.ReviewRow(
-                    r.ReviewId, r.Sender.Firstname + " " + r.Sender.Lastname, r.Sender.UserType,
-                    r.Receiver.Firstname + " " + r.Receiver.Lastname, r.Receiver.UserType,
-                    r.ReviewRating, r.Review1 ?? ""))
-                .ToListAsync();
-
-            ViewBag.SelectedFreelancerId = freelancerId;
-            return View(new AdminMarketplaceViewModel
-            {
-                Payments = payments, Freelancers = freelancers,
-                Assignments = assignments, Reviews = reviews
-            });
+            return View(new AdminPaymentMonitoringViewModel { Payments = payments });
         }
 
+        public async Task<IActionResult> ProjectAssignments()
+        {
+            if (User.Identity?.IsAuthenticated != true || !User.IsInRole("Admin"))
+                return StatusCode(StatusCodes.Status403Forbidden);
+
+            var assignments = await _context.ProjectAssignments.AsNoTracking()
+                .OrderByDescending(assignment => assignment.AssignedDate)
+                .Select(assignment => new AdminProjectAssignmentsViewModel.AssignmentRow(
+                    assignment.Freelancer.FreelancerNavigation.Firstname + " " + assignment.Freelancer.FreelancerNavigation.Lastname,
+                    assignment.Project.ProjectTitle,
+                    assignment.Project.Client.ClientNavigation.Firstname + " " + assignment.Project.Client.ClientNavigation.Lastname,
+                    assignment.AssignedDate,
+                    assignment.Price,
+                    assignment.AssignmentStatus ?? "Unknown"))
+                .ToListAsync();
+
+            return View(new AdminProjectAssignmentsViewModel { Assignments = assignments });
+        }
         // Create new Admin or Manager accounts
         [HttpPost]
         [ValidateAntiForgeryToken]

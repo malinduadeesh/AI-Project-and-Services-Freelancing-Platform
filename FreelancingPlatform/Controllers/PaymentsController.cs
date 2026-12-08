@@ -11,7 +11,7 @@ namespace FreelancingPlatform.Controllers
         {
             _context = context;
         }
-        public IActionResult AdminPayments() => RedirectToAction("MarketplaceMonitoring", "Admin");
+        public IActionResult AdminPayments() => RedirectToAction("PaymentMonitoring", "Admin");
         public IActionResult ClientPayments()
         {
             return View();

@@ -1,0 +1,37 @@
+@model FreelancingPlatform.ViewModels.AdminPaymentMonitoringViewModel
+@{ Layout = null; }
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Payment Monitoring</title>
+    <link rel="stylesheet" href="~/css/style.css" asp-append-version="true">
+</head>
+<body>
+<main class="main-content">
+    <div class="page-heading">
+        <div><p class="eyebrow">Administrator workspace</p><h1>Payment Monitoring</h1><p class="page-subtitle">Recorded payment transactions.</p></div>
+    </div>
+    <div class="card table-wrap">
+        <table>
+            <caption>Platform payment records</caption>
+            <thead><tr><th>Payment ID</th><th>Project</th><th>Client</th><th>Freelancer</th><th>Amount (LKR)</th><th>Date</th><th>Status</th></tr></thead>
+            <tbody>
+            @if (Model.Payments.Count == 0)
+            {
+                <tr><td colspan="7" class="empty">No payment records found.</td></tr>
+            }
+            else
+            {
+                @foreach (var payment in Model.Payments)
+                {
+                    <tr><td>@payment.Id</td><td>@payment.Project</td><td>@payment.Client</td><td>@payment.Freelancer</td><td class="amount">@payment.Amount.ToString("N2")</td><td>@payment.Date.ToString("dd MMM yyyy")</td><td><span class="badge badge-info">@payment.Status</span></td></tr>
+                }
+            }
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>
