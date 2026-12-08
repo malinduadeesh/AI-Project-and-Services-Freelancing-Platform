@@ -1,4 +1,3 @@
-
 @model IEnumerable<FreelancingPlatform.Models.ProjectAssignment>
 
 @{
@@ -7,37 +6,50 @@
 
 <div class="container mt-4">
     <h2>My Assignments</h2>
-    <p>View and track your assigned projects.</p>
+    <p>Review client requests, propose a price, and track accepted work.</p>
+
+    @if (TempData["AssignmentMessage"] is string message)
+    {
+        <div class="alert alert-info" role="status">@message</div>
+    }
 
     @if (Model == null || !Model.Any())
     {
-        <div class="alert alert-info">
-            You don't have any assignments yet.
-        </div>
+        <div class="alert alert-info">You don't have any assignments yet.</div>
     }
     else
     {
         <table class="table table-bordered table-striped">
             <thead>
-                <tr>
-                    <th>Project ID</th>
-                    <th>Project Title</th>
-                    <th>Assigned Date</th>
-                    <th>Price</th>
-                    <th>Status</th>
-                </tr>
+                <tr><th>Project</th><th>Requested</th><th>Your price (LKR)</th><th>Status / action</th></tr>
             </thead>
             <tbody>
                 @foreach (var assignment in Model)
                 {
                     <tr>
-                        <td>@assignment.ProjectId</td>
                         <td>@assignment.Project.ProjectTitle</td>
-                        <td>@assignment.AssignedDate</td>
+                        <td>@assignment.AssignedDate.ToString("dd MMM yyyy")</td>
+                        <td>@(assignment.Price?.ToString("N2") ?? "Waiting for your price")</td>
                         <td>
-                            @(assignment.Price?.ToString("N2") ?? "Not specified")
+                            @if (assignment.Price is null &&
+                                 (assignment.AssignmentStatus == "Requested" || assignment.AssignmentStatus == "Pending"))
+                            {
+                                <form asp-controller="ProjectAssignments" asp-action="ProposePrice" method="post">
+                                    <input type="hidden" name="projectId" value="@assignment.ProjectId">
+                                    <label for="price-@assignment.ProjectId">Proposed price (LKR)</label>
+                                    <input id="price-@assignment.ProjectId" type="number" name="proposedPrice" min="0.01" max="99999999.99" step="0.01" required>
+                                    <button type="submit" class="btn-primary">Send price</button>
+                                </form>
+                            }
+                            else if (assignment.AssignmentStatus == "Awaiting Client Approval")
+                            {
+                                <span>Waiting for client approval</span>
+                            }
+                            else
+                            {
+                                <span>@assignment.AssignmentStatus</span>
+                            }
                         </td>
-                        <td>@assignment.AssignmentStatus</td>
                     </tr>
                 }
             </tbody>
