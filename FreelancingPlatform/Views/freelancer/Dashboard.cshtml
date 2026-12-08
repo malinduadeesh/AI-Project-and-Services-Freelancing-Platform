@@ -271,6 +271,27 @@
             container.appendChild(assignedDate);
             container.appendChild(price);
             container.appendChild(status);
+            const viewButton = document.createElement("button");
+
+            viewButton.type = "button";
+            viewButton.className = "outline";
+            viewButton.textContent = "View Assignment";
+            viewButton.style.marginTop = "15px";
+
+            viewButton.addEventListener("click", function () {
+
+                const assignmentNav = window.parent.document.querySelector(
+                    "button[onclick*='/Freelancer/MyAssignments']"
+                );
+
+                if (assignmentNav) {
+                    assignmentNav.click();
+                } else {
+                    window.location.href = "/Freelancer/MyAssignments";
+                }
+            });
+
+            container.appendChild(viewButton);
 
         } catch (error) {
 
