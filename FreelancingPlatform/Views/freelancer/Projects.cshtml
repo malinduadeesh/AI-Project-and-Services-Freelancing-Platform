@@ -1,3 +1,4 @@
+
 @{
     Layout = null;
 }
@@ -177,7 +178,8 @@
                     <p>Discover work that matches your skills</p>
                 </div>
 
-                <input class="search-input" id="project-search" type="search" placeholder="Search projects or skills"
+                <input class="search-input" id="project-search" type="search"
+                       placeholder="Search projects or skills"
                        aria-label="Search projects or skills">
             </div>
 
@@ -193,7 +195,8 @@
 
         <div class="proposal-dialog">
 
-            <button type="button" class="dialog-close" id="closeProposal" aria-label="Close dialog">&times;</button>
+            <button type="button" class="dialog-close" id="closeProposal"
+                    aria-label="Close dialog">&times;</button>
 
             <h2>Submit Your Proposal</h2>
 
@@ -201,32 +204,41 @@
                 Complete the details below to submit your proposal for a project.
             </p>
 
-            <form asp-controller="Proposals" asp-action="Create" method="post" enctype="multipart/form-data">
+            <form asp-controller="Proposals" asp-action="Create"
+                  method="post" enctype="multipart/form-data">
 
                 @Html.AntiForgeryToken()
 
-                <input type="hidden" id="selectedProjectId" name="Project_ID" value="">
+                <input type="hidden" id="selectedProjectId" name="projectId" value="">
+
                 <div class="selected-project">
                     <strong>Selected Project:</strong>
                     <span id="selectedProjectTitle"></span>
                 </div>
 
                 <label for="proposalDescription">Proposal Description</label>
-                <textarea id="proposalDescription" name="Proposal_Description"
+
+                <textarea id="proposalDescription" name="proposalDescription"
                           placeholder="Explain your experience, skills and how you would complete this project..."
                           required></textarea>
 
                 <label for="proposalUpload">Upload Proposal File (Optional)</label>
-                <input type="file" id="proposalUpload" name="proposalUpload">
+
+                <input type="file" id="proposalUpload" name="proposalUpload"
+                       accept=".pdf,.doc,.docx">
+
+                <p class="file-note">PDF, DOC or DOCX. Maximum size: 5 MB.</p>
 
                 <div class="dialog-actions">
+
                     <button type="button" class="cancel-proposal" id="cancelProposal">
                         Cancel
                     </button>
 
-                    <button type="submit" class="submit-proposal" id="submitProposalButton" disabled>
+                    <button type="submit" class="submit-proposal" id="submitProposalButton">
                         Submit Proposal
                     </button>
+
                 </div>
 
             </form>
@@ -234,25 +246,17 @@
         </div>
     </div>
 
-
     <script>
         document.addEventListener("DOMContentLoaded", function () {
 
-            const searchInput =
-                document.getElementById("project-search");
-
-            const container =
-                document.getElementById("project-grid");
+            const searchInput = document.getElementById("project-search");
+            const container = document.getElementById("project-grid");
 
             let allProjects = [];
-            const overlay =
-                document.getElementById("proposalOverlay");
 
-            const selectedProjectId =
-                document.getElementById("selectedProjectId");
-
-            const selectedProjectTitle =
-                document.getElementById("selectedProjectTitle");
+            const overlay = document.getElementById("proposalOverlay");
+            const selectedProjectId = document.getElementById("selectedProjectId");
+            const selectedProjectTitle = document.getElementById("selectedProjectTitle");
 
             function openProposalDialog(project) {
 
@@ -293,10 +297,16 @@
                 }
             });
 
-            overlay.querySelector("form")
-                .addEventListener("submit", function (event) {
-                    event.preventDefault();
-                });
+            // Allow the form to submit normally to ProposalsController.Create.
+
+            const proposalForm = overlay.querySelector("form");
+            const submitButton = document.getElementById("submitProposalButton");
+
+            proposalForm.addEventListener("submit", function () {
+
+                submitButton.disabled = true;
+                submitButton.textContent = "Submitting...";
+            });
 
             function renderProjects(projects) {
 
@@ -356,10 +366,10 @@
                     });
 
                     if (skills.length === 0 && services.length === 0) {
+
                         const message = document.createElement("span");
                         message.className = "muted";
-                        message.textContent =
-                            "No skills or services specified.";
+                        message.textContent = "No skills or services specified.";
 
                         tags.appendChild(message);
                     }
@@ -381,6 +391,7 @@
                         button.type = "button";
                         button.className = "primary";
                         button.textContent = "Submit Proposal";
+
                         button.addEventListener("click", function () {
                             openProposalDialog(project);
                         });
@@ -403,9 +414,7 @@
 
                 try {
 
-                    const response = await fetch(
-                        "/api/freelancer/projects"
-                    );
+                    const response = await fetch("/api/freelancer/projects");
 
                     if (!response.ok) {
                         throw new Error("Unable to load projects.");
@@ -419,15 +428,13 @@
 
                     console.error("Project loading failed:", error);
 
-                    container.textContent =
-                        "Unable to load available projects.";
+                    container.textContent = "Unable to load available projects.";
                 }
             }
 
             function filterProjects() {
 
-                const searchText =
-                    searchInput.value.toLowerCase().trim();
+                const searchText = searchInput.value.toLowerCase().trim();
 
                 const filteredProjects = allProjects.filter(project => {
 
@@ -451,7 +458,5 @@
         });
     </script>
 
-
 </body>
-
 </html>
