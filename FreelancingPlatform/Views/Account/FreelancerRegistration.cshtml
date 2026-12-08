@@ -55,7 +55,7 @@
                     </div>
                     <div class="field">
                         <label for="confirm-password">Confirm Password</label>
-                        <input id="confirm-password" type="password" minlength="6" required>
+                        <input id="confirm-password" type="password" minlength="8" required>
                     </div>
                     <div class="field span-2">
                         <label for="description">Description</label>
@@ -224,7 +224,7 @@
                     email: document.getElementById("email").value.trim(),
                     contactNumber: document.getElementById("contact").value.trim(),
                     password: password,
-                    git: document.getElementById("git").value.trim(),
+                    git: document.getElementById("git").value.trim() || null,
                     description: document.getElementById("description").value.trim(),
                     skills: selectedSkills,
                     services: selectedServices
