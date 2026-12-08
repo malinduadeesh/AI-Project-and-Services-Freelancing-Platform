@@ -21,9 +21,18 @@
         font-family: Inter, Arial, sans-serif;
     }
 
-    .proposal-page * { box-sizing: border-box; }
-    .proposal-container { max-width: 1200px; margin: auto; }
-    .proposal-heading { margin-bottom: 26px; }
+    .proposal-page * {
+        box-sizing: border-box;
+    }
+
+    .proposal-container {
+        max-width: 1200px;
+        margin: auto;
+    }
+
+    .proposal-heading {
+        margin-bottom: 26px;
+    }
 
     .proposal-heading h1 {
         font-size: 30px;
@@ -36,16 +45,6 @@
         font-size: 16px;
         color: #6b7488;
         margin: 0;
-    }
-
-    .success-message {
-        background: #dcf5e7;
-        color: #15803d;
-        border: 1px solid #b7e4c7;
-        border-radius: 10px;
-        padding: 15px 18px;
-        margin-bottom: 22px;
-        font-weight: 600;
     }
 
     .stats-grid {
@@ -63,7 +62,10 @@
         box-shadow: 0 6px 24px rgba(30, 41, 90, 0.05);
     }
 
-    .stat-card span { color: #6b7488; font-size: 14px; }
+    .stat-card span {
+        color: #6b7488;
+        font-size: 14px;
+    }
 
     .stat-card h2 {
         font-size: 32px;
@@ -93,12 +95,14 @@
         margin: 0 0 22px;
     }
 
-    .proposal-table-wrapper { overflow-x: auto; }
+    .proposal-table-wrapper {
+        overflow-x: auto;
+    }
 
     .proposal-table {
         width: 100%;
         border-collapse: collapse;
-        min-width: 1000px;
+        min-width: 900px;
     }
 
     .proposal-table th {
@@ -121,8 +125,14 @@
         vertical-align: middle;
     }
 
-    .proposal-table tbody tr:hover td { background: #fafbff; }
-    .proposal-id { font-weight: 700; color: #4f46e5; }
+    .proposal-table tbody tr:hover td {
+        background: #fafbff;
+    }
+
+    .proposal-id {
+        font-weight: 700;
+        color: #4f46e5;
+    }
 
     .status-badge {
         display: inline-block;
@@ -132,23 +142,20 @@
         font-weight: 700;
     }
 
-    .status-pending { background: #fff1d6; color: #9a5b00; }
-    .status-accepted { background: #dcf5e7; color: #15803d; }
-    .status-rejected { background: #fde2e2; color: #b42318; }
-
-    .action-buttons { display: flex; gap: 8px; }
-
-    .action-buttons button {
-        border: none;
-        border-radius: 7px;
-        padding: 8px 12px;
-        font-size: 12px;
-        font-weight: 600;
-        cursor: pointer;
+    .status-pending {
+        background: #fff1d6;
+        color: #9a5b00;
     }
 
-    .accept-button { background: #dcf5e7; color: #15803d; }
-    .reject-button { background: #fde2e2; color: #b42318; }
+    .status-accepted {
+        background: #dcf5e7;
+        color: #15803d;
+    }
+
+    .status-rejected {
+        background: #fde2e2;
+        color: #b42318;
+    }
 
     .empty-message {
         text-align: center;
@@ -157,9 +164,17 @@
     }
 
     @@media (max-width: 750px) {
-        .proposal-page { padding: 24px 16px; }
-        .stats-grid { grid-template-columns: repeat(2, 1fr); }
-        .proposal-card { padding: 18px; }
+        .proposal-page {
+            padding: 24px 16px;
+        }
+
+        .stats-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .proposal-card {
+            padding: 18px;
+        }
     }
 </style>
 
@@ -171,26 +186,22 @@
             <p>View your submitted proposals and track their current status.</p>
         </div>
 
-        @if (TempData["SuccessMessage"] != null)
-        {
-            <div class="success-message">
-                ✓ @TempData["SuccessMessage"]
-            </div>
-        }
-
         <div class="stats-grid">
             <div class="stat-card">
                 <span>Total Proposals</span>
                 <h2>@totalProposals</h2>
             </div>
+
             <div class="stat-card">
                 <span>Pending</span>
                 <h2>@pendingCount</h2>
             </div>
+
             <div class="stat-card">
                 <span>Accepted</span>
                 <h2>@acceptedCount</h2>
             </div>
+
             <div class="stat-card">
                 <span>Rejected</span>
                 <h2>@rejectedCount</h2>
@@ -199,6 +210,7 @@
 
         <div class="proposal-card">
             <h2 class="section-heading">My Submitted Proposals</h2>
+
             <p class="section-description">
                 Check your proposal details and see whether each proposal is pending, accepted or rejected.
             </p>
@@ -213,7 +225,6 @@
                             <th>Proposal Date</th>
                             <th>Description</th>
                             <th>Status</th>
-                            <th>Actions</th>
                         </tr>
                     </thead>
 
@@ -246,7 +257,7 @@
                         @if (!proposals.Any())
                         {
                             <tr>
-                                <td colspan="7" class="empty-message">
+                                <td colspan="6" class="empty-message">
                                     You haven't submitted any proposals yet.
                                 </td>
                             </tr>

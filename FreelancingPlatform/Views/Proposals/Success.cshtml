@@ -1,0 +1,83 @@
+
+@{
+    Layout = null;
+    ViewData["Title"] = "Proposal Submitted Successfully";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Proposal Submitted Successfully</title>
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #f4f6fb;
+            font-family: Arial, sans-serif;
+        }
+
+        .success-card {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            text-align: center;
+            max-width: 430px;
+            width: 90%;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+
+        .success-icon {
+            font-size: 55px;
+            color: #16a34a;
+        }
+
+        h2 {
+            color: #172033;
+            margin-bottom: 12px;
+        }
+
+        p {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 13px 22px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        a:hover {
+            background: #1d4ed8;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="success-card">
+        <div class="success-icon">✓</div>
+
+        <h2>Proposal Submitted Successfully!</h2>
+
+        <p>
+            Your proposal has been submitted successfully.
+            You can track its status in your Freelancer Workspace.
+        </p>
+
+        <a asp-controller="Proposals" asp-action="Index">
+            View My Proposals
+        </a>
+    </div>
+</body>
+</html>
