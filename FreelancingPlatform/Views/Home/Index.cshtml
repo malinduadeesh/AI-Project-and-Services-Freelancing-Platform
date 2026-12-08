@@ -77,8 +77,15 @@
             <div class="logo">AI Projects and Services Freelancing Platform</div>
 
             <nav class="header-right">
-                <a asp-controller="Account" asp-action="Login">Log In</a>
-                <a asp-controller="Account" asp-action="Register">Get Started</a>
+                @if (User.Identity?.IsAuthenticated == true && User.IsInRole("Client"))
+                {
+                    <a asp-controller="ProjectAssignments" asp-action="ClientRequests">My Assignment Requests</a>
+                }
+                else
+                {
+                    <a asp-controller="Account" asp-action="Login">Log In</a>
+                    <a asp-controller="Account" asp-action="Register">Get Started</a>
+                }
             </nav>
         </header>
 

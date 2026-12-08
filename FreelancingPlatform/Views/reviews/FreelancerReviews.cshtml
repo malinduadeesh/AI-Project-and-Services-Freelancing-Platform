@@ -1,68 +1,54 @@
+@model FreelancingPlatform.ViewModels.FreelancerReviewsViewModel
+@{ Layout = null; }
 <!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="theme-color" content="#f4f6fb">
-        <title>Ratings &amp; Reviews ·</title>
-        <link rel="stylesheet" href="~/css/style.css" asp-append-version="true">
-    </head>
-
-    <body class="role-freelancer">
-        <main class="main-content">
-            <div class="page-heading">
-                <div>
-                    <p class="eyebrow">Freelancer workspace</p>
-                    <h1>Ratings &amp; Reviews</h1>
-                    <p class="page-subtitle">Feedback from completed project collaborations</p>
-                </div>
-            </div>
-
-            <section class="grid grid-2" aria-label="Reviews received by freelancer">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ratings &amp; Reviews</title>
+    <link rel="stylesheet" href="~/css/style.css" asp-append-version="true">
+</head>
+<body class="role-freelancer">
+<main class="main-content">
+    <div class="page-heading">
+        <div>
+            <p class="eyebrow">Freelancer workspace</p>
+            <h1>Ratings &amp; Reviews</h1>
+            <p class="page-subtitle">Feedback recorded for your freelancer account.</p>
+        </div>
+    </div>
+    <section class="card" aria-label="Freelancer rating summary">
+        <h2>Average rating</h2>
+        @if (Model.AverageRating.HasValue)
+        {
+            <p class="rating">@Model.AverageRating.Value.ToString("0.0") <span aria-hidden="true">★</span></p>
+            <p class="card-sub">From @Model.Reviews.Count review(s)</p>
+        }
+        else
+        {
+            <p class="card-sub">No ratings have been recorded yet.</p>
+        }
+    </section>
+    <section class="stack" style="margin-top:24px" aria-label="Reviews received by freelancer">
+        <h2>Reviews</h2>
+        @if (Model.Reviews.Count == 0)
+        {
+            <article class="card"><p class="card-sub">You do not have any reviews yet.</p></article>
+        }
+        else
+        {
+            @foreach (var review in Model.Reviews)
+            {
                 <article class="card">
                     <div class="card-top">
-                        <div>
-                            <h2>Nova Retail</h2>
-                            <p class="card-sub">Sales Forecasting Dashboard</p>
-                        </div>
-                        <span class="rating">
-                            5.0 
-                            <span aria-hidden="true">★</span>
-                        </span>
+                        <div><h3>@review.Reviewer</h3><p class="card-sub">Client review</p></div>
+                        <span class="rating">@review.Rating.ToString("0.0") <span aria-hidden="true">★</span></span>
                     </div>
-
-                    <div class="stars" role="img" aria-label="5 out of 5 stars">
-                        <span class="filled" aria-hidden="true">★</span>
-                        <span class="filled" aria-hidden="true">★</span>
-                        <span class="filled" aria-hidden="true">★</span>
-                        <span class="filled" aria-hidden="true">★</span>
-                        <span class="filled" aria-hidden="true">★</span>
-                    </div>
-                    <p class="card-text">Great communication and a clean deliverable.</p>
+                    <p class="card-text">@(string.IsNullOrWhiteSpace(review.Comment) ? "No written comment." : review.Comment)</p>
                 </article>
-
-                <article class="card">
-                    <div class="card-top">
-                        <div>
-                            <h2>Pixel Labs</h2>
-                            <p class="card-sub">Product Image Classification</p>
-                        </div>
-                        <span class="rating">
-                            4.0 
-                            <span aria-hidden="true">★</span>
-                        </span>
-                    </div>
-                    
-                    <div class="stars" role="img" aria-label="4 out of 5 stars">
-                        <span class="filled" aria-hidden="true">★</span>
-                        <span class="filled" aria-hidden="true">★</span>
-                        <span class="filled" aria-hidden="true">★</span>
-                        <span class="filled" aria-hidden="true">★</span>
-                        <span aria-hidden="true">★</span>
-                    </div>
-                    <p class="card-text">Good progress and attention to detail.</p>
-                </article>
-            </section>
-        </main>
-    </body>
+            }
+        }
+    </section>
+</main>
+</body>
 </html>
