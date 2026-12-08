@@ -1,6 +1,6 @@
 namespace FreelancingPlatform.ViewModels;
 
-public sealed class FreelancerReviewsViewModel
+public sealed class ReceivedReviewsViewModel
 {
     public decimal? AverageRating { get; init; }
     public IReadOnlyList<ReviewRow> Reviews { get; init; } = [];

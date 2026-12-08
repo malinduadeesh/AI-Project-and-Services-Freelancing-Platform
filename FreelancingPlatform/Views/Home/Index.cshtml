@@ -79,7 +79,7 @@
             <nav class="header-right">
                 @if (User.Identity?.IsAuthenticated == true && User.IsInRole("Client"))
                 {
-                    <a asp-controller="ProjectAssignments" asp-action="ClientRequests">My Assignment Requests</a>
+                    <a asp-controller="ProjectAssignments" asp-action="ClientRequests">My Assignment Requests</a><a asp-controller="Reviews" asp-action="ClientReviews">Reviews</a>
                 }
                 else
                 {
