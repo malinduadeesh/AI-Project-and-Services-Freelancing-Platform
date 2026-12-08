@@ -205,19 +205,24 @@
 
                 @Html.AntiForgeryToken()
 
-                <input type="hidden" id="selectedProjectId" name="Project_ID" value="">
+                <input type="hidden" id="selectedProjectId" name="projectId" value="">
                 <div class="selected-project">
                     <strong>Selected Project:</strong>
                     <span id="selectedProjectTitle"></span>
                 </div>
 
                 <label for="proposalDescription">Proposal Description</label>
-                <textarea id="proposalDescription" name="Proposal_Description"
+                <textarea id="proposalDescription" name="proposalDescription"
                           placeholder="Explain your experience, skills and how you would complete this project..."
                           required></textarea>
 
                 <label for="proposalUpload">Upload Proposal File (Optional)</label>
-                <input type="file" id="proposalUpload" name="proposalUpload">
+
+                <input type="file" id="proposalUpload" name="proposalUpload" accept=".pdf,.doc,.docx">
+
+                <p class="file-note">
+                    Accepted formats: PDF, DOC and DOCX. Maximum size: 5 MB.
+                </p>
 
                 <div class="dialog-actions">
                     <button type="button" class="cancel-proposal" id="cancelProposal">
@@ -227,6 +232,10 @@
                     <button type="submit" class="submit-proposal" id="submitProposalButton" disabled>
                         Submit Proposal
                     </button>
+
+                    <p class="file-note">
+                        Proposal submission is temporarily unavailable.
+                    </p>
                 </div>
 
             </form>
@@ -293,10 +302,6 @@
                 }
             });
 
-            overlay.querySelector("form")
-                .addEventListener("submit", function (event) {
-                    event.preventDefault();
-                });
 
             function renderProjects(projects) {
 

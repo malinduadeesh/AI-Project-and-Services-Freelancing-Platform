@@ -4,6 +4,9 @@ using FreelancingPlatform.ViewModels;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Data.SqlClient;
+using FreelancingPlatform.Services;
+using System.ComponentModel.DataAnnotations;
+using System.Data;
 
 namespace FreelancingPlatform.Controllers
 {
@@ -11,11 +14,16 @@ namespace FreelancingPlatform.Controllers
     {
         private readonly IConfiguration _configuration;
         private readonly FreelancingDbContext _context;
+        private readonly PasswordService _passwordService;
 
-        public AdminController(IConfiguration configuration, FreelancingDbContext context)
+        public AdminController(
+            IConfiguration configuration,
+            FreelancingDbContext context,
+            PasswordService passwordService)
         {
             _configuration = configuration;
             _context = context;
+            _passwordService = passwordService;
         }
 
         public IActionResult Index()
@@ -106,7 +114,7 @@ namespace FreelancingPlatform.Controllers
             using var command = new SqlCommand(query, connection);
 
             command.Parameters.Add(
-                "@id", System.Data.SqlDbType.Int).Value = id;
+                "@id", SqlDbType.Int).Value = id;
 
             using var reader = await command.ExecuteReaderAsync();
 
@@ -176,6 +184,168 @@ namespace FreelancingPlatform.Controllers
             });
         }
 
+        // Create new Admin or Manager accounts
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> CreateUser(
+            string firstName,
+            string lastName,
+            string username,
+            string email,
+            string? contactNum,
+            string password,
+            string userType)
+        {
+            if (User.Identity?.IsAuthenticated != true ||
+                !User.IsInRole("Admin"))
+            {
+                return StatusCode(403);
+            }
+
+            firstName = firstName?.Trim() ?? "";
+            lastName = lastName?.Trim() ?? "";
+            username = username?.Trim() ?? "";
+            email = email?.Trim() ?? "";
+            contactNum = contactNum?.Trim();
+
+            if (userType != "Admin" &&
+                userType != "Manager")
+            {
+                TempData["Error"] = "Invalid user role.";
+
+                return RedirectToAction(nameof(ManageUsers));
+            }
+
+            if (string.IsNullOrWhiteSpace(firstName) ||
+                string.IsNullOrWhiteSpace(lastName) ||
+                string.IsNullOrWhiteSpace(username) ||
+                string.IsNullOrWhiteSpace(email) ||
+                string.IsNullOrWhiteSpace(password))
+            {
+                TempData["Error"] =
+                    "Please complete all required fields.";
+
+                return RedirectToAction(nameof(ManageUsers));
+            }
+
+            if (firstName.Length > 50 ||
+                lastName.Length > 50 ||
+                username.Length > 50 ||
+                email.Length > 100 ||
+                (contactNum?.Length ?? 0) > 20)
+            {
+                TempData["Error"] =
+                    "One or more fields are too long.";
+
+                return RedirectToAction(nameof(ManageUsers));
+            }
+
+            if (!new EmailAddressAttribute().IsValid(email))
+            {
+                TempData["Error"] =
+                    "Please enter a valid email address.";
+
+                return RedirectToAction(nameof(ManageUsers));
+            }
+
+            if (password.Length < 12 ||
+                password.Length > 128)
+            {
+                TempData["Error"] =
+                    "Password must contain between 12 and 128 characters.";
+
+                return RedirectToAction(nameof(ManageUsers));
+            }
+
+            string connectionString =
+                _configuration.GetConnectionString("DefaultConnection")!;
+
+            try
+            {
+                using var connection =
+                    new SqlConnection(connectionString);
+
+                await connection.OpenAsync();
+
+                string query = @"
+                    INSERT INTO dbo.[User]
+                    (
+                        Firstname,
+                        Lastname,
+                        Username,
+                        Email,
+                        Contact_Num,
+                        Password,
+                        User_Type,
+                        IsActive
+                    )
+                    VALUES
+                    (
+                        @firstName,
+                        @lastName,
+                        @username,
+                        @email,
+                        @contactNum,
+                        @password,
+                        @userType,
+                        1
+                    )";
+
+                using var command =
+                    new SqlCommand(query, connection);
+
+                command.Parameters.Add(
+                    "@firstName",
+                    SqlDbType.NVarChar, 50).Value = firstName;
+
+                command.Parameters.Add(
+                    "@lastName",
+                    SqlDbType.NVarChar, 50).Value = lastName;
+
+                command.Parameters.Add(
+                    "@username",
+                    SqlDbType.NVarChar, 50).Value = username;
+
+                command.Parameters.Add(
+                    "@email",
+                    SqlDbType.NVarChar, 100).Value = email;
+
+                command.Parameters.Add(
+                    "@contactNum",
+                    SqlDbType.NVarChar, 20).Value =
+                    string.IsNullOrWhiteSpace(contactNum)
+                        ? (object)DBNull.Value
+                        : contactNum;
+
+                command.Parameters.Add(
+                    "@password",
+                    SqlDbType.NVarChar, 255).Value =
+                    _passwordService.HashPassword(password);
+
+                command.Parameters.Add(
+                    "@userType",
+                    SqlDbType.NVarChar, 20).Value = userType;
+
+                await command.ExecuteNonQueryAsync();
+
+                TempData["Success"] =
+                    $"{userType} account created successfully.";
+            }
+            catch (SqlException ex) when (
+                ex.Number == 2601 || ex.Number == 2627)
+            {
+                TempData["Error"] =
+                    "Username or email already exists.";
+            }
+            catch (SqlException)
+            {
+                TempData["Error"] =
+                    "Unable to create the account. Please try again.";
+            }
+
+            return RedirectToAction(nameof(ManageUsers));
+        }
+
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeactivateUser(int id)
@@ -220,10 +390,10 @@ namespace FreelancingPlatform.Controllers
             using var command = new SqlCommand(query, connection);
 
             command.Parameters.Add(
-                "@id", System.Data.SqlDbType.Int).Value = id;
+                "@id", SqlDbType.Int).Value = id;
 
             command.Parameters.Add(
-                "@isActive", System.Data.SqlDbType.Bit).Value = isActive;
+                "@isActive", SqlDbType.Bit).Value = isActive;
 
             int affectedRows = await command.ExecuteNonQueryAsync();
 
