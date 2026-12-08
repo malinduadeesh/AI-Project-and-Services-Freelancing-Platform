@@ -1,12 +1,13 @@
+
 @model IEnumerable<FreelancingPlatform.Models.Proposal>
 
 @{
-    ViewData["Title"] = "Manage Proposals";
+    ViewData["Title"] = "My Proposals";
     var proposals = Model.ToList();
     var totalProposals = proposals.Count;
-    var pendingCount = proposals.Count(p => p.Proposal_Status == "Pending");
-    var acceptedCount = proposals.Count(p => p.Proposal_Status == "Accepted");
-    var rejectedCount = proposals.Count(p => p.Proposal_Status == "Rejected");
+    var pendingCount = proposals.Count(p => p.ProposalStatus == "Pending");
+    var acceptedCount = proposals.Count(p => p.ProposalStatus == "Accepted");
+    var rejectedCount = proposals.Count(p => p.ProposalStatus == "Rejected");
 }
 
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -36,7 +37,6 @@
     .proposal-heading h1 {
         font-size: 30px;
         font-weight: 700;
-        letter-spacing: -0.5px;
         color: #1a2238;
         margin: 0 0 6px;
     }
@@ -79,7 +79,6 @@
         border: 1px solid #e6e9f0;
         border-radius: 16px;
         padding: 26px;
-        margin-bottom: 26px;
         box-shadow: 0 6px 24px rgba(30, 41, 90, 0.05);
     }
 
@@ -96,75 +95,6 @@
         margin: 0 0 22px;
     }
 
-    .proposal-form-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 18px;
-    }
-
-    .proposal-field {
-        margin-bottom: 18px;
-    }
-
-    .proposal-field label {
-        display: block;
-        font-weight: 700;
-        font-size: 13.5px;
-        margin-bottom: 7px;
-        color: #1a2238;
-    }
-
-    .proposal-field input,
-    .proposal-field textarea {
-        width: 100%;
-        border: 1px solid #d9deea;
-        border-radius: 10px;
-        padding: 0 14px;
-        height: 42px;
-        font: 14.5px Inter, Arial, sans-serif;
-        color: #1a2238;
-        background: #fff;
-        outline: none;
-    }
-
-    .proposal-field input[type="file"] {
-        padding: 9px 14px;
-        height: auto;
-        background: #f8f9fc;
-    }
-
-    .proposal-field textarea {
-        height: 120px;
-        padding: 12px 14px;
-        resize: vertical;
-    }
-
-    .proposal-field input:focus,
-    .proposal-field textarea:focus {
-        outline: 2px solid #4f46e5;
-        border-color: transparent;
-    }
-
-    .proposal-field ::placeholder {
-        color: #8a93a6;
-    }
-
-    .submit-proposal-btn {
-        height: 44px;
-        padding: 0 22px;
-        background: #4f46e5;
-        color: #fff;
-        border: none;
-        border-radius: 10px;
-        font: 700 14.5px Inter, Arial, sans-serif;
-        cursor: pointer;
-        box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
-    }
-
-    .submit-proposal-btn:hover {
-        background: #4338ca;
-    }
-
     .proposal-table-wrapper {
         overflow-x: auto;
     }
@@ -172,7 +102,7 @@
     .proposal-table {
         width: 100%;
         border-collapse: collapse;
-        min-width: 850px;
+        min-width: 900px;
     }
 
     .proposal-table th {
@@ -182,8 +112,7 @@
         font-weight: 600;
         text-transform: uppercase;
         letter-spacing: 0.7px;
-        padding: 0 14px;
-        height: 46px;
+        padding: 14px;
         text-align: left;
         border-bottom: 1px solid #e6e9f0;
     }
@@ -194,10 +123,6 @@
         font-size: 14.5px;
         color: #1a2238;
         vertical-align: middle;
-    }
-
-    .proposal-table tr:last-child td {
-        border-bottom: none;
     }
 
     .proposal-table tbody tr:hover td {
@@ -232,43 +157,6 @@
         color: #b42318;
     }
 
-    .action-buttons {
-        display: flex;
-        gap: 8px;
-    }
-
-    .action-buttons form {
-        margin: 0;
-    }
-
-    .accept-btn,
-    .reject-btn {
-        border: 1px solid;
-        border-radius: 8px;
-        padding: 7px 13px;
-        font: 600 13px Inter, Arial, sans-serif;
-        cursor: pointer;
-        background: #fff;
-    }
-
-    .accept-btn {
-        color: #15803d;
-        border-color: #b7e4c7;
-    }
-
-    .accept-btn:hover {
-        background: #dcf5e7;
-    }
-
-    .reject-btn {
-        color: #b42318;
-        border-color: #f3c0c0;
-    }
-
-    .reject-btn:hover {
-        background: #fde2e2;
-    }
-
     .empty-message {
         text-align: center;
         padding: 40px;
@@ -284,11 +172,6 @@
             grid-template-columns: repeat(2, 1fr);
         }
 
-        .proposal-form-grid {
-            grid-template-columns: 1fr;
-            gap: 0;
-        }
-
         .proposal-card {
             padding: 18px;
         }
@@ -299,8 +182,8 @@
     <div class="proposal-container">
 
         <div class="proposal-heading">
-            <h1>Proposal Management</h1>
-            <p>Manage your proposals, review submissions and track project opportunities.</p>
+            <h1>My Proposals</h1>
+            <p>View your submitted proposals and track their current status.</p>
         </div>
 
         <div class="stats-grid">
@@ -326,48 +209,10 @@
         </div>
 
         <div class="proposal-card">
-            <h2 class="section-heading">Submit a Proposal</h2>
+            <h2 class="section-heading">My Submitted Proposals</h2>
+
             <p class="section-description">
-                Complete the details below to submit your proposal for a project.
-            </p>
-
-            <form asp-action="Create" method="post" enctype="multipart/form-data">
-                @Html.AntiForgeryToken()
-
-                <div class="proposal-form-grid">
-                    <div class="proposal-field">
-                        <label>Project ID</label>
-                        <input type="number" name="Project_ID" placeholder="Enter project ID" required />
-                    </div>
-
-                    <div class="proposal-field">
-                        <label>Freelancer ID</label>
-                        <input type="number" name="Freelancer_ID" placeholder="Enter freelancer ID" required />
-                    </div>
-                </div>
-
-                <div class="proposal-field">
-                    <label>Proposal Description</label>
-                    <textarea name="Proposal_Description"
-                              placeholder="Describe your skills, experience and proposed solution..."
-                              required></textarea>
-                </div>
-
-                <div class="proposal-field">
-                    <label>Upload Proposal File (Optional)</label>
-                    <input type="file" name="proposalUpload" />
-                </div>
-
-                <button type="submit" class="submit-proposal-btn">
-                    + Submit Proposal
-                </button>
-            </form>
-        </div>
-
-        <div class="proposal-card">
-            <h2 class="section-heading">Proposals Received</h2>
-            <p class="section-description">
-                Review submitted proposals and manage their current status.
+                Check your proposal details and see whether each proposal is pending, accepted or rejected.
             </p>
 
             <div class="proposal-table-wrapper">
@@ -380,7 +225,6 @@
                             <th>Proposal Date</th>
                             <th>Description</th>
                             <th>Status</th>
-                            <th>Action</th>
                         </tr>
                     </thead>
 
@@ -388,18 +232,17 @@
                         @foreach (var proposal in proposals)
                         {
                             <tr>
-                                <td class="proposal-id">#@proposal.Proposal_ID</td>
-                                <td>@proposal.Project_ID</td>
-                                <td>@proposal.Freelancer_ID</td>
-                                <td>@proposal.Proposal_Date.ToString("dd MMM yyyy")</td>
-                                <td>@proposal.Proposal_Description</td>
-
+                                <td class="proposal-id">#@proposal.ProposalId</td>
+                                <td>@proposal.ProjectId</td>
+                                <td>@proposal.FreelancerId</td>
+                                <td>@proposal.ProposalDate.ToString("dd MMM yyyy")</td>
+                                <td>@proposal.ProposalDescription</td>
                                 <td>
-                                    @if (proposal.Proposal_Status == "Accepted")
+                                    @if (proposal.ProposalStatus == "Accepted")
                                     {
                                         <span class="status-badge status-accepted">Accepted</span>
                                     }
-                                    else if (proposal.Proposal_Status == "Rejected")
+                                    else if (proposal.ProposalStatus == "Rejected")
                                     {
                                         <span class="status-badge status-rejected">Rejected</span>
                                     }
@@ -408,39 +251,14 @@
                                         <span class="status-badge status-pending">Pending</span>
                                     }
                                 </td>
-
-                                <td>
-                                    @if (proposal.Proposal_Status == "Pending")
-                                    {
-                                        <div class="action-buttons">
-                                            <form asp-action="UpdateStatus" method="post">
-                                                @Html.AntiForgeryToken()
-                                                <input type="hidden" name="id" value="@proposal.Proposal_ID" />
-                                                <input type="hidden" name="status" value="Accepted" />
-                                                <button type="submit" class="accept-btn">Accept</button>
-                                            </form>
-
-                                            <form asp-action="UpdateStatus" method="post">
-                                                @Html.AntiForgeryToken()
-                                                <input type="hidden" name="id" value="@proposal.Proposal_ID" />
-                                                <input type="hidden" name="status" value="Rejected" />
-                                                <button type="submit" class="reject-btn">Reject</button>
-                                            </form>
-                                        </div>
-                                    }
-                                    else
-                                    {
-                                        <span style="color:#94a3b8;">No action</span>
-                                    }
-                                </td>
                             </tr>
                         }
 
                         @if (!proposals.Any())
                         {
                             <tr>
-                                <td colspan="7" class="empty-message">
-                                    No proposals available yet.
+                                <td colspan="6" class="empty-message">
+                                    You haven't submitted any proposals yet.
                                 </td>
                             </tr>
                         }

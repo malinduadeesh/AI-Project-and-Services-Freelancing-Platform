@@ -1,0 +1,24 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run FreelancingPlatform - HTTPS",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build-freelancing-platform",
+      "program": "${workspaceFolder}/FreelancingPlatform/bin/Debug/net10.0/FreelancingPlatform.dll",
+      "cwd": "${workspaceFolder}/FreelancingPlatform",
+      "stopAtEntry": false,
+      "console": "internalConsole",
+      "launchSettingsProfile": "https",
+      "serverReadyAction": {
+        "action": "openExternally",
+        "pattern": "\\bNow listening on:\\s+(https://\\S+)",
+        "uriFormat": "%s/Account/Login"
+      },
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      }
+    }
+  ]
+}

@@ -362,6 +362,10 @@ public partial class FreelancingDbContext : DbContext
                 .HasMaxLength(20)
                 .HasColumnName("User_Type");
             entity.Property(e => e.Username).HasMaxLength(50);
+            entity.Property(e => e.IsActive)
+    .HasColumnName("IsActive")
+    .HasDefaultValue(true)
+    .IsRequired();
         });
 
         modelBuilder.Entity<ProjectRequiredSkill>(entity =>
@@ -428,6 +432,7 @@ public partial class FreelancingDbContext : DbContext
             entity.Property(e => e.Name).HasMaxLength(101);
             entity.Property(e => e.Role).HasMaxLength(20);
             entity.Property(e => e.Username).HasMaxLength(50);
+
         });
 
         OnModelCreatingPartial(modelBuilder);

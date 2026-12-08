@@ -1,0 +1,95 @@
+﻿@model IEnumerable<FreelancingPlatform.Models.VwProjectAssignment>
+
+<!DOCTYPE HTML>
+<html>
+	<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manager Dashboard</title>
+    <link rel="stylesheet" href="~/css/style.css" asp-append-version="true">
+    <script src="~/js/script.js" defer></script>
+    </head>
+
+	<body>
+        <div class="main-content">
+
+            <div class="page-heading">
+                <h2>Project Assignments</h2>
+                <p class="page-subtitle">
+                    View all projects assigned to freelancers.
+                </p>
+            </div>
+
+            <div class="card">
+
+                <div class="card-top">
+                    <div>
+                        <h3>All Assignments</h3>
+                        <p class="page-subtitle">
+                            Total assignments: @Model.Count()
+                        </p>
+                    </div>
+                </div>
+
+                @if (!Model.Any())
+                {
+                    <div class="empty">
+                        <i class="fa fa-folder-open"></i>
+                        <p>No project assignments found.</p>
+                    </div>
+                }
+                else
+                {
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Project</th>
+                                    <th>Client</th>
+                                    <th>Freelancer</th>
+                                    <th>Price</th>
+                                    <th>Assigned Date</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                @{
+                                    int count = 1;
+                                }
+
+                                @foreach (var assignment in Model)
+                                {
+                                    <tr>
+                                        <td>@count</td>
+
+                                        <td>
+                                            <strong>@assignment.ProjectTitle</strong>
+                                        </td>
+
+                                        <td>@assignment.ClientName</td>
+
+                                        <td>@assignment.FreelancerName</td>
+
+                                        <td class="amount">
+                                            @(assignment.Price?.ToString("N2") ?? "N/A")
+                                        </td>
+
+                                        <td>
+                                            @assignment.AssignedDate.ToString("dd MMM yyyy")
+                                        </td>
+                                    </tr>
+
+                                    count++;
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+
+            </div>
+
+        </div>
+
+	</body>
+</html>

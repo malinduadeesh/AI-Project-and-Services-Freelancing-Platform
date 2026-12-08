@@ -15,6 +15,8 @@ CREATE TABLE [User] (
     Contact_Num NVARCHAR(20),
     [Password] NVARCHAR(255) NOT NULL,
     User_Type NVARCHAR(20) NOT NULL,
+    IsActive BIT NOT NULL
+        CONSTRAINT DF_User_IsActive DEFAULT (1),
     CONSTRAINT CK_User_Type
         CHECK (User_Type IN ('Freelancer', 'Client', 'Admin', 'Manager'))
 );
