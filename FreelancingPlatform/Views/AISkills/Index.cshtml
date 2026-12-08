@@ -1,23 +1,32 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>AI Skills Management</title>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Skills Management</title>
 
-        <link rel="stylesheet" href="~/css/style.css" asp-append-version="true">
-    </head>
+    <link rel="stylesheet" href="~/css/style.css" asp-append-version="true">
+</head>
 
-    <body>
-        <main class="main-content">
-            <div class="page-heading">
-                <h1>AI Skills Management</h1>
-                <p class="page-subtitle">
-                    Manage AI skills available on the platform.
-                </p>
-                <button class="btn">+ Add AI Skill</button>
-            </div>
-        
+<body>
+
+    <main class="main-content">
+
+        @Html.AntiForgeryToken()
+
+        <div class="page-heading">
+
+            <h1>AI Skills Management</h1>
+
+            <p class="page-subtitle">
+                Manage AI skills available on the platform.
+            </p>
+
+            <button class="btn" id="addSkillButton" disabled>
+                + Add AI Skill
+            </button>
+
+        </div>
 
         <div class="card table-wrap">
 
@@ -26,66 +35,269 @@
                     <tr>
                         <th>Skill ID</th>
                         <th>Skill Name</th>
-                        <th>Description</th>
                         <th>Actions</th>
                     </tr>
                 </thead>
 
-                <tbody>
+                <tbody id="skills-table">
                     <tr>
-                        <td>1</td>
-                        <td>Machine Learning</td>
-                        <td>Develop predictive AI models.</td>
-                        <td>
-                            <button class="btn btn-outline btn-sm">Edit</button>
-                            <button class="btn btn-danger btn-sm">Delete</button>
-                        </td>
+                        <td colspan="3">Loading AI skills...</td>
                     </tr>
-
-                    <tr>
-                        <td>2</td>
-                        <td>Deep Learning</td>
-                        <td>Develop neural network models.</td>
-                        <td>
-                            <button class="btn btn-outline btn-sm">Edit</button>
-                            <button class="btn btn-danger btn-sm">Delete</button>
-                        </td>
-                    </tr>
-
-                    <tr>
-                        <td>3</td>
-                        <td>Natural Language Processing</td>
-                        <td>Process and analyse human language.</td>
-                        <td>
-                            <button class="btn btn-outline btn-sm">Edit</button>
-                            <button class="btn btn-danger btn-sm">Delete</button>
-                        </td>
-                    </tr>
-
-                    <tr>
-                        <td>4</td>
-                        <td>Computer Vision</td>
-                        <td>Analyse images and visual data.</td>
-                        <td>
-                            <button class="btn btn-outline btn-sm">Edit</button>
-                            <button class="btn btn-danger btn-sm">Delete</button>
-                        </td>
-                    </tr>
-
-                    <tr>
-                        <td>5</td>
-                        <td>Generative AI</td>
-                        <td>Generate content using AI models.</td>
-                        <td>
-                            <button class="btn btn-outline btn-sm">Edit</button>
-                            <button class="btn btn-danger btn-sm">Delete</button>
-                        </td>
-                    </tr>
-
                 </tbody>
             </table>
 
         </div>
 
-    </body>
+    </main>
+
+    <script>
+        (() => {
+
+        const API_URL = "/api/ai-skills";
+
+        const isAdmin = @(User.Identity?.IsAuthenticated == true && User.IsInRole("Admin") ? "true" : "false");
+
+        function getToken() {
+
+            const token = document.querySelector(
+                'input[name="__RequestVerificationToken"]'
+            );
+
+            return token instanceof HTMLInputElement
+                ? token.value
+                : "";
+        }
+
+        async function loadSkills() {
+
+            const table = document.getElementById("skills-table");
+
+            if (!table) return;
+
+            try {
+
+                const response = await fetch(API_URL);
+
+                if (!response.ok) {
+                    throw new Error("Unable to load AI skills.");
+                }
+
+                const skills = await response.json();
+
+                table.innerHTML = "";
+
+                if (skills.length === 0) {
+
+                    table.innerHTML =
+                        '<tr><td colspan="3">No AI skills found.</td></tr>';
+
+                    return;
+                }
+
+                skills.forEach((skill = { skillId: 0, skill: "" }) => {
+
+                    const row = document.createElement("tr");
+
+                    const idCell = document.createElement("td");
+                    idCell.textContent = String(skill.skillId);
+
+                    const nameCell = document.createElement("td");
+                    nameCell.textContent = skill.skill;
+
+                    const actionsCell = document.createElement("td");
+
+                    const editButton = document.createElement("button");
+
+                    editButton.className = "btn btn-outline btn-sm";
+                    editButton.textContent = "Edit";
+                    editButton.disabled = !isAdmin;
+
+                    editButton.onclick = () =>
+                        editSkill(skill.skillId, skill.skill);
+
+                    const deleteButton = document.createElement("button");
+
+                    deleteButton.className = "btn btn-danger btn-sm";
+                    deleteButton.textContent = "Delete";
+                    deleteButton.disabled = !isAdmin;
+
+                    deleteButton.onclick = () =>
+                        deleteSkill(skill.skillId);
+
+                    actionsCell.append(editButton, " ", deleteButton);
+
+                    row.appendChild(idCell);
+                    row.appendChild(nameCell);
+                    row.appendChild(actionsCell);
+
+                    table.appendChild(row);
+
+                });
+
+            } catch (error) {
+
+                table.innerHTML =
+                    '<tr><td colspan="3">Unable to load AI skills.</td></tr>';
+
+                console.error(error);
+            }
+        }
+
+        async function saveSkill(url = "", method = "", skill = "") {
+
+            if (!isAdmin) {
+                alert("Administrator access is required.");
+                return;
+            }
+
+            try {
+
+                const response = await fetch(url, {
+
+                    method: method,
+
+                    headers: {
+                        "Content-Type": "application/json",
+                        "RequestVerificationToken": getToken()
+                    },
+
+                    body: JSON.stringify({
+                        skill: skill
+                    })
+
+                });
+
+                if (response.status === 403 || response.status === 401) {
+
+                    alert("Administrator access is required.");
+                    return;
+                }
+
+                const result = await response.json().catch(() => null);
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        result?.message || "Unable to save AI skill."
+                    );
+                }
+
+                alert(result?.message || "AI skill saved successfully.");
+
+                await loadSkills();
+
+            } catch (error) {
+
+                alert(error instanceof Error
+                    ? error.message
+                    : "Operation failed.");
+            }
+        }
+
+        async function addSkill() {
+
+            const name = prompt("Enter AI skill name:");
+
+            if (name === null || !name.trim()) return;
+
+            if (name.trim().length > 100) {
+
+                alert("Skill name cannot exceed 100 characters.");
+                return;
+            }
+
+            await saveSkill(
+                API_URL,
+                "POST",
+                name.trim()
+            );
+        }
+
+        async function editSkill(id = 0, currentName = "") {
+
+            const name = prompt(
+                "Edit AI skill name:",
+                currentName
+            );
+
+            if (name === null || !name.trim()) return;
+
+            if (name.trim().length > 100) {
+
+                alert("Skill name cannot exceed 100 characters.");
+                return;
+            }
+
+            await saveSkill(
+                `${API_URL}/${id}`,
+                "PUT",
+                name.trim()
+            );
+        }
+
+        async function deleteSkill(id = 0) {
+
+            if (!isAdmin) {
+
+                alert("Administrator access is required.");
+                return;
+            }
+
+            if (!confirm("Are you sure you want to delete this AI skill?")) {
+
+                return;
+            }
+
+            try {
+
+                const response = await fetch(`${API_URL}/${id}`, {
+
+                    method: "DELETE",
+
+                    headers: {
+                        "RequestVerificationToken": getToken()
+                    }
+
+                });
+
+                if (response.status === 403 || response.status === 401) {
+
+                    alert("Administrator access is required.");
+                    return;
+                }
+
+                const result = await response.json().catch(() => null);
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        result?.message || "Unable to delete AI skill."
+                    );
+                }
+
+                alert(result?.message || "AI skill deleted successfully.");
+
+                await loadSkills();
+
+            } catch (error) {
+
+                alert(error instanceof Error
+                    ? error.message
+                    : "Delete failed.");
+            }
+        }
+
+        const addButton = document.getElementById("addSkillButton");
+
+        if (addButton instanceof HTMLButtonElement) {
+
+            addButton.disabled = !isAdmin;
+            addButton.onclick = addSkill;
+        }
+
+        loadSkills();
+        })();
+    </script>
+
+</body>
 </html>

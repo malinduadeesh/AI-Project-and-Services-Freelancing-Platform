@@ -1,46 +1,142 @@
+@model IEnumerable<object>
+
 <!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="theme-color" content="#f4f6fb">
-        <title>Complaint Management</title>
-        <link rel="stylesheet" href="~/css/style.css" asp-append-version="true">
-    </head>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Complaint Management</title>
+    <link rel="stylesheet" href="~/css/style.css" asp-append-version="true">
+</head>
 
-    <body>
-        <main class="main-content">
+<body>
+    <main class="main-content">
 
-            <div class="page-heading">
-                <div>
-                    <h1>Complaint Management</h1>
-                    <p class="page-subtitle">Review and resolve marketplace issues</p>
-                </div>
+        <div class="page-heading">
+            <div>
+                <h1>Complaint Management</h1>
+                <p class="page-subtitle">
+                    Review and resolve marketplace issues
+                </p>
             </div>
+        </div>
 
-            <section class="card table-wrap" aria-label="Administrator Complaint cases">
+        @if (TempData["Success"] != null)
+        {
+            <div style="background:#dcfce7; color:#166534; padding:15px; border-radius:8px; margin-bottom:20px;">
+                @TempData["Success"]
+            </div>
+        }
 
-                <table>
-                    <thead>
+        @if (TempData["Error"] != null)
+        {
+            <div style="background:#fee2e2; color:#991b1b; padding:15px; border-radius:8px; margin-bottom:20px;">
+                @TempData["Error"]
+            </div>
+        }
+
+        <section class="card table-wrap">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>User ID</th>
+                        <th>Complaint</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var item in Model)
+                        {
+                            var type = item.GetType();
+
+                            var id = type.GetProperty("ComplaintId")?.GetValue(item);
+                            var userId = type.GetProperty("UserId")?.GetValue(item);
+                            var complaint = type.GetProperty("Complaint")?.GetValue(item);
+                            var date = type.GetProperty("ComplaintDate")?.GetValue(item);
+                            var status = type.GetProperty("Status")?.GetValue(item)?.ToString();
+
+                            <tr>
+                                <td>#@id</td>
+                                <td>@userId</td>
+                                <td>@complaint</td>
+                                <td>@date</td>
+
+                                <td>
+                                    @if (status == "Resolved")
+                                    {
+                                        <span style="color:#15803d; font-weight:600;">
+                                            Resolved
+                                        </span>
+                                    }
+                                    else if (status == "Open")
+                                    {
+                                        <span style="color:#d97706; font-weight:600;">
+                                            Open
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span>@status</span>
+                                    }
+                                </td>
+
+                                <td>
+                                    @if (status == "Open")
+                                    {
+                                        <form asp-controller="Complaints"
+                                              asp-action="ResolveComplaint"
+                                              method="post"
+                                              onsubmit="return confirm('Are you sure you want to resolve this complaint?');">
+
+                                            @Html.AntiForgeryToken()
+
+                                            <input type="hidden"
+                                                   name="id"
+                                                   value="@id" />
+
+                                            <button type="submit"
+                                                    class="btn">
+                                                Resolve
+                                            </button>
+                                        </form>
+                                    }
+                                    else if (status == "Resolved")
+                                    {
+                                        <button type="button"
+                                                class="btn"
+                                                disabled>
+                                            Resolved
+                                        </button>
+                                    }
+                                    else
+                                    {
+                                        <span>No action</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
                         <tr>
-                            <th scope="col">ID</th>
-                            <th scope="col">Complaint</th>
-                            <th scope="col">Status</th>
-                        </tr>
-                    </thead>
-                    
-                    <tbody>
-                        <tr data-case-id="101">
-                            <td>#101</td>
-                            <td>Cannot  view Proposals</td>
-                            <td>
-                                <span class="badge badge-warning">Pending</span>
+                            <td colspan="6"
+                                style="text-align:center; padding:30px;">
+                                No complaints found.
                             </td>
                         </tr>
-                    </tbody>
-                </table>
+                    }
+                </tbody>
+            </table>
 
-            </section>
-        </main>
-    </body>
+        </section>
+
+    </main>
+</body>
 </html>
