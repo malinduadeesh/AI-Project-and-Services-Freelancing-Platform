@@ -1,4 +1,4 @@
-﻿using FreelancingPlatform.Data;
+using FreelancingPlatform.Data;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -11,10 +11,7 @@ namespace FreelancingPlatform.Controllers
         {
             _context = context;
         }
-        public IActionResult AdminPayments()
-        {
-            return View();
-        }
+        public IActionResult AdminPayments() => RedirectToAction("MarketplaceMonitoring", "Admin");
         public IActionResult ClientPayments()
         {
             return View();
