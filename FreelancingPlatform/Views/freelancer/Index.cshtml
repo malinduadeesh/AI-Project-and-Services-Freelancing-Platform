@@ -1,93 +1,78 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport"
-            content="width=device-width, initial-scale=1.0">
 
-        <title>Freelancer | AI Projects and Services Freelancing Platform</title>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        <link rel="stylesheet" href="~/css/style.css" asp-append-version="true">
-        <script src="~/js/script.js" defer></script>
-    </head>
+    <title>Freelancer | AI Projects and Services Freelancing Platform</title>
 
-    <body>
-        <header class="header">
-            <div class="logo">
-                AI Projects and Services Freelancing Platform
-            </div>
+    <link rel="stylesheet" href="~/css/style.css" asp-append-version="true">
+    <script src="~/js/script.js" defer></script>
+</head>
 
-            <div class="header-right">
-                <form asp-controller="Account"
-      asp-action="Logout"
-      asp-antiforgery="true"
-      method="post"
-      style="margin: 0;">
-
-    <button type="submit"
-            style="background: none;
-                   border: none;
-                   cursor: pointer;
-                   font: inherit;
-                   color: inherit;">
-        Sign Out
-    </button>
-
-</form>
-            </div>
-        </header>
-            
-        <div class="app-shell">
-
-            <aside class="sidebar">
-                <p class="sidebar-title">FREELANCER WORKSPACE</p>
-
-                <button class="nav-item active"
-                    onclick="addContent('/Freelancer/Dashboard', this)">
-                    Dashboard
-                </button>
-
-                <button class="nav-item"
-                   onclick="addContent('/Freelancer/Projects', this)">
-                   Find Projects
-                </button>
-
-                <button class="nav-item"
-                    onclick="addContent('/Proposals/Index', this)">
-                    My Proposals
-                </button>
-
-                <button class="nav-item"
-                    onclick="addContent('', this)">
-                    My Assignments
-                </button>
-
-                <button class="nav-item"
-                    onclick="addContent('/Payments/FreelancerPayments', this)">
-                    Payments
-                </button>
-
-                <button class="nav-item"
-                    onclick="addContent('/Reviews/FreelancerReviews', this)">
-                    Reviews
-                </button>
-
-                <button class="nav-item"
-                    onclick="addContent('/Freelancer/Profile', this)">
-                    Profile
-                </button>
-            </aside>
-
-            <main class="main-content flush">
-                <iframe
-                    id="content-frame"
-                    class="content-frame"
-                    name="mainContent"
-                    src="/Freelancer/Dashboard"
-                    title="Freelancer Content">
-                </iframe>
-            </main>
-
+<body>
+    <header class="header">
+        <div class="logo">
+            AI Projects and Services Freelancing Platform
         </div>
-    </body>
+
+        <div class="header-right">
+            <form asp-controller="Account" asp-action="Logout" asp-antiforgery="true" method="post" style="margin: 0;">
+
+                <button type="submit" style="background: none;
+                    border: none;
+                    cursor: pointer;
+                    font: inherit;
+                    color: inherit;">
+                    Sign Out
+                </button>
+
+            </form>
+        </div>
+    </header>
+
+    <div class="app-shell">
+
+        <aside class="sidebar">
+            <p class="sidebar-title">FREELANCER WORKSPACE</p>
+
+            <button class="nav-item active" onclick="addContent('/Freelancer/Dashboard', this)">
+                Dashboard
+            </button>
+
+            <button class="nav-item" onclick="addContent('/Freelancer/Projects', this)">
+                Find Projects
+            </button>
+
+            <button class="nav-item" onclick="addContent('/Proposals/Index', this)">
+                My Proposals
+            </button>
+
+            <button class="nav-item" onclick="addContent('', this)">
+                My Assignments
+            </button>
+
+            <button class="nav-item" onclick="addContent('/Payments/FreelancerPayments', this)">
+                Payments
+            </button>
+
+            <button class="nav-item" onclick="addContent('/Reviews/FreelancerReviews', this)">
+                Reviews
+            </button>
+
+            <button class="nav-item" onclick="addContent('/Freelancer/Profile', this)">
+                Profile
+            </button>
+        </aside>
+
+        <main class="main-content flush">
+            <iframe id="content-frame" class="content-frame" name="mainContent" src="/Freelancer/Dashboard"
+                    title="Freelancer Content">
+            </iframe>
+        </main>
+
+    </div>
+</body>
+
 </html>
