@@ -6,16 +6,22 @@ using System.Security.Claims;
 using FreelancingPlatform.Services;
 using FreelancingPlatform.Filters;
 using System.Data;
+using Microsoft.EntityFrameworkCore;
+using FreelancingPlatform.Data;
 namespace FreelancingPlatform.Controllers
 {
     [Authorize(Roles = "Freelancer")]
     public class FreelancerController : Controller
     {
         private readonly IConfiguration _configuration;
+        private readonly FreelancingDbContext _context;
 
-        public FreelancerController(IConfiguration configuration)
+        public FreelancerController(
+            IConfiguration configuration,
+            FreelancingDbContext context)
         {
             _configuration = configuration;
+            _context = context;
         }
         public IActionResult Index()
         {
@@ -366,6 +372,24 @@ namespace FreelancingPlatform.Controllers
         public IActionResult Projects()
         {
             return View();
+        }
+        [HttpGet]
+        public async Task<IActionResult> MyAssignments()
+        {
+            if (!int.TryParse(
+                User.FindFirstValue(ClaimTypes.NameIdentifier),
+                out int userId))
+            {
+                return Unauthorized();
+            }
+
+            var assignments = await _context.ProjectAssignments
+                .Include(a => a.Project)
+                .Where(a => a.FreelancerId == userId)
+                .OrderByDescending(a => a.AssignedDate)
+                .ToListAsync();
+
+            return View(assignments);
         }
     }
 }

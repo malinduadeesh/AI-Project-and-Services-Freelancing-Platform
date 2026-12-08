@@ -1,0 +1,46 @@
+
+@model IEnumerable<FreelancingPlatform.Models.ProjectAssignment>
+
+@{
+    ViewData["Title"] = "My Assignments";
+}
+
+<div class="container mt-4">
+    <h2>My Assignments</h2>
+    <p>View and track your assigned projects.</p>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-info">
+            You don't have any assignments yet.
+        </div>
+    }
+    else
+    {
+        <table class="table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th>Project ID</th>
+                    <th>Project Title</th>
+                    <th>Assigned Date</th>
+                    <th>Price</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var assignment in Model)
+                {
+                    <tr>
+                        <td>@assignment.ProjectId</td>
+                        <td>@assignment.Project.ProjectTitle</td>
+                        <td>@assignment.AssignedDate</td>
+                        <td>
+                            @(assignment.Price?.ToString("N2") ?? "Not specified")
+                        </td>
+                        <td>@assignment.AssignmentStatus</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>
