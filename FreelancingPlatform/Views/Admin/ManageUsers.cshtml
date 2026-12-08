@@ -7,32 +7,168 @@
     <title>Manage Users</title>
 
     <link rel="stylesheet" href="~/css/style.css" asp-append-version="true">
+
+    <style>
+        .add-user-btn {
+            background: #5145cd;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+            .add-user-btn:hover {
+                background: #4338ca;
+            }
+
+        .user-modal {
+            border: none;
+            border-radius: 16px;
+            padding: 28px;
+            width: 600px;
+            max-width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-sizing: border-box;
+            background: white;
+            color: #1e293b;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+        }
+
+            .user-modal::backdrop {
+                background: rgba(0,0,0,0.45);
+            }
+
+        .modal-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+            .modal-heading h2 {
+                margin: 0;
+            }
+
+        .close-modal {
+            border: none;
+            background: transparent;
+            font-size: 26px;
+            cursor: pointer;
+        }
+
+        .user-form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .user-form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+            .user-form-group label {
+                font-size: 14px;
+                font-weight: 600;
+            }
+
+            .user-form-group input,
+            .user-form-group select {
+                width: 100%;
+                padding: 11px;
+                border: 1px solid #d1d5db;
+                border-radius: 7px;
+                font-size: 14px;
+                box-sizing: border-box;
+            }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .cancel-btn {
+            background: #f1f5f9;
+            color: #334155;
+            border: 1px solid #d1d5db;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .success-message {
+            background: #dcfce7;
+            color: #166534;
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+        }
+
+        .error-message {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+        }
+
+        .password-hint {
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        @@media (max-width: 600px) {
+            .user-form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
 
 <body>
     <main class="main-content">
 
-        <div class="page-heading">
+        <div class="page-heading"
+             style="display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap;">
+
             <div>
                 <h1>User Management</h1>
+
                 <p class="page-subtitle">
                     Manage registered users on the platform.
                 </p>
             </div>
+
+            <button type="button"
+                    class="add-user-btn"
+                    onclick="openUserModal()">
+                + Add User
+            </button>
         </div>
 
         @if (TempData["Success"] != null)
         {
-            <p style="color: green;">
+            <div class="success-message" role="status">
                 @TempData["Success"]
-            </p>
+            </div>
         }
 
         @if (TempData["Error"] != null)
         {
-            <p style="color: red;">
+            <div class="error-message" role="alert">
                 @TempData["Error"]
-            </p>
+            </div>
         }
 
         <div class="card table-wrap">
@@ -120,7 +256,9 @@
 
                                         @Html.AntiForgeryToken()
 
-                                        <input type="hidden" name="id" value="@userId">
+                                        <input type="hidden"
+                                               name="id"
+                                               value="@userId">
 
                                         <button type="submit"
                                                 class="btn btn-danger btn-sm">
@@ -137,7 +275,9 @@
 
                                         @Html.AntiForgeryToken()
 
-                                        <input type="hidden" name="id" value="@userId">
+                                        <input type="hidden"
+                                               name="id"
+                                               value="@userId">
 
                                         <button type="submit"
                                                 class="btn btn-outline btn-sm">
@@ -153,6 +293,307 @@
             </table>
         </div>
 
+        <!-- Add User Modal -->
+
+        <dialog id="addUserModal"
+                class="user-modal"
+                aria-labelledby="addUserTitle">
+
+            <div class="modal-heading">
+
+                <h2 id="addUserTitle">
+                    Create New User
+                </h2>
+
+                <button type="button"
+                        class="close-modal"
+                        aria-label="Close"
+                        onclick="closeUserModal()">
+                    &times;
+                </button>
+
+            </div>
+
+            <p style="color:#64748b; margin-bottom:20px;">
+                Create a new Administrator or Manager account.
+            </p>
+
+            <form id="addUserForm"
+                  method="post"
+                  action="@Url.Action("CreateUser", "Admin")">
+
+                @Html.AntiForgeryToken()
+
+                <div class="user-form-grid">
+
+                    <div class="user-form-group">
+
+                        <label for="firstName">
+                            First Name *
+                        </label>
+
+                        <input type="text"
+                               id="firstName"
+                               name="firstName"
+                               maxlength="50"
+                               placeholder="Enter first name"
+                               required>
+
+                    </div>
+
+                    <div class="user-form-group">
+
+                        <label for="lastName">
+                            Last Name *
+                        </label>
+
+                        <input type="text"
+                               id="lastName"
+                               name="lastName"
+                               maxlength="50"
+                               placeholder="Enter last name"
+                               required>
+
+                    </div>
+
+                    <div class="user-form-group">
+
+                        <label for="username">
+                            Username *
+                        </label>
+
+                        <input type="text"
+                               id="username"
+                               name="username"
+                               maxlength="50"
+                               autocomplete="off"
+                               placeholder="Enter username"
+                               required>
+
+                    </div>
+
+                    <div class="user-form-group">
+
+                        <label for="email">
+                            Email *
+                        </label>
+
+                        <input type="email"
+                               id="email"
+                               name="email"
+                               maxlength="100"
+                               placeholder="Enter email address"
+                               required>
+
+                    </div>
+
+                    <div class="user-form-group">
+
+                        <label for="contactNum">
+                            Contact Number
+                        </label>
+
+                        <input type="tel"
+                               id="contactNum"
+                               name="contactNum"
+                               maxlength="20"
+                               placeholder="Enter contact number">
+
+                    </div>
+
+                    <div class="user-form-group">
+
+                        <label for="userType">
+                            User Role *
+                        </label>
+
+                        <select id="userType"
+                                name="userType"
+                                required>
+
+                            <option value="">
+                                Select user role
+                            </option>
+
+                            <option value="Admin">
+                                Administrator
+                            </option>
+
+                            <option value="Manager">
+                                Manager
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="user-form-group full-width">
+
+                        <label for="password">
+                            Password *
+                        </label>
+
+                        <input type="password"
+                               id="password"
+                               name="password"
+                               minlength="12"
+                               maxlength="128"
+                               autocomplete="new-password"
+                               placeholder="Enter password"
+                               required>
+
+                        <span class="password-hint">
+                            Password must contain between 12 and 128 characters.
+                        </span>
+
+                    </div>
+
+                    <div class="user-form-group full-width">
+
+                        <label for="confirmPassword">
+                            Confirm Password *
+                        </label>
+
+                        <input type="password"
+                               id="confirmPassword"
+                               minlength="12"
+                               maxlength="128"
+                               autocomplete="new-password"
+                               placeholder="Re-enter password"
+                               required>
+
+                    </div>
+
+                </div>
+
+                <div class="modal-actions">
+
+                    <button type="button"
+                            class="cancel-btn"
+                            onclick="closeUserModal()">
+                        Cancel
+                    </button>
+
+                    <button type="submit"
+                            class="add-user-btn">
+                        Create User
+                    </button>
+
+                </div>
+
+            </form>
+
+        </dialog>
+
     </main>
+
+    <script>
+
+        function openUserModal() {
+            const modal =
+                document.getElementById("addUserModal");
+
+            if (modal instanceof HTMLDialogElement) {
+                modal.showModal();
+            }
+        }
+
+        function closeUserModal() {
+            const modal =
+                document.getElementById("addUserModal");
+
+            if (modal instanceof HTMLDialogElement) {
+                modal.close();
+            }
+        }
+
+        (function () {
+
+            const modal =
+                document.getElementById("addUserModal");
+
+            const form =
+                document.getElementById("addUserForm");
+
+            const password =
+                document.getElementById("password");
+
+            const confirmation =
+                document.getElementById("confirmPassword");
+
+            const role =
+                document.getElementById("userType");
+
+            if (!(modal instanceof HTMLDialogElement) ||
+                !(form instanceof HTMLFormElement) ||
+                !(password instanceof HTMLInputElement) ||
+                !(confirmation instanceof HTMLInputElement) ||
+                !(role instanceof HTMLSelectElement)) {
+
+                return;
+            }
+
+            const validatePasswords = () => {
+
+                if (password.value !== confirmation.value) {
+
+                    confirmation.setCustomValidity(
+                        "Passwords do not match."
+                    );
+
+                } else {
+
+                    confirmation.setCustomValidity("");
+
+                }
+            };
+
+            password.addEventListener(
+                "input",
+                validatePasswords
+            );
+
+            confirmation.addEventListener(
+                "input",
+                validatePasswords
+            );
+
+            form.addEventListener("submit", function (event) {
+
+                validatePasswords();
+
+                if (!form.checkValidity()) {
+
+                    event.preventDefault();
+
+                    form.reportValidity();
+
+                    return;
+                }
+
+                if (!confirm(
+                    "Are you sure you want to create this " +
+                    role.value +
+                    " account?"
+                )) {
+
+                    event.preventDefault();
+
+                }
+
+            });
+
+            modal.addEventListener("close", function () {
+
+                form.reset();
+
+                confirmation.setCustomValidity("");
+
+            });
+
+        })();
+
+    </script>
+
 </body>
 </html>
