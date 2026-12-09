@@ -313,6 +313,11 @@ public partial class FreelancingDbContext : DbContext
                 .HasForeignKey(d => d.FreelancerId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_Proposal_Freelancer");
+
+            entity.HasOne(d => d.Project)
+                .WithMany()
+                .HasForeignKey(d => d.ProjectId)
+                .OnDelete(DeleteBehavior.ClientSetNull);
         });
 
         modelBuilder.Entity<Review>(entity =>

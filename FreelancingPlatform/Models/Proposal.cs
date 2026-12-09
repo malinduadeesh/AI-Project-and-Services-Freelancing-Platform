@@ -1,4 +1,5 @@
-﻿using System;
+﻿
+using System;
 using System.Collections.Generic;
 
 namespace FreelancingPlatform.Models;
@@ -18,6 +19,8 @@ public partial class Proposal
     public byte[]? ProposalFile { get; set; }
 
     public string ProposalStatus { get; set; } = null!;
+
+    public virtual Project Project { get; set; } = null!;
 
     public virtual Freelancer Freelancer { get; set; } = null!;
 }

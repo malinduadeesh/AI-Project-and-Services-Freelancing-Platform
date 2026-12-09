@@ -40,13 +40,15 @@ namespace FreelancingPlatform.Controllers
             }
 
             var proposals = await _context.Proposals
+                .Include(p => p.Project)
+                .AsNoTracking()
                 .Where(p => p.FreelancerId == userId)
                 .OrderByDescending(p => p.ProposalDate)
                 .ToListAsync();
 
             return View(proposals);
         }
-        
+
         [Authorize(Roles = "Admin")]
         [HttpGet]
         public async Task<IActionResult> AdminProposals()
