@@ -32,6 +32,9 @@
                         <div>
                             <h2 id="profile-name">Freelancer Name</h2>
                             <p class="muted">AI Freelancer</p>
+                            <p class="profile-rating" id="profile-rating">
+                                No ratings yet
+                            </p>
                         </div>
                     </div>
 
@@ -166,6 +169,19 @@
                     });
                     document.getElementById("profile-name").textContent =
                         profile.firstname + " " + profile.lastname;
+
+                    const ratingElement = document.getElementById("profile-rating");
+
+                    if (profile.averageRating !== null &&
+                        profile.averageRating !== undefined) {
+
+                        const rating = Number(profile.averageRating);
+
+                        ratingElement.textContent =
+                            "★ " + rating.toFixed(1) + " / 5";
+                    } else {
+                        ratingElement.textContent = "No ratings yet";
+                    }
 
                     document.getElementById("profile-avatar").textContent =
                         (profile.firstname || "").charAt(0).toUpperCase() +

@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Dashboard | Ai Projects And Services Freelancing Platform</title>
     <link rel="stylesheet" href="~/css/public.css" asp-append-version="true">
+    <link rel="stylesheet" href="~/css/style.css" asp-append-version="true">
     <script src="~/js/script.js" defer></script>
 </head>
 
@@ -15,9 +16,44 @@
 
         <main class="workspace">
 
-            <div class="page-head">
+            <div class="page-head"><span></span>
                 <h1 id="dashboard-greeting">Welcome 👋</h1>
                 <p>Here is what is happening with your freelance work.</p>
+                <button type="button" class="btn btn-danger" id="open-complaint-dialog">
+                    ＋ Submit a Complaint
+                </button>
+            </div>
+
+            <dialog id="complaint-dialog" class="complaint-dialog">
+                <div class="dialog-header">
+                    <h2>Submit a Complaint</h2>
+                    <button type="button" id="close-complaint-dialog"
+                            class="dialog-close">&times;</button>
+                </div>
+
+                <form id="complaint-form">
+                    @Html.AntiForgeryToken()
+
+                    <label for="complaint-message">Describe your complaint</label>
+                    <textarea 
+                        id="complaint-message"
+                        name="complaint"
+                        rows="5"
+                        maxlength="2000"
+                        placeholder="Explain your issue..."
+                        required>
+                    </textarea>
+
+                    <div class="dialog-actions">
+                        <button type="button" class="btn btn-secondary"
+                                id="cancel-complaint">Cancel</button>
+
+                        <button type="submit" class="btn">
+                            Submit Complaint
+                        </button>
+                    </div>
+                </form>
+                </dialog>
             </div>
 
             <section class="stats">
@@ -306,6 +342,83 @@
         "DOMContentLoaded",
         loadCurrentAssignment
     );
+
+    const complaintDialog = document.getElementById("complaint-dialog");
+
+    document.getElementById("open-complaint-dialog")
+        .addEventListener("click", () => {
+            complaintDialog.showModal();
+        });
+
+    document.getElementById("close-complaint-dialog")
+        .addEventListener("click", () => {
+            complaintDialog.close();
+        });
+
+    document.getElementById("cancel-complaint")
+        .addEventListener("click", () => {
+            complaintDialog.close();
+        });
+
+    // Submit complaint
+    const complaintForm = document.getElementById("complaint-form");
+
+    complaintForm.addEventListener("submit", async function (e) {
+        e.preventDefault();
+
+        const complaintInput =
+            document.getElementById("complaint-message");
+
+        const complaint = complaintInput.value.trim();
+
+        const token = complaintForm.querySelector(
+            'input[name="__RequestVerificationToken"]'
+        ).value;
+
+        if (!complaint) {
+            alert("Please enter your complaint.");
+            return;
+        }
+
+        const submitButton =
+            complaintForm.querySelector('button[type="submit"]');
+
+        submitButton.disabled = true;
+        submitButton.textContent = "Submitting...";
+
+        try {
+            const response = await fetch("/Complaints/Create", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded"
+                },
+                body: new URLSearchParams({
+                    complaint: complaint,
+                    __RequestVerificationToken: token
+                })
+            });
+
+            if (!response.ok) {
+                const errorMessage = await response.text();
+                throw new Error(errorMessage);
+            }
+
+            const result = await response.json();
+
+            alert(result.message);
+
+            complaintForm.reset();
+            complaintDialog.close();
+
+        } catch (error) {
+            console.error("Complaint submission failed:", error);
+            alert("Unable to submit complaint: " + error.message);
+
+        } finally {
+            submitButton.disabled = false;
+            submitButton.textContent = "Submit Complaint";
+        }
+    });
 </script>
 
 </body>

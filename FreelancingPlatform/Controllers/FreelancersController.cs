@@ -88,12 +88,17 @@ namespace FreelancingPlatform.Controllers
 
             const string sql = """
                 SELECT u.Firstname,
-                       u.Lastname,
-                       u.Username,
-                       u.Email,
-                       u.Contact_Num,
-                       f.Git,
-                       f.Freelancer_Description
+                    u.Lastname,
+                    u.Username,
+                    u.Email,
+                    u.Contact_Num,
+                    f.Git,
+                    f.Freelancer_Description,
+                    (
+                        SELECT AVG(CAST(r.Review_Rating AS decimal(5,2)))
+                        FROM dbo.Review r
+                        WHERE r.Receiver_ID = f.Freelancer_ID
+                    ) AS AverageRating
                 FROM dbo.[User] u
                 INNER JOIN dbo.Freelancer f
                     ON u.User_ID = f.Freelancer_ID
@@ -124,7 +129,10 @@ namespace FreelancingPlatform.Controllers
                 git = reader.IsDBNull(5)
                     ? null : reader.GetString(5),
                 description = reader.IsDBNull(6)
-                    ? null : reader.GetString(6)
+                    ? null : reader.GetString(6),
+                averageRating = reader.IsDBNull(7)
+                    ? (decimal?)null
+                    : Math.Round(reader.GetDecimal(7), 1)
             });
         }
 
