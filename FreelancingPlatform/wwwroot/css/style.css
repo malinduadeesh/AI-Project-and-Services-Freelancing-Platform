@@ -482,6 +482,13 @@ tbody tr:hover { background: #fafbff; }
     color: var(--red);
 }
 
+.profile-rating {
+    color: #f59e0b;
+    font-size: 15px;
+    font-weight: 600;
+    margin-top: 5px;
+}
+
 /* RESPONSIVE LAYOUT */
 
 @media (max-width: 1000px) {
