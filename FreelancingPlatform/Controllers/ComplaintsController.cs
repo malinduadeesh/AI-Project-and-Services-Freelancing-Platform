@@ -3,15 +3,25 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.Data.SqlClient;
 using System.Security.Claims;
 using System.Data;
+using FreelancingPlatform.Data;
+using FreelancingPlatform.Models;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.EntityFrameworkCore;
 
 namespace FreelancingPlatform.Controllers
 {
     public class ComplaintsController : Controller
     {
+        
+        private readonly FreelancingDbContext _context;
         private readonly IConfiguration _configuration;
 
-        public ComplaintsController(IConfiguration configuration)
+        public ComplaintsController(
+                FreelancingDbContext context,
+                IConfiguration configuration
+            )
         {
+            _context = context;
             _configuration = configuration;
         }
 
@@ -130,6 +140,41 @@ namespace FreelancingPlatform.Controllers
             }
 
             return RedirectToAction(nameof(AdminComplaints));
+        }
+
+        [Authorize(Roles = "Freelancer,Client")]
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Create(string complaint)
+        {
+            var userIdClaim = User.FindFirstValue(
+                ClaimTypes.NameIdentifier);
+
+            if (!int.TryParse(userIdClaim, out var userId))
+                return Unauthorized();
+
+            if (string.IsNullOrWhiteSpace(complaint) ||
+                complaint.Trim().Length > 2000)
+            {
+                return BadRequest("Please enter a valid complaint.");
+            }
+
+            var newComplaint = new Complaint
+            {
+                UserId = userId,
+                Complaint1 = complaint.Trim(),
+                ComplaintStatus = "Pending",
+                ComplaintDate = DateTime.UtcNow,
+                AdminId = null
+            };
+
+            _context.Complaints.Add(newComplaint);
+            await _context.SaveChangesAsync();
+
+            return Ok(new
+            {
+                message = "Your complaint was submitted successfully."
+            });
         }
 
         public IActionResult ManagerComplaints()
