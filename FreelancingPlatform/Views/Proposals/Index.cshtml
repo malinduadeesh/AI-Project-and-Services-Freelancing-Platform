@@ -220,8 +220,7 @@
                     <thead>
                         <tr>
                             <th>Proposal ID</th>
-                            <th>Project ID</th>
-                            <th>Freelancer ID</th>
+                            <th>Project Title</th>
                             <th>Proposal Date</th>
                             <th>Description</th>
                             <th>Status</th>
@@ -233,8 +232,7 @@
                         {
                             <tr>
                                 <td class="proposal-id">#@proposal.ProposalId</td>
-                                <td>@proposal.ProjectId</td>
-                                <td>@proposal.FreelancerId</td>
+                                <td>@proposal.Project?.ProjectTitle</td>
                                 <td>@proposal.ProposalDate.ToString("dd MMM yyyy")</td>
                                 <td>@proposal.ProposalDescription</td>
                                 <td>
@@ -257,7 +255,7 @@
                         @if (!proposals.Any())
                         {
                             <tr>
-                                <td colspan="6" class="empty-message">
+                                <td colspan="5" class="empty-message">
                                     You haven't submitted any proposals yet.
                                 </td>
                             </tr>
