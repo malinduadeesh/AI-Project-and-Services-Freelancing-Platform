@@ -124,9 +124,15 @@ namespace FreelancingPlatform.Controllers
             if (assignment is null)
                 return NotFound();
 
-            if (assignment.Price.HasValue ||
-                (assignment.AssignmentStatus != "Requested" &&
-                 assignment.AssignmentStatus != "Pending"))
+            var currentStatus = assignment.AssignmentStatus?.Trim();
+            var terminalStatus = new[]
+                { "Active", "Completed", "Cancelled", "Canceled", "Rejected", "Declined" }
+                .Contains(currentStatus, StringComparer.OrdinalIgnoreCase);
+
+            // In this workflow, a null price means the client request still needs a quote.
+            // Older rows may use "Assigned" instead of "Requested", so accept any
+            // non-terminal, unpriced assignment owned by this freelancer.
+            if (assignment.Price.HasValue || terminalStatus)
             {
                 TempData["AssignmentMessage"] =
                     "This request is no longer waiting for your price.";

@@ -1,86 +1,143 @@
 @model IEnumerable<FreelancingPlatform.Models.ProjectAssignment>
-
 @{
+    Layout = null;
     ViewData["Title"] = "My Assignments";
 }
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My Assignments</title>
+    <link rel="stylesheet" href="~/css/style.css" asp-append-version="true">
+    <style>
+        .assignments-content { padding: 30px; }
+        .assignment-messages { display: grid; gap: 8px; margin-bottom: 18px; }
+        .assignment-message { padding: 12px 15px; border: 1px solid #cbd2ff; border-radius: 10px; background: #f2f3ff; color: #3433a8; }
+        .assignment-table { min-width: 980px; }
+        .assignment-table td { vertical-align: top; }
+        .assignment-form { display: grid; gap: 8px; min-width: 190px; }
+        .assignment-form label { margin: 0; color: var(--body); }
+        .assignment-form .btn { width: 100%; }
+        .assignment-note { color: var(--muted); font-size: 13px; line-height: 1.45; }
+        .price-pending { color: var(--amber); font-weight: 600; }
+        @@media (max-width: 700px) {
+            .assignments-content { padding: 22px 16px; }
+            .page-heading { margin-bottom: 18px; }
+            .page-subtitle { font-size: 14px; }
+        }
+    </style>
+</head>
+<body class="role-freelancer">
+<main class="main-content assignments-content">
+    <div class="page-heading">
+        <div>
+            <p class="eyebrow">Freelancer workspace</p>
+            <h1>My Assignments</h1>
+            <p class="page-subtitle">Review client requests, propose a price, and review clients after work becomes active.</p>
+        </div>
+    </div>
 
-<div class="container mt-4">
-    <h2>My Assignments</h2>
-    <p>Review client requests, propose a price, track accepted work, and review clients on active assignments.</p>
-
-    @if (TempData["AssignmentMessage"] is string assignmentMessage)
+    @if (TempData.ContainsKey("AssignmentMessage") || TempData.ContainsKey("ReviewMessage"))
     {
-        <div class="alert alert-info" role="status">@assignmentMessage</div>
-    }
-    @if (TempData["ReviewMessage"] is string reviewMessage)
-    {
-        <div class="alert alert-info" role="status">@reviewMessage</div>
+        <div class="assignment-messages" role="status">
+            @if (TempData["AssignmentMessage"] is string assignmentNotice)
+            {
+                <div class="assignment-message">@assignmentNotice</div>
+            }
+            @if (TempData["ReviewMessage"] is string reviewNotice)
+            {
+                <div class="assignment-message">@reviewNotice</div>
+            }
+        </div>
     }
 
     @if (Model == null || !Model.Any())
     {
-        <div class="alert alert-info">You don't have any assignments yet.</div>
+        <div class="card"><p class="card-sub">You don't have any assignments yet.</p></div>
     }
     else
     {
-        <table class="table table-bordered table-striped">
-            <thead>
-                <tr><th>Project</th><th>Requested</th><th>Your price (LKR)</th><th>Status / action</th><th>Review client</th></tr>
-            </thead>
-            <tbody>
+        <div class="card table-wrap">
+            <table class="assignment-table">
+                <thead>
+                    <tr>
+                        <th>Project</th>
+                        <th>Requested</th>
+                        <th>Your price (LKR)</th>
+                        <th>Status / action</th>
+                        <th>Review client</th>
+                    </tr>
+                </thead>
+                <tbody>
                 @foreach (var assignment in Model)
                 {
+                    var status = assignment.AssignmentStatus?.Trim() ?? "Requested";
+                    var terminalStatus = new[] { "Active", "Completed", "Cancelled", "Canceled", "Rejected", "Declined" }
+                        .Contains(status, StringComparer.OrdinalIgnoreCase);
+                    var waitingForPrice = assignment.Price is null && !terminalStatus;
                     <tr>
-                        <td>@assignment.Project.ProjectTitle</td>
+                        <td><strong>@assignment.Project.ProjectTitle</strong></td>
                         <td>@assignment.AssignedDate.ToString("dd MMM yyyy")</td>
-                        <td>@(assignment.Price?.ToString("N2") ?? "Waiting for your price")</td>
                         <td>
-                            @if (assignment.Price is null &&
-                                 (assignment.AssignmentStatus == "Requested" || assignment.AssignmentStatus == "Pending"))
+                            @if (assignment.Price.HasValue)
                             {
-                                <form asp-controller="ProjectAssignments" asp-action="ProposePrice" method="post">
-                                    <input type="hidden" name="projectId" value="@assignment.ProjectId">
-                                    <label for="price-@assignment.ProjectId">Proposed price (LKR)</label>
-                                    <input id="price-@assignment.ProjectId" type="number" name="proposedPrice" min="0.01" max="99999999.99" step="0.01" required>
-                                    <button type="submit" class="btn-primary">Send price</button>
-                                </form>
-                            }
-                            else if (assignment.AssignmentStatus == "Awaiting Client Approval")
-                            {
-                                <span>Waiting for client approval</span>
+                                <span class="amount">@assignment.Price.Value.ToString("N2")</span>
                             }
                             else
                             {
-                                <span>@assignment.AssignmentStatus</span>
+                                <span class="price-pending">Price not proposed</span>
                             }
                         </td>
                         <td>
-                            @if (assignment.AssignmentStatus == "Active")
+                            @if (waitingForPrice)
                             {
-                                <form asp-controller="Reviews" asp-action="SubmitClientReview" method="post">
+                                <form asp-controller="ProjectAssignments" asp-action="ProposePrice" method="post" class="assignment-form">
                                     <input type="hidden" name="projectId" value="@assignment.ProjectId">
-                                    <label for="rating-@assignment.ProjectId">Rating (out of 5)</label>
+                                    <label for="price-@assignment.ProjectId">Propose your price</label>
+                                    <input id="price-@assignment.ProjectId" type="number" name="proposedPrice" min="0.01" max="99999999.99" step="0.01" placeholder="Enter price in LKR" required>
+                                    <button type="submit" class="btn">Send price to client</button>
+                                </form>
+                            }
+                            else if (string.Equals(status, "Awaiting Client Approval", StringComparison.OrdinalIgnoreCase))
+                            {
+                                <span class="badge badge-warning">Waiting for client approval</span>
+                            }
+                            else
+                            {
+                                <span class="badge @(string.Equals(status, "Active", StringComparison.OrdinalIgnoreCase) ? "badge-success" : "badge-info")">@status</span>
+                            }
+                        </td>
+                        <td>
+                            @if (string.Equals(status, "Active", StringComparison.OrdinalIgnoreCase))
+                            {
+                                <form asp-controller="Reviews" asp-action="SubmitClientReview" method="post" class="assignment-form">
+                                    <input type="hidden" name="projectId" value="@assignment.ProjectId">
+                                    <label for="rating-@assignment.ProjectId">Rating out of 5</label>
                                     <select id="rating-@assignment.ProjectId" name="rating" required>
-                                        <option value="">Choose a rating</option>
-                                        <option value="5">5 - Excellent</option>
-                                        <option value="4">4 - Good</option>
-                                        <option value="3">3 - Okay</option>
-                                        <option value="2">2 - Poor</option>
-                                        <option value="1">1 - Very poor</option>
+                                        <option value="">Choose rating</option>
+                                        <option value="5">5 — Excellent</option>
+                                        <option value="4">4 — Good</option>
+                                        <option value="3">3 — Okay</option>
+                                        <option value="2">2 — Poor</option>
+                                        <option value="1">1 — Very poor</option>
                                     </select>
                                     <label for="comment-@assignment.ProjectId">Comment (optional)</label>
-                                    <textarea id="comment-@assignment.ProjectId" name="comment" maxlength="2000" rows="3"></textarea>
-                                    <button type="submit" class="btn-primary">Send client review</button>
+                                    <textarea id="comment-@assignment.ProjectId" name="comment" maxlength="2000" rows="3" placeholder="Share feedback about the client"></textarea>
+                                    <button type="submit" class="btn">Send review</button>
                                 </form>
                             }
                             else
                             {
-                                <span>Available after the assignment is active.</span>
+                                <span class="assignment-note">Available when this assignment is active.</span>
                             }
                         </td>
                     </tr>
                 }
-            </tbody>
-        </table>
+                </tbody>
+            </table>
+        </div>
     }
-</div>
+</main>
+</body>
+</html>
