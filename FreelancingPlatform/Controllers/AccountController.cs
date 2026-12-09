@@ -1,12 +1,12 @@
+﻿using Microsoft.AspNetCore.RateLimiting;
+using Microsoft.Data.SqlClient;
 using FreelancingPlatform.Data;
-using FreelancingPlatform.Models;
-using FreelancingPlatform.ViewModels;
+using FreelancingPlatform.Services;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 using System.Security.Claims;
 
 namespace FreelancingPlatform.Controllers
@@ -14,110 +14,174 @@ namespace FreelancingPlatform.Controllers
     public class AccountController : Controller
     {
         private readonly FreelancingDbContext _context;
-        private readonly IPasswordHasher<User> _passwordHasher;
+        private readonly PasswordService _passwordService;
 
-        public AccountController(FreelancingDbContext context, IPasswordHasher<User> passwordHasher)
+        public AccountController(
+            FreelancingDbContext context,
+            PasswordService passwordService)
         {
             _context = context;
-            _passwordHasher = passwordHasher;
+            _passwordService = passwordService;
         }
 
-        [AllowAnonymous]
         [HttpGet]
-        public IActionResult Login(string? returnUrl = null)
+        [AllowAnonymous]
+        public IActionResult Login()
         {
-            ViewData["ReturnUrl"] = returnUrl;
             return View();
         }
 
-        [AllowAnonymous]
         [HttpPost]
+        [AllowAnonymous]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Login(LoginViewModel model, string? returnUrl = null)
+        [EnableRateLimiting("LoginPolicy")]
+        public async Task<IActionResult> Login(
+            string username, string password)
         {
-            ViewData["ReturnUrl"] = returnUrl;
-            if (!ModelState.IsValid)
-                return View(model);
-
-            var user = await _context.Users
-                .SingleOrDefaultAsync(candidate => candidate.Username == model.Username);
-
-            var passwordIsValid = false;
-            if (user is not null && !string.IsNullOrWhiteSpace(user.Password))
+            if (string.IsNullOrWhiteSpace(username) ||
+                string.IsNullOrWhiteSpace(password))
             {
-                try
-                {
-                    passwordIsValid = _passwordHasher.VerifyHashedPassword(
-                        user, user.Password, model.Password) != PasswordVerificationResult.Failed;
-                }
-                catch (FormatException)
-                {
-                    // Reject legacy/plain-text or malformed stored values without exposing details.
-                }
+                ViewBag.Error = "Please enter your username and password.";
+                return View();
             }
 
-            if (!passwordIsValid || user is null)
+            username = username.Trim();
+
+            FreelancingPlatform.Models.User? user;
+
+            try
             {
-                ModelState.AddModelError(string.Empty, "The username or password is incorrect.");
-                return View(model);
+                user = await _context.Users
+                    .AsNoTracking()
+                    .FirstOrDefaultAsync(u => u.Username == username);
+            }
+            catch (SqlException)
+            {
+                ViewBag.Error =
+                    "Database connection is temporarily unavailable. Please try again.";
+                return View();
+            }
+            catch (Microsoft.EntityFrameworkCore.Storage.RetryLimitExceededException)
+            {
+                ViewBag.Error =
+                    "Database connection is temporarily unavailable. Please try again.";
+                return View();
             }
 
-            var role = NormalizeRole(user.UserType);
-            if (role is null)
+            if (user == null)
             {
-                ModelState.AddModelError(string.Empty, "This account does not have an enabled role.");
-                return View(model);
+                ViewBag.Error = "Invalid username or password.";
+                return View();
+            }
+
+            bool validPassword;
+
+            try
+            {
+                validPassword = _passwordService.VerifyPassword(
+                    user.Password, password);
+            }
+            catch (FormatException)
+            {
+                validPassword = false;
+            }
+
+            if (!validPassword)
+            {
+                ViewBag.Error = "Invalid username or password.";
+                return View();
+            }
+            if (!user.IsActive)
+            {
+                ViewBag.Error =
+                    "Your account has been deactivated. Please contact the administrator.";
+
+                return View();
+            }
+            string role = user.UserType.Trim();
+
+            if (role != "Admin" &&
+                role != "Manager" &&
+                role != "Freelancer" &&
+                role != "Client")
+            {
+                ViewBag.Error = "Invalid user role.";
+                return View();
             }
 
             var claims = new List<Claim>
             {
-                new(ClaimTypes.NameIdentifier, user.UserId.ToString()),
-                new(ClaimTypes.Name, user.Username),
-                new(ClaimTypes.Role, role),
-                new("display_name", $"{user.Firstname} {user.Lastname}".Trim())
+                new Claim(
+                    ClaimTypes.NameIdentifier,
+                    user.UserId.ToString()),
+
+                new Claim(
+                    ClaimTypes.Name,
+                    user.Username),
+
+                new Claim(
+                    ClaimTypes.Email,
+                    user.Email),
+
+                new Claim(
+                    ClaimTypes.Role,
+                    role),
+
+                new Claim("Firstname", user.Firstname),
+
+                new Claim("Lastname", user.Lastname)
             };
-            var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+
+            var identity = new ClaimsIdentity(
+                claims,
+                CookieAuthenticationDefaults.AuthenticationScheme);
+
+            var principal = new ClaimsPrincipal(identity);
+
             await HttpContext.SignInAsync(
                 CookieAuthenticationDefaults.AuthenticationScheme,
-                new ClaimsPrincipal(identity));
-
-            if (!string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl))
-                return LocalRedirect(returnUrl);
+                principal);
 
             return role switch
             {
-                "Client" => RedirectToAction("ClientPayments", "Payments"),
-                "Freelancer" => RedirectToAction("FreelancerPayments", "Payments"),
-                "Manager" => RedirectToAction("ManagerPayments", "Payments"),
-                _ => RedirectToAction("AdminPayments", "Payments")
+                "Freelancer" => RedirectToAction("Index", "Freelancer"),
+                "Admin" => RedirectToAction("Index", "Admin"),
+                "Manager" => RedirectToAction("Index", "Manager"),
+                "Client" => RedirectToAction("Index", "Home"),
+                _ => RedirectToAction("Login", "Account")
             };
         }
 
-        [Authorize]
         [HttpPost]
+        [Authorize]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Logout()
         {
-            await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
-            return RedirectToAction(nameof(Login));
+            await HttpContext.SignOutAsync(
+                CookieAuthenticationDefaults.AuthenticationScheme);
+
+            return RedirectToAction("Login");
         }
 
-        private static string? NormalizeRole(string? userType) => (userType ?? string.Empty).Trim().ToLowerInvariant() switch
+        [HttpGet]
+        public IActionResult AccessDenied()
         {
-            "client" => "Client",
-            "freelancer" => "Freelancer",
-            "manager" or "decision maker" => "Manager",
-            "admin" or "administrator" => "Admin",
-            _ => null
-        };
+            return StatusCode(403, "Access denied.");
+        }
 
-        [AllowAnonymous]
-        public IActionResult FreelancerRegistration() => View();
+        public IActionResult FreelancerRegistration()
+        {
+            return View();
+        }
 
-        [AllowAnonymous]
-        public IActionResult ClientRegistration() => View();
+        public IActionResult ClientRegistration()
+        {
+            return View();
+        }
 
-        [AllowAnonymous]
-        public IActionResult Register() => View();
+        public IActionResult Register()
+        {
+            return View();
+        }
     }
 }

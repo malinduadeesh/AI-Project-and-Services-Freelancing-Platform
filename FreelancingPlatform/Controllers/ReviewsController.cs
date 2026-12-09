@@ -103,9 +103,11 @@ namespace FreelancingPlatform.Controllers
         }
 
         [Authorize(Roles = "Freelancer")]
+        [HttpGet]
         public async Task<IActionResult> FreelancerReviews()
         {
-            if (!TryGetUserId(out var userId)) return Forbid();
+            if (!TryGetUserId(out var userId))
+                return Unauthorized();
 
             var reviews = await _context.Reviews
                 .AsNoTracking()
@@ -119,15 +121,16 @@ namespace FreelancingPlatform.Controllers
                 })
                 .ToListAsync();
 
-            var averageRating = await _context.Database
-                .SqlQuery<decimal?>($"SELECT dbo.fn_average_freelancer_rating({userId}) AS [Value]")
-                .SingleOrDefaultAsync();
+            decimal? averageRating = reviews.Count == 0
+                ? null
+                : Math.Round(reviews.Average(review => review.Rating), 1);
 
-            return View("~/Views/reviews/FreelancerReviews.cshtml", new ReviewPageViewModel
-            {
-                Reviews = reviews,
-                AverageRating = averageRating
-            });
+            return View("~/Views/reviews/FreelancerReviews.cshtml",
+                new ReviewPageViewModel
+                {
+                    Reviews = reviews,
+                    AverageRating = averageRating
+                });
         }
     }
 }

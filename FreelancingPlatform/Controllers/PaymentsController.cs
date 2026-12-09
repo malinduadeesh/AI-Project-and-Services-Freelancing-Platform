@@ -47,13 +47,13 @@ namespace FreelancingPlatform.Controllers
         }
 
         [Authorize(Roles = "Manager")]
-        public async Task<IActionResult> ManagerPayments()
+        public async Task<IActionResult> MonitorPayments()
         {
             var payments = await PaymentRows()
                 .Select(ToRow())
                 .ToListAsync();
 
-            return View("~/Views/Payments/ManagerPayments.cshtml", payments);
+            return View("~/Views/Payments/AdminPayments.cshtml", payments);
         }
 
         private IQueryable<Payment> PaymentRows() =>

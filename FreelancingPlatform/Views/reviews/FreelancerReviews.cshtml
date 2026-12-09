@@ -1,4 +1,4 @@
-@model FreelancingPlatform.ViewModels.ReceivedReviewsViewModel
+@model FreelancingPlatform.ViewModels.ReviewPageViewModel
 @{ Layout = null; }
 <!doctype html>
 <html lang="en">
@@ -41,7 +41,10 @@
             {
                 <article class="card">
                     <div class="card-top">
-                        <div><h3>@review.Reviewer</h3><p class="card-sub">Client review</p></div>
+                        <div>
+                            <h3>@review.ReviewerName</h3>
+                            <p class="card-sub">Client review</p>
+                        </div>
                         <span class="rating">@review.Rating.ToString("0.0") <span aria-hidden="true">★</span></span>
                     </div>
                     <p class="card-text">@(string.IsNullOrWhiteSpace(review.Comment) ? "No written comment." : review.Comment)</p>

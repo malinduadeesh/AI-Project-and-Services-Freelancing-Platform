@@ -71,7 +71,7 @@ namespace FreelancingPlatform.Controllers
             (SELECT COUNT(*)
              FROM dbo.Project_Assignment
              WHERE Freelancer_ID = @FreelancerId
-               AND Assignment_Status IN ('Active', 'Assigned'))
+               AND Assignment_Status = 'Assigned')
              AS ActiveAssignments,
 
             COALESCE(f.Earnings, 0) AS TotalEarnings
@@ -218,7 +218,7 @@ namespace FreelancingPlatform.Controllers
         INNER JOIN dbo.[User] u
             ON p.Client_ID = u.User_ID
         WHERE pa.Freelancer_ID = @FreelancerId
-          AND pa.Assignment_Status IN ('Active', 'Assigned')
+          AND pa.Assignment_Status = 'Assigned'
         ORDER BY pa.Assigned_Date DESC, pa.Project_ID DESC;
         """;
 

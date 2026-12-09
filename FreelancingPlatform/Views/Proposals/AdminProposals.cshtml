@@ -1,0 +1,267 @@
+
+@model IEnumerable<FreelancingPlatform.Models.Proposal>
+
+@{
+    ViewData["Title"] = "Proposals";
+    var proposals = Model.ToList();
+    var totalProposals = proposals.Count;
+    var pendingCount = proposals.Count(p => p.ProposalStatus == "Pending");
+    var acceptedCount = proposals.Count(p => p.ProposalStatus == "Accepted");
+    var rejectedCount = proposals.Count(p => p.ProposalStatus == "Rejected");
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+    .proposal-page {
+        background: #f4f6fb;
+        min-height: 100vh;
+        padding: 36px 40px;
+        color: #1a2238;
+        font-family: Inter, Arial, sans-serif;
+    }
+
+    .proposal-page * {
+        box-sizing: border-box;
+    }
+
+    .proposal-container {
+        max-width: 1200px;
+        margin: auto;
+    }
+
+    .proposal-heading {
+        margin-bottom: 26px;
+    }
+
+    .proposal-heading h1 {
+        font-size: 30px;
+        font-weight: 700;
+        color: #1a2238;
+        margin: 0 0 6px;
+    }
+
+    .proposal-heading p {
+        font-size: 16px;
+        color: #6b7488;
+        margin: 0;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+        margin-bottom: 26px;
+    }
+
+    .stat-card {
+        background: #fff;
+        border: 1px solid #e6e9f0;
+        border-radius: 16px;
+        padding: 22px;
+        box-shadow: 0 6px 24px rgba(30, 41, 90, 0.05);
+    }
+
+    .stat-card span {
+        color: #6b7488;
+        font-size: 14px;
+    }
+
+    .stat-card h2 {
+        font-size: 32px;
+        font-weight: 700;
+        margin: 6px 0 0;
+        color: #1a2238;
+    }
+
+    .proposal-card {
+        background: #fff;
+        border: 1px solid #e6e9f0;
+        border-radius: 16px;
+        padding: 26px;
+        box-shadow: 0 6px 24px rgba(30, 41, 90, 0.05);
+    }
+
+    .section-heading {
+        font-size: 20px;
+        font-weight: 700;
+        color: #1a2238;
+        margin: 0 0 5px;
+    }
+
+    .section-description {
+        font-size: 14.5px;
+        color: #6b7488;
+        margin: 0 0 22px;
+    }
+
+    .proposal-table-wrapper {
+        overflow-x: auto;
+    }
+
+    .proposal-table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 900px;
+    }
+
+    .proposal-table th {
+        background: #f8f9fc;
+        color: #7b8499;
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.7px;
+        padding: 14px;
+        text-align: left;
+        border-bottom: 1px solid #e6e9f0;
+    }
+
+    .proposal-table td {
+        padding: 16px 14px;
+        border-bottom: 1px solid #eef0f5;
+        font-size: 14.5px;
+        color: #1a2238;
+        vertical-align: middle;
+    }
+
+    .proposal-table tbody tr:hover td {
+        background: #fafbff;
+    }
+
+    .proposal-id {
+        font-weight: 700;
+        color: #4f46e5;
+    }
+
+    .status-badge {
+        display: inline-block;
+        padding: 6px 11px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .status-pending {
+        background: #fff1d6;
+        color: #9a5b00;
+    }
+
+    .status-accepted {
+        background: #dcf5e7;
+        color: #15803d;
+    }
+
+    .status-rejected {
+        background: #fde2e2;
+        color: #b42318;
+    }
+
+    .empty-message {
+        text-align: center;
+        padding: 40px;
+        color: #7b8499;
+    }
+
+    @@media (max-width: 750px) {
+        .proposal-page {
+            padding: 24px 16px;
+        }
+
+        .stats-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .proposal-card {
+            padding: 18px;
+        }
+    }
+</style>
+
+<div class="proposal-page">
+    <div class="proposal-container">
+
+        <div class="proposal-heading">
+            <h1>My Proposals</h1>
+            <p>View your submitted proposals and track their current status.</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <span>Total Proposals</span>
+                <h2>@totalProposals</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>Pending</span>
+                <h2>@pendingCount</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>Accepted</span>
+                <h2>@acceptedCount</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>Rejected</span>
+                <h2>@rejectedCount</h2>
+            </div>
+        </div>
+
+        <div class="proposal-card">
+            <h2 class="section-heading">Submitted Proposals</h2>
+
+            <div class="proposal-table-wrapper">
+                <table class="proposal-table">
+                    <thead>
+                        <tr>
+                            <th>Proposal ID</th>
+                            <th>Project ID</th>
+                            <th>Freelancer ID</th>
+                            <th>Proposal Date</th>
+                            <th>Description</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var proposal in proposals)
+                        {
+                            <tr>
+                                <td class="proposal-id">#@proposal.ProposalId</td>
+                                <td>@proposal.ProjectId</td>
+                                <td>@proposal.FreelancerId</td>
+                                <td>@proposal.ProposalDate.ToString("dd MMM yyyy")</td>
+                                <td>@proposal.ProposalDescription</td>
+                                <td>
+                                    @if (proposal.ProposalStatus == "Accepted")
+                                    {
+                                        <span class="status-badge status-accepted">Accepted</span>
+                                    }
+                                    else if (proposal.ProposalStatus == "Rejected")
+                                    {
+                                        <span class="status-badge status-rejected">Rejected</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="status-badge status-pending">Pending</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+
+                        @if (!proposals.Any())
+                        {
+                            <tr>
+                                <td colspan="6" class="empty-message">
+                                    No proposals yet.
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</div>
