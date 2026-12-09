@@ -1,4 +1,7 @@
-﻿
+
+using FreelancingPlatform.Data;
+using FreelancingPlatform.ViewModels;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Data.SqlClient;
 using FreelancingPlatform.Services;
@@ -10,13 +13,16 @@ namespace FreelancingPlatform.Controllers
     public class AdminController : Controller
     {
         private readonly IConfiguration _configuration;
+        private readonly FreelancingDbContext _context;
         private readonly PasswordService _passwordService;
 
         public AdminController(
             IConfiguration configuration,
+            FreelancingDbContext context,
             PasswordService passwordService)
         {
             _configuration = configuration;
+            _context = context;
             _passwordService = passwordService;
         }
 
@@ -128,6 +134,45 @@ namespace FreelancingPlatform.Controllers
             return View();
         }
 
+        public async Task<IActionResult> PaymentMonitoring()
+        {
+            if (User.Identity?.IsAuthenticated != true || !User.IsInRole("Admin"))
+                return StatusCode(StatusCodes.Status403Forbidden);
+
+            var payments = await _context.Payments.AsNoTracking()
+                .OrderByDescending(payment => payment.PaymentDate)
+                .ThenByDescending(payment => payment.PaymentId)
+                .Select(payment => new AdminPaymentMonitoringViewModel.PaymentRow(
+                    payment.PaymentId,
+                    payment.Project.ProjectTitle,
+                    payment.Project.Client.ClientNavigation.Firstname + " " + payment.Project.Client.ClientNavigation.Lastname,
+                    payment.Freelancer.FreelancerNavigation.Firstname + " " + payment.Freelancer.FreelancerNavigation.Lastname,
+                    payment.Amount,
+                    payment.PaymentDate,
+                    payment.PaymentStatus ?? "Unknown"))
+                .ToListAsync();
+
+            return View(new AdminPaymentMonitoringViewModel { Payments = payments });
+        }
+
+        public async Task<IActionResult> ProjectAssignments()
+        {
+            if (User.Identity?.IsAuthenticated != true || !User.IsInRole("Admin"))
+                return StatusCode(StatusCodes.Status403Forbidden);
+
+            var assignments = await _context.ProjectAssignments.AsNoTracking()
+                .OrderByDescending(assignment => assignment.AssignedDate)
+                .Select(assignment => new AdminProjectAssignmentsViewModel.AssignmentRow(
+                    assignment.Freelancer.FreelancerNavigation.Firstname + " " + assignment.Freelancer.FreelancerNavigation.Lastname,
+                    assignment.Project.ProjectTitle,
+                    assignment.Project.Client.ClientNavigation.Firstname + " " + assignment.Project.Client.ClientNavigation.Lastname,
+                    assignment.AssignedDate,
+                    assignment.Price,
+                    assignment.AssignmentStatus ?? "Unknown"))
+                .ToListAsync();
+
+            return View(new AdminProjectAssignmentsViewModel { Assignments = assignments });
+        }
         // Create new Admin or Manager accounts
         [HttpPost]
         [ValidateAntiForgeryToken]

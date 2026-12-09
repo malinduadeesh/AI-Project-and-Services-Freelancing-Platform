@@ -13,7 +13,6 @@ using FreelancingPlatform.Models;
 
 namespace FreelancingPlatform.Controllers
 {
-    [Authorize(Roles = "Freelancer")]
     public class ProposalsController : Controller
     {
         private readonly FreelancingDbContext _context;
@@ -30,6 +29,7 @@ namespace FreelancingPlatform.Controllers
             _context = context;
         }
 
+        [Authorize(Roles = "Freelancer")]
         public async Task<IActionResult> Index()
         {
             if (!int.TryParse(
@@ -46,7 +46,20 @@ namespace FreelancingPlatform.Controllers
 
             return View(proposals);
         }
+        
+        [Authorize(Roles = "Admin")]
+        [HttpGet]
+        public async Task<IActionResult> AdminProposals()
+        {
+            var proposals = await _context.Proposals
+                .AsNoTracking()
+                .OrderByDescending(p => p.ProposalDate)
+                .ToListAsync();
 
+            return View("~/Views/Proposals/AdminProposals.cshtml", proposals);
+        }
+
+        [Authorize(Roles = "Freelancer")]
         [HttpGet]
         public IActionResult Success()
         {
@@ -67,6 +80,7 @@ namespace FreelancingPlatform.Controllers
             return View("Create");
         }
 
+        [Authorize(Roles = "Freelancer")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(

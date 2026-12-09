@@ -1,0 +1,37 @@
+@model FreelancingPlatform.ViewModels.AdminProjectAssignmentsViewModel
+@{ Layout = null; }
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Project Assignments</title>
+    <link rel="stylesheet" href="~/css/style.css" asp-append-version="true">
+</head>
+<body>
+<main class="main-content">
+    <div class="page-heading">
+        <div><p class="eyebrow">Administrator workspace</p><h1>Project Assignments</h1><p class="page-subtitle">All freelancer assignments and their current status.</p></div>
+    </div>
+    <div class="card table-wrap">
+        <table>
+            <caption>Project assignments</caption>
+            <thead><tr><th>Project</th><th>Client</th><th>Freelancer</th><th>Price (LKR)</th><th>Assigned date</th><th>Status</th></tr></thead>
+            <tbody>
+            @if (Model.Assignments.Count == 0)
+            {
+                <tr><td colspan="6" class="empty">No project assignments found.</td></tr>
+            }
+            else
+            {
+                @foreach (var assignment in Model.Assignments)
+                {
+                    <tr><td>@assignment.Project</td><td>@assignment.Client</td><td>@assignment.Freelancer</td><td class="amount">@(assignment.Price?.ToString("N2") ?? "—")</td><td>@assignment.Date.ToString("dd MMM yyyy")</td><td><span class="badge badge-info">@assignment.Status</span></td></tr>
+                }
+            }
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>
