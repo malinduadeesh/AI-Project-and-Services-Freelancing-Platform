@@ -1,45 +1,54 @@
-@model ReviewPageViewModel
+@model FreelancingPlatform.ViewModels.ReceivedReviewsViewModel
+@{ Layout = null; }
 <!doctype html>
 <html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Freelancer Reviews</title>
+    <title>Ratings &amp; Reviews</title>
     <link rel="stylesheet" href="~/css/style.css" asp-append-version="true">
 </head>
 <body class="role-freelancer">
-    <main class="main-content">
-        <div class="page-heading">
-            <div>
-                <p class="eyebrow">Freelancer workspace</p>
-                <h1>Ratings &amp; Reviews</h1>
-                <p class="page-subtitle">Feedback you have received</p>
-                <p class="average-rating">Average rating: <strong>@(Model.AverageRating?.ToString("0.0") ?? "Not rated yet")</strong></p>
-            </div>
-            <form asp-controller="Account" asp-action="Logout" method="post"><button class="logout-button" type="submit">Sign out</button></form>
+<main class="main-content">
+    <div class="page-heading">
+        <div>
+            <p class="eyebrow">Freelancer workspace</p>
+            <h1>Ratings &amp; Reviews</h1>
+            <p class="page-subtitle">Feedback recorded for your freelancer account.</p>
         </div>
-        @if (Model.Reviews.Count == 0)
+    </div>
+    <section class="card" aria-label="Freelancer rating summary">
+        <h2>Average rating</h2>
+        @if (Model.AverageRating.HasValue)
         {
-            <section class="card"><p class="empty">No reviews have been recorded for your account.</p></section>
+            <p class="rating">@Model.AverageRating.Value.ToString("0.0") <span aria-hidden="true">★</span></p>
+            <p class="card-sub">From @Model.Reviews.Count review(s)</p>
         }
         else
         {
-            <section class="grid grid-2" aria-label="Reviews received by freelancer">
-                @foreach (var review in Model.Reviews)
-                {
-                    <article class="card">
-                        <div class="card-top"><div><h2>@review.ReviewerName</h2><p class="card-sub">Reviewer</p></div><span class="rating">@review.Rating.ToString("0.0") <span aria-hidden="true">★</span></span></div>
-                        <div class="stars" role="img" aria-label="@review.Rating out of 5 stars">
-                            @for (var star = 1; star <= 5; star++)
-                            {
-                                <span class="@(star <= review.Rating ? "filled" : null)" aria-hidden="true">★</span>
-                            }
-                        </div>
-                        <p class="card-text">@review.Comment</p>
-                    </article>
-                }
-            </section>
+            <p class="card-sub">No ratings have been recorded yet.</p>
         }
-    </main>
+    </section>
+    <section class="stack" style="margin-top:24px" aria-label="Reviews received by freelancer">
+        <h2>Reviews</h2>
+        @if (Model.Reviews.Count == 0)
+        {
+            <article class="card"><p class="card-sub">You do not have any reviews yet.</p></article>
+        }
+        else
+        {
+            @foreach (var review in Model.Reviews)
+            {
+                <article class="card">
+                    <div class="card-top">
+                        <div><h3>@review.Reviewer</h3><p class="card-sub">Client review</p></div>
+                        <span class="rating">@review.Rating.ToString("0.0") <span aria-hidden="true">★</span></span>
+                    </div>
+                    <p class="card-text">@(string.IsNullOrWhiteSpace(review.Comment) ? "No written comment." : review.Comment)</p>
+                </article>
+            }
+        }
+    </section>
+</main>
 </body>
 </html>

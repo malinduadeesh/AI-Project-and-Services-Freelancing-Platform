@@ -1,4 +1,4 @@
-﻿using FreelancingPlatform.Data;
+using FreelancingPlatform.Data;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authorization;

@@ -1,123 +1,462 @@
+@{
+    Layout = null;
+}
+
 <!DOCTYPE html>
 <html lang="en">
 
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width,initial-scale=1">
-        <title>Find AI Projects | Ai Projects And Services Freelancing Platform</title>
-        <link rel="stylesheet" href="~/css/public.css" asp-append-version="true">
-    </head>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Find AI Projects | AI Projects And Services Freelancing Platform</title>
+    <link rel="stylesheet" href="~/css/public.css" asp-append-version="true">
 
-    <body>
-    
-        <div class="shell">
-        
-            <main class="workspace">
+    <style>
+        .proposal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(4px);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
 
-                <div class="search-head">
-                    <div class="page-head">
-                        <h2>Find AI Projects</h2>
-                        <p>Discover work that matches your skills</p>
-                    </div><input class="search-input" id="project-search" type="search"
-                        placeholder="Search projects or skills" aria-label="Search projects or skills">
+        .proposal-overlay.show {
+            display: flex;
+        }
+
+        .proposal-dialog {
+            background: #fff;
+            width: 100%;
+            max-width: 510px;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, .2);
+            position: relative;
+            animation: dialogOpen .2s ease;
+        }
+
+        @@keyframes dialogOpen {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .proposal-dialog h2 {
+            margin: 0 0 8px;
+            font-size: 24px;
+            color: #172033;
+        }
+
+        .proposal-subtitle {
+            color: #64748b;
+            margin-bottom: 22px;
+            font-size: 14px;
+        }
+
+        .selected-project {
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            border-radius: 9px;
+            padding: 13px;
+            margin-bottom: 20px;
+            color: #334155;
+            font-size: 14px;
+        }
+
+        .proposal-dialog label {
+            display: block;
+            font-weight: 600;
+            font-size: 14px;
+            color: #334155;
+            margin: 15px 0 7px;
+        }
+
+        .proposal-dialog input,
+        .proposal-dialog textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font: inherit;
+            font-size: 14px;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        .proposal-dialog input:focus,
+        .proposal-dialog textarea:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, .12);
+        }
+
+        .proposal-dialog textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .file-note {
+            font-size: 12px;
+            color: #64748b;
+            margin-top: 6px;
+        }
+
+        .dialog-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .dialog-actions button {
+            border: none;
+            border-radius: 8px;
+            padding: 12px 19px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .submit-proposal {
+            background: #2563eb;
+            color: white;
+        }
+
+        .submit-proposal:hover {
+            background: #1d4ed8;
+        }
+
+        .cancel-proposal {
+            background: #e2e8f0;
+            color: #334155;
+        }
+
+        .dialog-close {
+            position: absolute;
+            right: 18px;
+            top: 15px;
+            border: none;
+            background: none;
+            font-size: 25px;
+            color: #64748b;
+            cursor: pointer;
+        }
+
+        @@media (max-width: 480px) {
+            .proposal-dialog {
+                padding: 22px;
+            }
+
+            .dialog-actions {
+                flex-direction: column;
+            }
+
+            .dialog-actions button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="shell">
+        <main class="workspace">
+
+            <div class="search-head">
+                <div class="page-head">
+                    <h2>Find AI Projects</h2>
+                    <p>Discover work that matches your skills</p>
                 </div>
 
-                <div class="project-grid">
-                    <article class="project" data-project>
-                        <div class="meta">
-                            <span class="status ">Open</span>
-                            <span>BrightWave Solutions</span>
-                        </div>
-                        <h3>AI Chatbot for Customer Support</h3>
-                        <p>Build a helpful AI assistant for customer support and common questions.</p>
-                        <div class="tags">
-                            <span class="tag">NLP</span>
-                            <span class="tag">Python</span>
-                            <span class="tag">Chatbots</span>
-                        </div>
-                        <div class="project-bottom">
-                            <strong class="price">$850</strong>
-                            <span class="submitted">Proposal submitted</span>
-                        </div>
-                    </article>
+                <input class="search-input" id="project-search" type="search" placeholder="Search projects or skills"
+                       aria-label="Search projects or skills">
+            </div>
 
-                    <article class="project" data-project>
-                        <div class="meta">
-                            <span class="status ">Open</span>
-                            <span>Nova Retail</span>
-                        </div>
-                        <h3>Sales Forecasting Dashboard</h3>
-                        <p>Create a forecasting model and a simple dashboard for monthly sales.</p>
-                        <div class="tags">
-                            <span class="tag">Machine Learning</span>
-                            <span class="tag">Python</span>
-                            <span class="tag">Analytics</span>
-                        </div>
-                        <div class="project-bottom">
-                            <strong class="price">$1,200</strong>
-                            <span class="submitted">Proposal submitted</span>
-                        </div>
-                    </article>
+            <div class="project-grid" id="project-grid">
+                <p class="muted">Loading available projects...</p>
+            </div>
+        </main>
+    </div>
 
-                    <article class="project" data-project>
-                        <div class="meta">
-                            <span class="status progress">In Progress</span>
-                            <span>Pixel Labs</span>
-                        </div>
-                        <h3>Product Image Classification</h3>
-                        <p>Categorize product images using a trained image classifier.</p>
-                        <div class="tags">
-                            <span class="tag">Computer Vision</span>
-                            <span class="tag">Deep Learning</span>
-                        </div>
-                        <div class="project-bottom">
-                            <strong class="price">$650</strong>
-                        </div>
-                    </article>
+    <!-- Proposal Dialog -->
 
-                    <article class="project" data-project>
-                        <div class="meta">
-                            <span class="status ">Open</span>
-                            <span>Acme Docs</span>
-                        </div>
-                        <h3>Document Summarization Tool</h3>
-                        <p>Create a tool to summarize uploaded business documents.</p>
-                        <div class="tags">
-                            <span class="tag">Generative AI</span>
-                            <span class="tag">NLP</span>
-                        </div>
-                        <div class="project-bottom">
-                            <strong class="price">$950</strong>
-                            <button class="primary"
-                                data-demo-action>Submit Proposal</button>
-                            </div>
-                    </article>
+    <div class="proposal-overlay" id="proposalOverlay">
+
+        <div class="proposal-dialog">
+
+            <button type="button" class="dialog-close" id="closeProposal" aria-label="Close dialog">&times;</button>
+
+            <h2>Submit Your Proposal</h2>
+
+            <p class="proposal-subtitle">
+                Complete the details below to submit your proposal for a project.
+            </p>
+
+            <form asp-controller="Proposals" asp-action="Create" method="post" enctype="multipart/form-data">
+
+                @Html.AntiForgeryToken()
+
+                <input type="hidden" id="selectedProjectId" name="projectId" value="">
+                <div class="selected-project">
+                    <strong>Selected Project:</strong>
+                    <span id="selectedProjectTitle"></span>
                 </div>
 
-            </main>
+                <label for="proposalDescription">Proposal Description</label>
+                <textarea id="proposalDescription" name="proposalDescription"
+                          placeholder="Explain your experience, skills and how you would complete this project..."
+                          required></textarea>
+
+                <label for="proposalUpload">Upload Proposal File (Optional)</label>
+
+                <input type="file" id="proposalUpload" name="proposalUpload" accept=".pdf,.doc,.docx">
+
+                <p class="file-note">
+                    Accepted formats: PDF, DOC and DOCX. Maximum size: 5 MB.
+                </p>
+
+                <div class="dialog-actions">
+                    <button type="button" class="cancel-proposal" id="cancelProposal">
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="submit-proposal" id="submitProposalButton" disabled>
+                        Submit Proposal
+                    </button>
+
+                    <p class="file-note">
+                        Proposal submission is temporarily unavailable.
+                    </p>
+                </div>
+
+            </form>
 
         </div>
+    </div>
 
-        <script>
-            document.addEventListener("DOMContentLoaded", function () {
-                const searchInput = document.getElementById("project-search");
 
-                if (!searchInput) return;
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
 
-                const projects = document.querySelectorAll(".project[data-project]");
+            const searchInput =
+                document.getElementById("project-search");
 
-                searchInput.addEventListener("input", function () {
-                    const searchText = searchInput.value.toLowerCase().trim();
+            const container =
+                document.getElementById("project-grid");
 
-                    projects.forEach(function (project) {
-                        const projectText = project.textContent.toLowerCase();
+            let allProjects = [];
+            const overlay =
+                document.getElementById("proposalOverlay");
 
-                        project.hidden = !projectText.includes(searchText);
-                    });
-                });
+            const selectedProjectId =
+                document.getElementById("selectedProjectId");
+
+            const selectedProjectTitle =
+                document.getElementById("selectedProjectTitle");
+
+            function openProposalDialog(project) {
+
+                selectedProjectId.value = project.projectId;
+                selectedProjectTitle.textContent = project.title;
+
+                document.getElementById("proposalDescription").value = "";
+                document.getElementById("proposalUpload").value = "";
+
+                overlay.classList.add("show");
+            }
+
+            function closeProposalDialog() {
+
+                overlay.classList.remove("show");
+
+                selectedProjectId.value = "";
+                selectedProjectTitle.textContent = "";
+            }
+
+            document.getElementById("closeProposal")
+                .addEventListener("click", closeProposalDialog);
+
+            document.getElementById("cancelProposal")
+                .addEventListener("click", closeProposalDialog);
+
+            overlay.addEventListener("click", function (event) {
+
+                if (event.target === overlay) {
+                    closeProposalDialog();
+                }
             });
-        </script>
-        
-    </body>
+
+            document.addEventListener("keydown", function (event) {
+
+                if (event.key === "Escape") {
+                    closeProposalDialog();
+                }
+            });
+
+
+            function renderProjects(projects) {
+
+                container.textContent = "";
+
+                if (projects.length === 0) {
+                    const message = document.createElement("p");
+                    message.className = "muted";
+                    message.textContent = "No matching projects found.";
+                    container.appendChild(message);
+                    return;
+                }
+
+                projects.forEach(project => {
+
+                    const card = document.createElement("article");
+                    card.className = "project";
+                    card.dataset.project = project.projectId;
+
+                    const meta = document.createElement("div");
+                    meta.className = "meta";
+
+                    const status = document.createElement("span");
+                    status.className = "status";
+                    status.textContent = project.status;
+
+                    const client = document.createElement("span");
+                    client.textContent = project.clientName;
+
+                    meta.appendChild(status);
+                    meta.appendChild(client);
+
+                    const title = document.createElement("h3");
+                    title.textContent = project.title;
+
+                    const description = document.createElement("p");
+                    description.textContent =
+                        project.description || "No description provided.";
+
+                    const date = document.createElement("p");
+                    date.className = "muted";
+                    date.textContent = "Posted: " + project.projectDate;
+
+                    const tags = document.createElement("div");
+                    tags.className = "tags";
+
+                    const skills = project.skills || [];
+                    const services = project.services || [];
+
+                    [...skills, ...services].forEach(item => {
+
+                        const tag = document.createElement("span");
+                        tag.className = "tag";
+                        tag.textContent = item;
+
+                        tags.appendChild(tag);
+                    });
+
+                    if (skills.length === 0 && services.length === 0) {
+                        const message = document.createElement("span");
+                        message.className = "muted";
+                        message.textContent =
+                            "No skills or services specified.";
+
+                        tags.appendChild(message);
+                    }
+
+                    const bottom = document.createElement("div");
+                    bottom.className = "project-bottom";
+
+                    if (project.hasSubmittedProposal) {
+
+                        const submitted = document.createElement("span");
+                        submitted.className = "submitted";
+                        submitted.textContent = "Proposal submitted";
+
+                        bottom.appendChild(submitted);
+
+                    } else {
+
+                        const button = document.createElement("button");
+                        button.type = "button";
+                        button.className = "primary";
+                        button.textContent = "Submit Proposal";
+                        button.addEventListener("click", function () {
+                            openProposalDialog(project);
+                        });
+
+                        bottom.appendChild(button);
+                    }
+
+                    card.appendChild(meta);
+                    card.appendChild(title);
+                    card.appendChild(description);
+                    card.appendChild(date);
+                    card.appendChild(tags);
+                    card.appendChild(bottom);
+
+                    container.appendChild(card);
+                });
+            }
+
+            async function loadProjects() {
+
+                try {
+
+                    const response = await fetch(
+                        "/api/freelancer/projects"
+                    );
+
+                    if (!response.ok) {
+                        throw new Error("Unable to load projects.");
+                    }
+
+                    allProjects = await response.json();
+
+                    filterProjects();
+
+                } catch (error) {
+
+                    console.error("Project loading failed:", error);
+
+                    container.textContent =
+                        "Unable to load available projects.";
+                }
+            }
+
+            function filterProjects() {
+
+                const searchText =
+                    searchInput.value.toLowerCase().trim();
+
+                const filteredProjects = allProjects.filter(project => {
+
+                    const searchableText = [
+                        project.title,
+                        project.description,
+                        project.clientName,
+                        ...(project.skills || []),
+                        ...(project.services || [])
+                    ].join(" ").toLowerCase();
+
+                    return searchableText.includes(searchText);
+                });
+
+                renderProjects(filteredProjects);
+            }
+
+            searchInput.addEventListener("input", filterProjects);
+
+            loadProjects();
+        });
+    </script>
+
+
+</body>
 
 </html>

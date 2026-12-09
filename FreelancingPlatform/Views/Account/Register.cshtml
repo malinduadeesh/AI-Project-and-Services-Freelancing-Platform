@@ -1,0 +1,197 @@
+@{
+    Layout = null;
+    ViewData["Title"] = "Register";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Register | AI Projects and Services Freelancing Platform</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f4fc;
+            color: #1e293b;
+        }
+
+        header {
+            background: white;
+            padding: 24px 35px;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            color: #3730a3;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .login-link {
+            text-decoration: none;
+            color: #4f46e5;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 80px auto;
+            padding: 20px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            margin-bottom: 40px;
+        }
+
+        .role-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        .role-card {
+            flex: 1 1 300px;
+            max-width: 400px;
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 18px;
+            padding: 35px;
+        }
+
+        .role-card h2 {
+            margin: 20px 0 12px;
+        }
+
+        .role-card p {
+            color: #64748b;
+            line-height: 1.6;
+            min-height: 75px;
+        }
+
+        .role-icon {
+            font-size: 45px;
+        }
+
+        .register-btn {
+            display: block;
+            padding: 15px;
+            background: #4f46e5;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: bold;
+            margin-top: 25px;
+        }
+
+        .register-btn:hover {
+            background: #4338ca;
+        }
+
+        .unavailable {
+            display: block;
+            padding: 15px;
+            background: #e2e8f0;
+            color: #64748b;
+            border-radius: 10px;
+            margin-top: 25px;
+        }
+
+        .footer-text {
+            margin-top: 35px;
+            color: #64748b;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="brand">
+            AI Projects and Services Freelancing Platform
+        </div>
+
+        <a href="@Url.Action("Login", "Account")"
+           class="login-link">
+            Login
+        </a>
+    </header>
+
+    <main class="container">
+
+        <h1>Create your account</h1>
+
+        <p class="subtitle">
+            Choose how you would like to use our platform.
+        </p>
+
+        <div class="role-container">
+
+            <div class="role-card">
+
+                <div class="role-icon">💻</div>
+
+                <h2>Freelancer</h2>
+
+                <p>
+                    Showcase your AI skills, discover projects,
+                    submit proposals and provide professional services.
+                </p>
+
+                <a href="@Url.Action("FreelancerRegistration", "Account")"
+                   class="register-btn">
+                    Register as Freelancer
+                </a>
+
+            </div>
+
+            <div class="role-card">
+
+                <div class="role-icon">💼</div>
+
+                <h2>Client</h2>
+
+                <p>
+                    Publish AI projects, discover skilled freelancers
+                    and manage your project requirements.
+                </p>
+
+                <span class="unavailable">
+                    Client registration unavailable
+                </span>
+
+            </div>
+
+        </div>
+
+        <p class="footer-text">
+            Already have an account?
+
+            <a href="@Url.Action("Login", "Account")"
+               class="login-link">
+                Login here
+            </a>
+        </p>
+
+    </main>
+
+</body>
+</html>

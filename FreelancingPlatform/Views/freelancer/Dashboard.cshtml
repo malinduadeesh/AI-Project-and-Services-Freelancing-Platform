@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Dashboard | Ai Projects And Services Freelancing Platform</title>
+    <link rel="stylesheet" href="~/css/public.css" asp-append-version="true">
+    <script src="~/js/script.js" defer></script>
+</head>
+
+<body>
+
+    <div class="shell">
+
+        <main class="workspace">
+
+            <div class="page-head">
+                <h1 id="dashboard-greeting">Welcome 👋</h1>
+                <p>Here is what is happening with your freelance work.</p>
+            </div>
+
+            <section class="stats">
+                <article class="stat">
+                    <div class="muted">Available Projects</div>
+                    <div class="num" id="available-projects">--</div>
+                    <div class="hint">Find new opportunities</div>
+                </article>
+                <article class="stat">
+                    <div class="muted">My Proposals</div>
+                    <div class="num" id="my-proposals">--</div>
+                    <div class="hint">Submitted proposals</div>
+                </article>
+                <article class="stat">
+                    <div class="muted">Active Assignments</div>
+                    <div class="num" id="active-assignments">--</div>
+                    <div class="hint">Currently in progress</div>
+                </article>
+                <article class="stat">
+                    <div class="muted">Total Earnings</div>
+                    <div class="num" id="total-earnings">--</div>
+                    <div class="hint">Paid to you so far</div>
+                </article>
+            </section>
+
+            <div class="dashboard-layout">
+                <section>
+                    <div class="section-head">
+                        <div>
+                            <h2>Recommended Projects</h2>
+                            <p class="muted">Open opportunities matched to AI skills</p>
+                        </div><button type="button" class="outline"
+                                  onclick="window.parent.document.querySelector('button[onclick*=\'/Freelancer/Projects\']').click()">
+                        View All
+                    </button>
+                </div>
+
+                <div class="project-grid" id="recommended-projects">
+                    <p class="muted">Loading recommended projects...</p>
+                </div>
+
+            </section>
+
+            <aside class="panel">
+                <h3>Current Assignment</h3>
+
+                <div id="current-assignment">
+                    <p class="muted">Loading current assignment...</p>
+                </div>
+            </aside>
+        </div>
+
+    </main>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", async function () {
+
+        try {
+            const response = await fetch(
+                "/api/freelancer/dashboard"
+            );
+
+            if (!response.ok) {
+                throw new Error("Unable to load dashboard.");
+            }
+
+            const data = await response.json();
+            const hour = new Date().getHours();
+
+            let greeting;
+
+            if (hour < 12) {
+                greeting = "Good morning";
+            } else if (hour < 18) {
+                greeting = "Good afternoon";
+            } else {
+                greeting = "Good evening";
+            }
+
+            document.getElementById("dashboard-greeting")
+                .textContent = greeting + ", " + data.firstname + " 👋";
+
+            document.getElementById("available-projects")
+                .textContent = data.availableProjects;
+
+            document.getElementById("my-proposals")
+                .textContent = data.myProposals;
+
+            document.getElementById("active-assignments")
+                .textContent = data.activeAssignments;
+
+            document.getElementById("total-earnings")
+                .textContent = "$" +
+                Number(data.totalEarnings).toFixed(2);
+
+        } catch (error) {
+            console.error("Dashboard loading failed:", error);
+
+            document.getElementById("available-projects")
+                .textContent = "Unavailable";
+
+            document.getElementById("my-proposals")
+                .textContent = "Unavailable";
+
+            document.getElementById("active-assignments")
+                .textContent = "Unavailable";
+
+            document.getElementById("total-earnings")
+                .textContent = "Unavailable";
+        }
+    });
+</script>
+
+<script>
+    async function loadRecommendedProjects() {
+
+        const container =
+            document.getElementById("recommended-projects");
+
+        try {
+
+            const response = await fetch(
+                "/api/freelancer/recommended-projects"
+            );
+
+            if (!response.ok) {
+                throw new Error("Unable to load projects.");
+            }
+
+            const projects = await response.json();
+
+            container.textContent = "";
+
+            if (projects.length === 0) {
+                container.textContent =
+                    "No matching projects available at the moment.";
+                return;
+            }
+
+            projects.forEach(project => {
+
+                const card = document.createElement("article");
+                card.className = "project";
+
+                const meta = document.createElement("div");
+                meta.className = "meta";
+
+                const status = document.createElement("span");
+                status.className = "status";
+                status.textContent = project.status;
+
+                const client = document.createElement("span");
+                client.textContent = project.clientName;
+
+                meta.appendChild(status);
+                meta.appendChild(client);
+
+                const title = document.createElement("h3");
+                title.textContent = project.title;
+
+                const description = document.createElement("p");
+                description.textContent = project.description;
+
+                const tags = document.createElement("div");
+                tags.className = "tags";
+
+                const match = document.createElement("span");
+                match.className = "tag";
+                match.textContent =
+                    project.matchingSkills + " matching skill(s)";
+
+                tags.appendChild(match);
+
+                card.appendChild(meta);
+                card.appendChild(title);
+                card.appendChild(description);
+                card.appendChild(tags);
+
+                container.appendChild(card);
+            });
+
+        } catch (error) {
+
+            console.error(error);
+
+            container.textContent =
+                "Unable to load recommended projects.";
+        }
+    }
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        loadRecommendedProjects
+    );
+</script>
+
+<script>
+    async function loadCurrentAssignment() {
+
+        const container =
+            document.getElementById("current-assignment");
+
+        try {
+
+            const response = await fetch(
+                "/api/freelancer/current-assignment"
+            );
+
+            if (!response.ok) {
+                throw new Error("Unable to load assignment.");
+            }
+
+            const data = await response.json();
+
+            container.textContent = "";
+
+            if (!data.hasAssignment) {
+                const message = document.createElement("p");
+                message.className = "muted";
+                message.textContent =
+                    "You currently have no active assignments.";
+
+                container.appendChild(message);
+                return;
+            }
+
+            const title = document.createElement("strong");
+            title.textContent = data.title;
+
+            const client = document.createElement("p");
+            client.className = "muted";
+            client.textContent = data.clientName;
+
+            const assignedDate = document.createElement("p");
+            assignedDate.textContent =
+                "Assigned date: " +
+                (data.assignedDate ?? "Not specified");
+
+            const price = document.createElement("p");
+            price.textContent = "Price: " +
+                (data.price === null || data.price === undefined
+                    ? "Not specified"
+                    : "$" + Number(data.price).toFixed(2));
+
+            const status = document.createElement("p");
+            status.textContent = "Status: " + data.status;
+
+            container.appendChild(title);
+            container.appendChild(client);
+            container.appendChild(assignedDate);
+            container.appendChild(price);
+            container.appendChild(status);
+            const viewButton = document.createElement("button");
+
+            viewButton.type = "button";
+            viewButton.className = "outline";
+            viewButton.textContent = "View Assignment";
+            viewButton.style.marginTop = "15px";
+
+            viewButton.addEventListener("click", function () {
+
+                const assignmentNav = window.parent.document.querySelector(
+                    "button[onclick*='/Freelancer/MyAssignments']"
+                );
+
+                if (assignmentNav) {
+                    assignmentNav.click();
+                } else {
+                    window.location.href = "/Freelancer/MyAssignments";
+                }
+            });
+
+            container.appendChild(viewButton);
+
+        } catch (error) {
+
+            console.error("Assignment loading failed:", error);
+
+            container.textContent =
+                "Unable to load current assignment.";
+        }
+    }
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        loadCurrentAssignment
+    );
+</script>
+
+</body>
+
+</html>

@@ -1,3 +1,4 @@
+
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using FreelancingPlatform.Data;
@@ -16,7 +17,10 @@ namespace FreelancingPlatform.Controllers
 
         public async Task<IActionResult> Index()
         {
-            var proposals = await _context.Proposals.ToListAsync();
+            var proposals = await _context.Proposals
+                .OrderByDescending(p => p.ProposalDate)
+                .ToListAsync();
+
             return View(proposals);
         }
 
@@ -48,27 +52,8 @@ namespace FreelancingPlatform.Controllers
             _context.Proposals.Add(proposal);
             await _context.SaveChangesAsync();
 
-            return RedirectToAction(nameof(Index));
-        }
-
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> UpdateStatus(int id, string status)
-        {
-            if (status != "Accepted" && status != "Rejected")
-            {
-                return BadRequest("Invalid proposal status.");
-            }
-
-            var proposal = await _context.Proposals.FindAsync(id);
-
-            if (proposal == null)
-            {
-                return NotFound();
-            }
-
-            proposal.ProposalStatus = status;
-            await _context.SaveChangesAsync();
+            TempData["SuccessMessage"] =
+                "Your proposal was submitted successfully! You can view and track its status in My Proposals.";
 
             return RedirectToAction(nameof(Index));
         }

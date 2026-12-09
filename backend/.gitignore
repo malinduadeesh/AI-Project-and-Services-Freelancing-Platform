@@ -1,0 +1,11 @@
+# .NET generated build files
+[Bb]in/
+[Oo]bj/
+
+# Visual Studio temporary files
+.vs/
+*.user
+*.suo
+
+# Test results
+TestResults/

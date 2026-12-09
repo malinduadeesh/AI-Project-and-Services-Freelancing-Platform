@@ -1,0 +1,92 @@
+@model FreelancingPlatform.ViewModels.ClientAssignmentWorkflowViewModel
+@{ Layout = null; }
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Project assignment requests</title>
+    <link rel="stylesheet" href="~/css/style.css" asp-append-version="true">
+</head>
+<body>
+<main class="main-content">
+    <div class="page-heading"><div><p class="eyebrow">Client workspace</p><h1>Project assignment requests</h1><p class="page-subtitle">A request starts without a price. Review the freelancer's proposed price before activating the assignment.</p></div></div>
+    @if (TempData["AssignmentMessage"] is string message)
+    {
+        <div class="alert alert-info" role="status">@message</div>
+    }
+    <section class="card stack">
+        <h2>Request a freelancer</h2>
+        @if (Model.Projects.Count == 0 || Model.Freelancers.Count == 0)
+        {
+            <p class="card-sub">You need an existing project and an active freelancer to send a request.</p>
+        }
+        else
+        {
+            <form asp-controller="ProjectAssignments" asp-action="CreateRequest" method="post" class="stack">
+                <label for="projectId">Project</label>
+                <select id="projectId" name="projectId" required>
+                    @foreach (var project in Model.Projects)
+                    {
+                        <option value="@project.Id">@project.Title</option>
+                    }
+                </select>
+                <label for="freelancerId">Freelancer</label>
+                <select id="freelancerId" name="freelancerId" required>
+                    @foreach (var freelancer in Model.Freelancers)
+                    {
+                        <option value="@freelancer.Id">@freelancer.Name</option>
+                    }
+                </select>
+                <button type="submit" class="btn-primary">Send request</button>
+            </form>
+        }
+    </section>
+    <section class="stack" style="margin-top:28px">
+        <h2>Your assignment requests</h2>
+        @if (Model.Assignments.Count == 0)
+        {
+            <article class="card"><p class="card-sub">You have not sent any assignment requests yet.</p></article>
+        }
+        else
+        {
+            <div class="card table-wrap"><table>
+                <thead><tr><th>Project</th><th>Freelancer</th><th>Price (LKR)</th><th>Status</th><th>Action</th></tr></thead>
+                <tbody>
+                @foreach (var assignment in Model.Assignments)
+                {
+                    <tr>
+                        <td>@assignment.Project</td><td>@assignment.Freelancer</td>
+                        <td>@(assignment.Price?.ToString("N2") ?? "Not proposed")</td>
+                        <td>@assignment.Status</td>
+                        <td>
+                            @if (assignment.Status == "Awaiting Client Approval" && assignment.Price.HasValue)
+                            {
+                                <form asp-controller="ProjectAssignments" asp-action="AcceptPrice" method="post">
+                                    <input type="hidden" name="projectId" value="@assignment.ProjectId">
+                                    <input type="hidden" name="freelancerId" value="@assignment.FreelancerId">
+                                    <button type="submit" class="btn-primary">Accept price and activate</button>
+                                </form>
+                            }
+                            else if (assignment.Status == "Requested" || assignment.Status == "Pending")
+                            {
+                                <span>Waiting for freelancer's price</span>
+                            }
+                            else if (assignment.Status == "Active")
+                            {
+                                <span>Active</span>
+                            }
+                            else
+                            {
+                                <span>@assignment.Status</span>
+                            }
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table></div>
+        }
+    </section>
+</main>
+</body>
+</html>

@@ -1,7 +1,8 @@
+
 @model IEnumerable<FreelancingPlatform.Models.Proposal>
 
 @{
-    ViewData["Title"] = "Manage Proposals";
+    ViewData["Title"] = "My Proposals";
     var proposals = Model.ToList();
     var totalProposals = proposals.Count;
     var pendingCount = proposals.Count(p => p.ProposalStatus == "Pending");
@@ -20,23 +21,13 @@
         font-family: Inter, Arial, sans-serif;
     }
 
-    .proposal-page * {
-        box-sizing: border-box;
-    }
-
-    .proposal-container {
-        max-width: 1200px;
-        margin: auto;
-    }
-
-    .proposal-heading {
-        margin-bottom: 26px;
-    }
+    .proposal-page * { box-sizing: border-box; }
+    .proposal-container { max-width: 1200px; margin: auto; }
+    .proposal-heading { margin-bottom: 26px; }
 
     .proposal-heading h1 {
         font-size: 30px;
         font-weight: 700;
-        letter-spacing: -0.5px;
         color: #1a2238;
         margin: 0 0 6px;
     }
@@ -45,6 +36,16 @@
         font-size: 16px;
         color: #6b7488;
         margin: 0;
+    }
+
+    .success-message {
+        background: #dcf5e7;
+        color: #15803d;
+        border: 1px solid #b7e4c7;
+        border-radius: 10px;
+        padding: 15px 18px;
+        margin-bottom: 22px;
+        font-weight: 600;
     }
 
     .stats-grid {
@@ -62,10 +63,7 @@
         box-shadow: 0 6px 24px rgba(30, 41, 90, 0.05);
     }
 
-    .stat-card span {
-        color: #6b7488;
-        font-size: 14px;
-    }
+    .stat-card span { color: #6b7488; font-size: 14px; }
 
     .stat-card h2 {
         font-size: 32px;
@@ -79,7 +77,6 @@
         border: 1px solid #e6e9f0;
         border-radius: 16px;
         padding: 26px;
-        margin-bottom: 26px;
         box-shadow: 0 6px 24px rgba(30, 41, 90, 0.05);
     }
 
@@ -96,83 +93,12 @@
         margin: 0 0 22px;
     }
 
-    .proposal-form-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 18px;
-    }
-
-    .proposal-field {
-        margin-bottom: 18px;
-    }
-
-    .proposal-field label {
-        display: block;
-        font-weight: 700;
-        font-size: 13.5px;
-        margin-bottom: 7px;
-        color: #1a2238;
-    }
-
-    .proposal-field input,
-    .proposal-field textarea {
-        width: 100%;
-        border: 1px solid #d9deea;
-        border-radius: 10px;
-        padding: 0 14px;
-        height: 42px;
-        font: 14.5px Inter, Arial, sans-serif;
-        color: #1a2238;
-        background: #fff;
-        outline: none;
-    }
-
-    .proposal-field input[type="file"] {
-        padding: 9px 14px;
-        height: auto;
-        background: #f8f9fc;
-    }
-
-    .proposal-field textarea {
-        height: 120px;
-        padding: 12px 14px;
-        resize: vertical;
-    }
-
-    .proposal-field input:focus,
-    .proposal-field textarea:focus {
-        outline: 2px solid #4f46e5;
-        border-color: transparent;
-    }
-
-    .proposal-field ::placeholder {
-        color: #8a93a6;
-    }
-
-    .submit-proposal-btn {
-        height: 44px;
-        padding: 0 22px;
-        background: #4f46e5;
-        color: #fff;
-        border: none;
-        border-radius: 10px;
-        font: 700 14.5px Inter, Arial, sans-serif;
-        cursor: pointer;
-        box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
-    }
-
-    .submit-proposal-btn:hover {
-        background: #4338ca;
-    }
-
-    .proposal-table-wrapper {
-        overflow-x: auto;
-    }
+    .proposal-table-wrapper { overflow-x: auto; }
 
     .proposal-table {
         width: 100%;
         border-collapse: collapse;
-        min-width: 850px;
+        min-width: 1000px;
     }
 
     .proposal-table th {
@@ -182,8 +108,7 @@
         font-weight: 600;
         text-transform: uppercase;
         letter-spacing: 0.7px;
-        padding: 0 14px;
-        height: 46px;
+        padding: 14px;
         text-align: left;
         border-bottom: 1px solid #e6e9f0;
     }
@@ -196,18 +121,8 @@
         vertical-align: middle;
     }
 
-    .proposal-table tr:last-child td {
-        border-bottom: none;
-    }
-
-    .proposal-table tbody tr:hover td {
-        background: #fafbff;
-    }
-
-    .proposal-id {
-        font-weight: 700;
-        color: #4f46e5;
-    }
+    .proposal-table tbody tr:hover td { background: #fafbff; }
+    .proposal-id { font-weight: 700; color: #4f46e5; }
 
     .status-badge {
         display: inline-block;
@@ -217,57 +132,23 @@
         font-weight: 700;
     }
 
-    .status-pending {
-        background: #fff1d6;
-        color: #9a5b00;
-    }
+    .status-pending { background: #fff1d6; color: #9a5b00; }
+    .status-accepted { background: #dcf5e7; color: #15803d; }
+    .status-rejected { background: #fde2e2; color: #b42318; }
 
-    .status-accepted {
-        background: #dcf5e7;
-        color: #15803d;
-    }
+    .action-buttons { display: flex; gap: 8px; }
 
-    .status-rejected {
-        background: #fde2e2;
-        color: #b42318;
-    }
-
-    .action-buttons {
-        display: flex;
-        gap: 8px;
-    }
-
-    .action-buttons form {
-        margin: 0;
-    }
-
-    .accept-btn,
-    .reject-btn {
-        border: 1px solid;
-        border-radius: 8px;
-        padding: 7px 13px;
-        font: 600 13px Inter, Arial, sans-serif;
+    .action-buttons button {
+        border: none;
+        border-radius: 7px;
+        padding: 8px 12px;
+        font-size: 12px;
+        font-weight: 600;
         cursor: pointer;
-        background: #fff;
     }
 
-    .accept-btn {
-        color: #15803d;
-        border-color: #b7e4c7;
-    }
-
-    .accept-btn:hover {
-        background: #dcf5e7;
-    }
-
-    .reject-btn {
-        color: #b42318;
-        border-color: #f3c0c0;
-    }
-
-    .reject-btn:hover {
-        background: #fde2e2;
-    }
+    .accept-button { background: #dcf5e7; color: #15803d; }
+    .reject-button { background: #fde2e2; color: #b42318; }
 
     .empty-message {
         text-align: center;
@@ -276,22 +157,9 @@
     }
 
     @@media (max-width: 750px) {
-        .proposal-page {
-            padding: 24px 16px;
-        }
-
-        .stats-grid {
-            grid-template-columns: repeat(2, 1fr);
-        }
-
-        .proposal-form-grid {
-            grid-template-columns: 1fr;
-            gap: 0;
-        }
-
-        .proposal-card {
-            padding: 18px;
-        }
+        .proposal-page { padding: 24px 16px; }
+        .stats-grid { grid-template-columns: repeat(2, 1fr); }
+        .proposal-card { padding: 18px; }
     }
 </style>
 
@@ -299,26 +167,30 @@
     <div class="proposal-container">
 
         <div class="proposal-heading">
-            <h1>Proposal Management</h1>
-            <p>Manage your proposals, review submissions and track project opportunities.</p>
+            <h1>My Proposals</h1>
+            <p>View your submitted proposals and track their current status.</p>
         </div>
+
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="success-message">
+                ✓ @TempData["SuccessMessage"]
+            </div>
+        }
 
         <div class="stats-grid">
             <div class="stat-card">
                 <span>Total Proposals</span>
                 <h2>@totalProposals</h2>
             </div>
-
             <div class="stat-card">
                 <span>Pending</span>
                 <h2>@pendingCount</h2>
             </div>
-
             <div class="stat-card">
                 <span>Accepted</span>
                 <h2>@acceptedCount</h2>
             </div>
-
             <div class="stat-card">
                 <span>Rejected</span>
                 <h2>@rejectedCount</h2>
@@ -326,48 +198,9 @@
         </div>
 
         <div class="proposal-card">
-            <h2 class="section-heading">Submit a Proposal</h2>
+            <h2 class="section-heading">My Submitted Proposals</h2>
             <p class="section-description">
-                Complete the details below to submit your proposal for a project.
-            </p>
-
-            <form asp-action="Create" method="post" enctype="multipart/form-data">
-                @Html.AntiForgeryToken()
-
-                <div class="proposal-form-grid">
-                    <div class="proposal-field">
-                        <label>Project ID</label>
-                        <input type="number" name="Project_ID" placeholder="Enter project ID" required />
-                    </div>
-
-                    <div class="proposal-field">
-                        <label>Freelancer ID</label>
-                        <input type="number" name="Freelancer_ID" placeholder="Enter freelancer ID" required />
-                    </div>
-                </div>
-
-                <div class="proposal-field">
-                    <label>Proposal Description</label>
-                    <textarea name="Proposal_Description"
-                              placeholder="Describe your skills, experience and proposed solution..."
-                              required></textarea>
-                </div>
-
-                <div class="proposal-field">
-                    <label>Upload Proposal File (Optional)</label>
-                    <input type="file" name="proposalUpload" />
-                </div>
-
-                <button type="submit" class="submit-proposal-btn">
-                    + Submit Proposal
-                </button>
-            </form>
-        </div>
-
-        <div class="proposal-card">
-            <h2 class="section-heading">Proposals Received</h2>
-            <p class="section-description">
-                Review submitted proposals and manage their current status.
+                Check your proposal details and see whether each proposal is pending, accepted or rejected.
             </p>
 
             <div class="proposal-table-wrapper">
@@ -380,7 +213,7 @@
                             <th>Proposal Date</th>
                             <th>Description</th>
                             <th>Status</th>
-                            <th>Action</th>
+                            <th>Actions</th>
                         </tr>
                     </thead>
 
@@ -393,7 +226,6 @@
                                 <td>@proposal.FreelancerId</td>
                                 <td>@proposal.ProposalDate.ToString("dd MMM yyyy")</td>
                                 <td>@proposal.ProposalDescription</td>
-
                                 <td>
                                     @if (proposal.ProposalStatus == "Accepted")
                                     {
@@ -408,31 +240,6 @@
                                         <span class="status-badge status-pending">Pending</span>
                                     }
                                 </td>
-
-                                <td>
-                                    @if (proposal.ProposalStatus == "Pending")
-                                    {
-                                        <div class="action-buttons">
-                                            <form asp-action="UpdateStatus" method="post">
-                                                @Html.AntiForgeryToken()
-                                                <input type="hidden" name="id" value="@proposal.ProposalId" />
-                                                <input type="hidden" name="status" value="Accepted" />
-                                                <button type="submit" class="accept-btn">Accept</button>
-                                            </form>
-
-                                            <form asp-action="UpdateStatus" method="post">
-                                                @Html.AntiForgeryToken()
-                                                <input type="hidden" name="id" value="@proposal.ProposalId" />
-                                                <input type="hidden" name="status" value="Rejected" />
-                                                <button type="submit" class="reject-btn">Reject</button>
-                                            </form>
-                                        </div>
-                                    }
-                                    else
-                                    {
-                                        <span style="color:#94a3b8;">No action</span>
-                                    }
-                                </td>
                             </tr>
                         }
 
@@ -440,7 +247,7 @@
                         {
                             <tr>
                                 <td colspan="7" class="empty-message">
-                                    No proposals available yet.
+                                    You haven't submitted any proposals yet.
                                 </td>
                             </tr>
                         }
