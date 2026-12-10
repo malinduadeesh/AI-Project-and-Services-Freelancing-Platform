@@ -380,7 +380,6 @@ CREATE PROCEDURE sp_AddClient
     @Email NVARCHAR(100),
     @Contact_Num NVARCHAR(20),
     @Password NVARCHAR(255),
-    @Git NVARCHAR(255),
     @Description NVARCHAR(MAX)
 AS
 BEGIN

@@ -3,15 +3,99 @@
     <html lang="en">
         <head>
             <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Create your account | AI Projects and Services Freelancing Platform</title>
-        <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-*{box-sizing:border-box}body{margin:0;background:#f5f6fb;color:#202a43;font-family:'DM Sans',Arial,sans-serif}.top{height:70px;background:#fff;border-bottom:1px solid #e8eaf2;display:flex;align-items:center;justify-content:space-between;padding:0 32px}.brand{font-weight:800;font-size:21px;color:#3041b2;text-decoration:none}.brand span{color:#19a58f}.top nav{display:flex;gap:30px}.top nav a{font-size:14px;font-weight:600;color:#4e566c;text-decoration:none}.card{max-width:760px;margin:65px auto;background:#fff;border:1px solid #e7e9f1;border-radius:15px;padding:26px 23px 36px;box-shadow:0 4px 18px #20274408}.card h1{font-size:34px;letter-spacing:-1px;margin:0 0 17px}.muted{color:#858da0}.sub{margin:0 0 20px}.choices{display:grid;grid-template-columns:1fr 1fr;gap:18px}.choice{border:1px solid #e7e9ef;border-radius:14px;padding:20px 22px 22px}.choice h2{font-size:19px;margin:0 0 15px}.choice p{font-size:15px;line-height:1.4;color:#858da0;min-height:42px;margin:0 0 14px}.btn{display:block;text-align:center;background:#5148dc;color:white;text-decoration:none;border-radius:9px;padding:13px;font-weight:700}.btn:hover{background:#4038c8}.login{margin:22px 0 0}.login a{color:#5148dc;text-decoration:none;font-weight:600}@@media(max-width:650px){.top{padding:0 16px}.top nav{gap:12px}.card{margin:25px 12px;padding:22px 17px}.card h1{font-size:27px}.choices{grid-template-columns:1fr}}
-    </style></head>
-<body>
-    <header class="top"><a class="brand" asp-controller="Home" asp-action="Index">AI Projects and Services Freelancing Platform<span>AI</span></a><nav><a asp-controller="Projects" asp-action="Browse">Browse Projects</a><a asp-controller="Account" asp-action="Login">Log In</a><a asp-controller="Account" asp-action="Register">Get Started</a></nav></header>
-        <main class="card"><h1>Create your account</h1><p class="muted sub">Choose the account type that fits how you will use AI Projects and Services Freelancing Platform AI.</p>
-            <div class="choices"><section class="choice"><h2>I am a Client</h2><p>Post AI projects, review proposals and hire freelancers.</p><a class="btn" asp-controller="Account" asp-action="ClientRegistration">Register as Client</a></section>
-<section class="choice"><h2>I am a Freelancer</h2><p>List your skills and services, submit proposals and get paid.</p><a class="btn" asp-controller="Account" asp-action="FreelancerRegistration">Register as Freelancer</a></section></div>
-    <p class="muted login">Already have an account? <a asp-controller="Account" asp-action="Login">Login</a></p></main>
-            </body></html>
+            <title>Create your account | AI Projects and Services Freelancing Platform</title>
+            <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+            <style>
+                *{box-sizing:border-box}
+                body{
+                    margin:0;
+                    background:#f5f6fb;
+                    color:#202a43;
+                    font-family:'DM Sans',Arial,sans-serif
+                }
+                .top{
+                    height:70px;
+                    background:#fff;
+                    border-bottom:1px solid #e8eaf2;
+                    display:flex;
+                    align-items:center;
+                    justify-content:space-between;
+                    padding:0 32px}
+                .brand{
+                    font-weight:800;
+                    font-size:21px;
+                    color:#3041b2;
+                    text-decoration:none
+                }
+                .brand span{color:#19a58f}
+                .top nav{display:flex;gap:30px}
+                .top nav a{
+                    font-size:14px;
+                    font-weight:600;
+                    color:#4e566c;
+                    text-decoration:none
+                }
+                .card{
+                    max-width:760px;
+                    margin:65px auto;
+                    background:#fff;
+                    border:1px solid #e7e9f1;
+                    border-radius:15px;
+                    padding:26px 23px 36px;
+                    box-shadow:0 4px 18px #20274408
+                }
+                .card h1{font-size:34px;letter-spacing:-1px;margin:0 0 17px}
+                .muted{color:#858da0}
+                .sub{margin:0 0 20px}
+                .choices{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+                .choice{border:1px solid #e7e9ef;border-radius:14px;padding:20px 22px 22px}
+                .choice h2{font-size:19px;margin:0 0 15px}
+                .choice p{font-size:15px;line-height:1.4;color:#858da0;min-height:42px;margin:0 0 14px}
+                .btn{
+                    display:block;
+                    text-align:center;
+                    background:#5148dc;
+                    color:white;
+                    text-decoration:none;
+                    border-radius:9px;
+                    padding:13px;font-weight:700
+                }
+                .btn:hover{background:#4038c8}
+                .login{margin:22px 0 0}
+                .login a{color:#5148dc;text-decoration:none;font-weight:600}
+
+                @@media(max-width:650px){
+                    .top{padding:0 16px}
+                    .top nav{gap:12px}.card{margin:25px 12px;padding:22px 17px}
+                    .card h1{font-size:27px}.choices{grid-template-columns:1fr}
+                }
+            </style>
+        </head>
+    <body>
+        <header class="top">
+            <a class="brand" asp-controller="Home" asp-action="Index">AI Projects and Services Freelancing Platform</a>
+            <nav>
+                <a asp-controller="Projects" asp-action="Browse">Browse Projects</a>
+                <a asp-controller="Account" asp-action="Login">Log In</a>
+                <a asp-controller="Account" asp-action="Register">Get Started</a>
+            </nav>
+        </header>
+        <main class="card">
+            <h1>Create your account</h1>
+            <p class="muted sub">Choose the account type that fits how you will use AI Projects and Services Freelancing Platform AI.</p>
+            <div class="choices">
+                <section class="choice">
+                    <h2>I am a Client</h2>
+                    <p>Post AI projects, review proposals and hire freelancers.</p>
+                    <a class="btn" asp-controller="Account" asp-action="ClientRegistration">Register as Client</a>
+                </section>
+                <section class="choice">
+                    <h2>I am a Freelancer</h2>
+                    <p>List your skills and services, submit proposals and get paid.</p>
+                    <a class="btn" asp-controller="Account" asp-action="FreelancerRegistration">Register as Freelancer</a>
+                </section>
+            </div>
+            <p class="muted login">Already have an account? <a asp-controller="Account" asp-action="Login">Login</a></p>
+        </main>
+    </body>
+</html>

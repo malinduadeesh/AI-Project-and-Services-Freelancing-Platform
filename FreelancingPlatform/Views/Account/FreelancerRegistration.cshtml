@@ -4,14 +4,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Freelancer Registration | Ai Projects And Services Freelancing Platform</title>
+    <title>Freelancer Registration | AI Projects And Services Freelancing Platform</title>
     <link rel="stylesheet" href="~/css/public.css" asp-append-version="true">
     <script src="~/js/script.js" defer></script>
 </head>
 
 <body>
     <header class="topbar">
-        <a class="brand" asp-controller="Home" asp-action="Index">Ai Projects And Services Freelancing Platform</a>
+        <a class="brand" asp-controller="Home" asp-action="Index">AI Projects And Services Freelancing Platform</a>
         <nav class="toplinks">
             <a asp-controller="Projects" asp-action="Browse">Browse Projects</a>
             <a asp-controller="Account" asp-action="Login">Log In</a>
@@ -86,7 +86,7 @@
                     Already have an account?
                     <a asp-controller="Account" asp-action="Login">Login</a>
                     · Wrong account type?
-                    <a asp-controller="Home" asp-action="Index">Go back</a>
+                    <a asp-controller="Account" asp-action="Register">Go back</a>
                 </p>
                 <p id="form-note" class="notice" aria-live="polite"></p>
             </form>
@@ -253,6 +253,10 @@
                             "Freelancer registered successfully!";
 
                         form.reset();
+                        
+                        setTimeout(function () {
+                            window.location.href = "/Account/Login";
+                        }, 1500);
 
                     } else if (response.status === 409) {
 
