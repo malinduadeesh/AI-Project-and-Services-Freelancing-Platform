@@ -165,7 +165,7 @@ namespace FreelancingPlatform.Controllers
                     RedirectToAction("Index", "Manager"),
 
                 "Client" =>
-                    RedirectToAction("Index", "Home"),
+                    RedirectToAction("Dashboard", "Client"),
 
                 _ => RedirectToAction("Login")
             };

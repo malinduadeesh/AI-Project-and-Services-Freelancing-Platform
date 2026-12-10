@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+			<meta name="viewport" content="width=device-width, initial-scale=1.0">
+				<meta name="description" content="Client Project Management for AI-Project-and-Services-Freelancing-Platform.">
+					<title>Client Dashboard | AI Projects and Services Freelancing Platform</title>
+					<link rel="stylesheet" href="~/css/ClientProjectManagement.css" asp-append-version="true">
+						<script src="~/js/ClientProjectManagement.js" defer=""></script>
+					</head>
+	<body>
+		<div class="app-shell">
+			<aside class="sidebar" id="sidebar">
+				<a class="brand" href="/Client/Dashboard" aria-label="AI-Project-and-Services-Freelancing-Platform client workspace home">
+					<span class="brand-mark">AI</span>
+					<span class="brand-copy">
+						AI-Project-and-Services-Freelancing-Platform<small>CLIENT PROJECT MANAGEMENT</small>
+					</span>
+				</a>
+
+				<div class="workspace-label">PROJECT WORKSPACE</div>
+				<nav class="side-nav" aria-label="Client navigation">
+					<button class="nav-item active" data-view="dashboard">
+						<span class="nav-icon">▦</span> Dashboard
+					</button>
+					<button class="nav-item" data-view="create">
+						<span class="nav-icon">＋</span> Post Project
+					</button>
+					<button class="nav-item" data-view="projects">
+						<span class="nav-icon">▤</span> My Projects <span class="nav-count" id="navProjectCount">0</span>
+					</button>
+					<a class="nav-item" href="/ProjectAssignments/ClientRequests" style="text-decoration:none">
+						<span class="nav-icon">▣</span> Assignments
+					</a>
+					<a class="nav-item" href="/Payments/ClientPayments" style="text-decoration:none">
+						<span class="nav-icon">＄</span> Payments
+					</a>
+					<a class="nav-item" href="/Reviews/ClientReviews" style="text-decoration:none">
+						<span class="nav-icon">☆</span> Reviews
+					</a>
+					<a class="nav-item" href="/Client/ClientProfile" style="text-decoration:none">
+						<span class="nav-icon">♙</span> Profile
+					</a>
+				</nav>
+
+				<div class="sidebar-bottom">
+					<div class="help-card">
+						<div class="help-icon">?</div>
+						<strong>Need a hand?</strong>
+						<p>Keep your project details clear to attract the right AI talent.</p>
+					</div>
+					<div class="profile-mini">
+						<div class="avatar">@((User.FindFirst("Firstname")?.Value ?? "C").Substring(0, 1).ToUpperInvariant())</div>
+						<div>
+							<strong>@User.Identity?.Name</strong>
+							<small>Client account</small>
+						</div>
+						<span class="profile-dots">•••</span>
+					</div>
+				</div>
+			</aside>
+
+			<main class="main-area">
+				<header class="topbar">
+					<button class="mobile-menu" id="mobileMenu" aria-label="Toggle navigation">☰</button>
+					<div class="breadcrumb">
+						<span class="project-breadcrumb-name">AI PROJECTS &amp; SERVICES</span>
+						<span>/</span>
+						<strong id="breadcrumbCurrent">Dashboard</strong>
+					</div>
+					<div class="topbar-right">
+						<button class="header-link" data-action="create">＋ New Post</button>
+						<span class="today-label" id="todayLabel"></span>
+						<div class="top-avatar">@((User.FindFirst("Firstname")?.Value ?? "C").Substring(0, 1).ToUpperInvariant())</div>
+						<form action="/Account/Logout" method="post" class="signout-form">
+							@Html.AntiForgeryToken()
+							<button class="header-link signout-link" type="submit">Sign Out</button>
+						</form>
+					</div>
+				</header>
+
+				<div class="content-wrap">
+					<section class="view active" id="dashboardView">
+						<div class="welcome-row">
+							<div>
+								<div class="eyebrow">CLIENT OVERVIEW</div>
+								<h1>
+									Good to see you, @User.FindFirst("Firstname")?.Value<span class="heading-period">.</span>
+								</h1>
+								<p class="subtitle">Here’s what’s happening with your projects today.</p>
+							</div>
+							<button class="button button-primary" data-action="create">
+								<span>＋</span> Post a Project
+							</button>
+						</div>
+
+						<div class="stat-grid">
+							<article class="stat-card">
+								<div class="stat-top">
+									<span>Total Projects</span>
+									<span class="stat-icon purple">▤</span>
+								</div>
+								<strong id="statTotal">0</strong>
+								<small>Projects you have posted</small>
+							</article>
+							<article class="stat-card">
+								<div class="stat-top">
+									<span>Open Projects</span>
+									<span class="stat-icon teal">◷</span>
+								</div>
+								<strong id="statOpen">0</strong>
+								<small>Accepting proposals</small>
+							</article>
+							<article class="stat-card">
+								<div class="stat-top">
+									<span>In Progress</span>
+									<span class="stat-icon blue">↗</span>
+								</div>
+								<strong id="statProgress">0</strong>
+								<small>Currently being worked on</small>
+							</article>
+							<article class="stat-card">
+								<div class="stat-top">
+									<span>Completed</span>
+									<span class="stat-icon green">✓</span>
+								</div>
+								<strong id="statCompleted">0</strong>
+								<small>Successfully completed</small>
+							</article>
+						</div>
+
+						<div class="section-heading">
+							<div>
+								<h2>Recent projects</h2>
+								<p>A quick look at your latest project activity.</p>
+							</div>
+							<button class="text-button" data-action="projects">
+								View all projects <span>→</span>
+							</button>
+						</div>
+						<div class="project-list-card" id="recentProjects"></div>
+						<div class="dashboard-tip">
+							<div class="tip-symbol">✦</div>
+							<div>
+								<strong>Make your next project stand out</strong>
+								<p>Add a clear description, realistic budget and deadline so freelancers can understand exactly what you need.</p>
+							</div>
+							<button class="text-button" data-action="create">Create a project →</button>
+						</div>
+
+					</section>
+
+					<section class="view" id="projectsView">
+						<div class="page-heading-row">
+							<div>
+								<div class="eyebrow">YOUR WORK</div>
+								<h1>My Projects</h1>
+								<p class="subtitle">View, update and manage the projects you have posted.</p>
+							</div>
+							<button class="button button-primary" data-action="create">
+								<span>＋</span> Post a Project
+							</button>
+						</div>
+						<div class="toolbar">
+							<div class="search-box">
+								<span>⌕</span>
+								<input type="search" id="projectSearch" placeholder="Search projects by title..." aria-label="Search projects">
+							</div>
+							<select id="statusFilter" aria-label="Filter projects by status">
+								<option value="All">All statuses</option>
+								<option>Pending</option>
+								<option>In Progress</option>
+								<option>Completed</option>
+								<option>Cancelled</option>
+							</select>
+						</div>
+						<div class="project-list-card" id="allProjects"></div>
+
+					</section>
+
+					<section class="view" id="createView">
+						<div class="page-heading-row">
+							<div>
+								<div class="eyebrow">PROJECT MANAGEMENT</div>
+								<h1 id="formPageTitle">Post a Project</h1>
+								<p class="subtitle">Share the details and let the right freelancers find your project.</p>
+							</div>
+							<button class="button button-light" data-action="projects">← Back to projects</button>
+						</div>
+						<div class="form-layout">
+							<form class="form-card" id="projectForm" novalidate="">
+								@Html.AntiForgeryToken()
+								<input type="hidden" id="projectId" name="id">
+									<div class="form-section-title">
+										<span class="step-number">01</span>
+										<div>
+											<h2>Project information</h2>
+											<p>Start with the essentials of your project.</p>
+										</div>
+									</div>
+									<div class="form-field">
+										<label for="projectTitle">
+											Project title <span>*</span>
+										</label>
+										<input id="projectTitle" name="title" maxlength="200" placeholder="e.g. AI-powered customer support chatbot" required="">
+											<small>Use a clear title that explains what you want to build.</small>
+									</div>
+									<div class="form-field">
+										<label for="projectDescription">
+											Project description <span>*</span>
+										</label>
+										<textarea id="projectDescription" name="description" rows="6" placeholder="Describe your goals, requirements, expected deliverables and any important details..." required=""></textarea>
+										<small>Give freelancers enough information to understand the work.</small>
+									</div>
+
+									<div class="form-error" id="formError" role="alert"></div>
+									<div class="form-actions">
+										<button type="button" class="button button-light" data-action="projects">Cancel</button>
+										<button type="submit" class="button button-primary" id="saveProjectButton">
+											Publish Project <span>→</span>
+										</button>
+									</div>
+								</form>
+							<aside class="form-aside">
+								<div class="aside-illustration">✧</div>
+								<h3>Tips for a great project post</h3>
+								<ul>
+									<li>Choose a specific, easy-to-understand title.</li>
+									<li>Explain the problem and the outcome you expect.</li>
+									<li>Include key features and deliverables.</li>
+									<li>Set a realistic budget and deadline.</li>
+								</ul>
+								<div class="aside-foot">A clear brief helps you connect with the right talent.</div>
+							</aside>
+						</div>
+					</section>
+
+					<section class="view" id="detailsView">
+						<div class="page-heading-row">
+							<div>
+								<div class="eyebrow">PROJECT DETAILS</div>
+								<h1>Project overview</h1>
+								<p class="subtitle">Review the information and manage its current status.</p>
+							</div>
+							<button class="button button-light" data-action="projects">← Back to projects</button>
+						</div>
+						<div id="projectDetails"></div>
+					</section>
+				</div>
+			</main>
+		</div>
+
+		<div class="toast" id="toast" role="status" aria-live="polite"></div>
+	</body>
+</html>
