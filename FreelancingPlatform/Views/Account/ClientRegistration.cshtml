@@ -1,0 +1,33 @@
+@{ ViewData["Title"] = "Register as a Client"; }
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Register as a Client | SkillForgeAI</title><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6fb;color:#202a43;font-family:'DM Sans',Arial,sans-serif}.top{height:70px;background:#fff;border-bottom:1px solid #e8eaf2;padding:0 32px;display:flex;align-items:center;justify-content:space-between}.top a{color:#3041b2;text-decoration:none;font-weight:800}.top nav{display:flex;gap:28px}.top nav a{color:#505970;font-size:13px}.card{max-width:760px;margin:65px auto 45px;background:#fff;border:1px solid #e7e9f1;border-radius:15px;padding:22px;box-shadow:0 4px 18px #20274408}.card h1{font-size:34px;letter-spacing:-1px;margin:0 0 18px}.muted{color:#858da0}.intro{margin:0 0 16px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}.field{display:grid;gap:7px}.field.full{grid-column:1/-1}label{font-size:13px;font-weight:700}input,textarea{width:100%;padding:12px;border:1px solid #dfe2ea;border-radius:8px;font:600 13px 'DM Sans';color:#27314a;background:#fff}input:focus,textarea:focus{outline:0;border-color:#8884ee;box-shadow:0 0 0 3px #5148dc12}textarea{min-height:105px;resize:vertical}.btn{width:100%;border:0;background:#5148dc;color:white;padding:13px;border-radius:9px;font-weight:700;cursor:pointer;margin-top:16px}.btn:hover{background:#4038c8}.validation-summary-errors,.validation-error{color:#c43d50;font-size:12px}.validation-summary-errors ul{margin:5px 0;padding-left:20px}.field-error{color:#c43d50;font-size:11px}.bottom{margin:15px 0 0;font-size:14px}.bottom a{color:#5148dc;text-decoration:none;font-weight:600}.footer{text-align:center;color:#9299aa;font-size:11px;margin:80px 0 25px}@@media(max-width:650px){.top{padding:0 16px}.top nav{gap:12px}.card{margin:25px 12px;padding:22px 17px}.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.card h1{font-size:28px}}
+</style></head><body>
+<header class="top"><a asp-controller="Home" asp-action="Index">SkillForgeAI</a><nav><a asp-controller="Projects" asp-action="Browse">Browse Projects</a><a asp-controller="Account" asp-action="Login">Log In</a></nav></header>
+<main class="card"><h1>Register as a Client</h1><p class="muted intro">Create your client account to post projects and hire AI freelancers.</p>
+<form asp-controller="Account" asp-action="ClientRegistration" method="post">
+@Html.AntiForgeryToken()
+@if (ViewBag.Error != null)
+{
+    <div style="background:#fff0f0;
+                color:#c43d50;
+                padding:12px;
+                border-radius:8px;
+                margin-bottom:15px;">
+        @ViewBag.Error
+    </div>
+}
+<div asp-validation-summary="ModelOnly" class="validation-summary-errors"></div>
+<div class="grid">
+<div class="field"><label for="firstname">First Name</label><input id="firstname" name="firstname" maxlength="50" required value="@ViewBag.Firstname"/><span class="field-error">@Html.ValidationMessage("firstname")</span></div>
+<div class="field"><label for="lastname">Last Name</label><input id="lastname" name="lastname" maxlength="50" required value="@ViewBag.Lastname"/><span class="field-error">@Html.ValidationMessage("lastname")</span></div>
+<div class="field"><label for="username">Username</label><input id="username" name="username" maxlength="50" required value="@ViewBag.Username"/><span class="field-error">@Html.ValidationMessage("username")</span></div>
+<div class="field"><label for="email">Email</label><input id="email" name="email" type="email" maxlength="100" placeholder="you@example.com" required value="@ViewBag.Email"/><span class="field-error">@Html.ValidationMessage("email")</span></div>
+<div class="field"><label for="contactNum">Contact Number</label><input id="contactNum" name="contactNum" type="tel" maxlength="20" value="@ViewBag.ContactNum"/><span class="field-error">@Html.ValidationMessage("contactNum")</span></div>
+<div class="field"><label for="password">Password</label><input id="password" name="password" type="password" minlength="8" autocomplete="new-password" required/><span class="field-error">@Html.ValidationMessage("password")</span></div>
+<div class="field"><label for="confirmPassword">Confirm Password</label><input id="confirmPassword" name="confirmPassword" type="password" minlength="8" autocomplete="new-password" required/><span class="field-error">@Html.ValidationMessage("confirmPassword")</span></div>
+<div class="field full"><label for="description">Description</label><textarea id="description" name="description" placeholder="Tell freelancers about your organization and the work you need">@ViewBag.Description</textarea></div>
+</div><button class="btn" type="submit">Create Client Account</button></form>
+<p class="muted bottom">Already have an account? <a asp-controller="Account" asp-action="Login">Login</a> · Wrong account type? <a asp-controller="Account" asp-action="Register">Go back</a></p></main>
+<footer class="footer">SkillForge AI • Client workspace</footer></body></html>
